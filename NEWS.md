@@ -112,6 +112,9 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - The `gSGC.parameters` argument is validated to check that all expected
   parameters are provided (#1863).
 
+- The function now reads the `D2` and `D2_err` set via `gSGC.parameters`
+  as expected (#1867).
+
 ### `calc_Huntley2006()`
 
 - The function used to start a parallel cluster also when only one core

@@ -55,7 +55,7 @@ Implementation of the gSGC approach for feldspar MET-pIRIR by Li et al. (2015)
 ##TODO
 }
 \section{Function version}{
- 0.1.2
+ 0.1.3
 }
 
 \examples{
