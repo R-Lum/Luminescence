@@ -339,6 +339,7 @@ plot_KDE <- function(
   ## read out additional parameters -------------------------------------------
   extraArgs <- list(...)
   mtext <- extraArgs$mtext %||% ""
+  .validate_class(mtext, "character", length = 1)
   layout <- get_Layout(layout = extraArgs$layout %||% "default")
   main <- extraArgs$main %||% expression(D[e] * " " * "distribution")
   sub <- extraArgs$sub
@@ -512,7 +513,7 @@ plot_KDE <- function(
         line = (toplines + 1.2) * layout$kde$dimension$main / 100)
 
   ## optionally add mtext line
-  if(mtext != "") {
+  if (!identical(mtext, "")) {
     mtext(text = mtext,
           side = 3,
           line = 0.5,
@@ -531,7 +532,7 @@ plot_KDE <- function(
            labels = label.text[[i]],
            col = col.stats[i],
            cex = layout$kde$font.size$stats / 12)
-    } else if (mtext == "") {
+    } else if (identical(mtext, "")) {
         mtext(side = 3,
               line = (toplines + 0.3 - i) * layout$kde$dimension$stats.line / 100,
               text = label.text[[i]],

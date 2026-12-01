@@ -165,4 +165,9 @@ test_that("regression tests", {
   expect_silent(plot_DRTResults(list(data.frame(5, 1), data.frame(2, 3))))
   expect_silent(plot_DRTResults(list(data.frame(de = 5, err = 1),
                                      data.frame(de = 2, err = 3, other = 4))))
+
+  ## issue 1869
+  expect_silent(plot_DRTResults(df, mtext = NA_character_))
+  expect_silent(plot_DRTResults(df, summary = "mean", summary.pos = "sub",
+                                mtext = NA_character_))
 })

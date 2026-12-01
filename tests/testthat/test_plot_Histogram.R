@@ -97,4 +97,7 @@ test_that("regression tests", {
   ## issue 1700
   obj <- set_RLum("RLum.Results", data = list(data = data.frame(1:10)))
   expect_silent(plot_Histogram(obj))
+
+  ## issue 1869
+  expect_silent(plot_Histogram(df, mtext = NA_character_))
 })

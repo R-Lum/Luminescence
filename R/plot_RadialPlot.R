@@ -299,6 +299,7 @@ plot_RadialPlot <- function(
   } else if (anyNA(centrality)) {
     .throw_error("'centrality' cannot contain missing values")
   }
+  .validate_class(mtext, "character", length = 1)
 
   ## Homogenise input data format
   if (!inherits(data, "list"))
@@ -1081,7 +1082,7 @@ plot_RadialPlot <- function(
              labels = label.text[[i]],
              cex = 0.8,
              col = col[i])
-      } else if (mtext == "") {
+      } else if (identical(mtext, "")) {
           mtext(side = 3,
                 line = shift.lines - 1 - i,
                 text = label.text[[i]],

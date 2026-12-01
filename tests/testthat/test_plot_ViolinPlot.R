@@ -31,6 +31,8 @@ test_that("input validation", {
                  "Single data point found, no density calculated")
   expect_warning(plot_ViolinPlot(df, summary = "error"),
                  "Only keywords for unweighted statistical measures are supported")
+  expect_warning(plot_ViolinPlot(df, mtext = list()),
+                 "'mtext' should be of class 'character' and have length 1")
 
   ## missing values
   df.na <- df

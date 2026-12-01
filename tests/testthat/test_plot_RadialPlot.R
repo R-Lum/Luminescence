@@ -45,6 +45,8 @@ test_that("input validation", {
                "'centrality' should be one of 'mean', 'mean.weighted', 'median'")
   expect_error(plot_RadialPlot(df, centrality = NA_real_),
                "'centrality' cannot contain missing values")
+  expect_error(plot_RadialPlot(df, mtext = letters),
+               "'mtext' should be of class 'character' and have length 1")
   expect_error(plot_RadialPlot(df, summary = 5),
                "'summary' should be of class 'character'")
   expect_error(plot_RadialPlot(df, summary.pos = 5),
@@ -272,4 +274,7 @@ test_that("regression tests", {
 
     ## issue 1140
     expect_silent(plot_RadialPlot(df, zlim = c(0, 100)))
+
+  ## issue 1869
+  expect_silent(plot_RadialPlot(df, mtext = NA_character_))
 })
