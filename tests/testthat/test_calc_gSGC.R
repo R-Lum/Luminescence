@@ -41,7 +41,7 @@ test_that("check functionality", {
   ), "RLum.Results")
 
   pars <- list(A = 0, A.error = 0, D0 = 0, D0.error = 0,
-               c = 0, c.error = 0, Y0 = 0, Y0.error = 0)
+               c = 0, c.error = 0, Y0 = 0, Y0.error = 0, range = c(0, 250))
   expect_s4_class(calc_gSGC(data = df, gSGC.parameters = pars),
                   "RLum.Results")
   })

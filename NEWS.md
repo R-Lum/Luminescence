@@ -103,6 +103,10 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - The `gSGC.parameters` argument is validated to check that all expected
   parameters are provided (#1863).
 
+- The function no longer uses a hardcoded value for the `uniroot()`
+  search interval, but takes the range defined for the chosen
+  `gSGC.type` or provided via `gSGC.parameters` (#1865).
+
 ### `calc_gSGC_feldspar()`
 
 - The `gSGC.parameters` argument is validated to check that all expected
