@@ -19,6 +19,10 @@ test_that("input validation", {
                "'gSGC.type' should be one of '0-250' or '0-450'")
   expect_error(calc_gSGC(df, gSGC.type = set_RLum("RLum.Analysis")),
                "'gSGC.type' should be one of '0-250' or '0-450'")
+  expect_error(calc_gSGC(df, gSGC.parameters = 3),
+               "'gSGC.parameters' should be of class 'list' or NULL")
+  expect_error(calc_gSGC(df, gSGC.parameters = list(3)),
+               "provide named values for all model parameters in 'gSGC.parameters'")
   expect_error(calc_gSGC(df, n.MC = 0),
                "'n.MC' should be a single positive integer value")
   expect_error(calc_gSGC(df, verbose = NA),

@@ -1,24 +1,28 @@
 #'@title Calculate Global Standardised Growth Curve (gSGC) for Feldspar MET-pIRIR
 #'
-#'@description Implementation of the gSGC approach for feldspar MET-pIRIR by Li et al. (2015)
+#' @description
+#' Implementation of the gSGC approach for feldspar MET-pIRIR by Li et al. (2015)
 #'
 #'@details ##TODO
 #'
-#'@param data [data.frame] (**required**): data frame with five columns per sample
-#'`c("LnTn", "LnTn.error", "Lr1Tr1", "Lr1Tr1.error","Dr1")`
+#' @param data [data.frame] (**required**):
+#' data frame with five columns per sample ("LnTn", "LnTn.error", "Lr1Tr1",
+#' "Lr1Tr1.error", "Dr1").
 #'
-#'@param gSGC.type [character] (*with default*): growth curve type to be selected
-#'according to Table 3 in Li et al. (2015). Allowed options are
-#'`"50LxTx"`, `"50Lx"`, `"50Tx"`, `"100LxTx"`, `"100Lx"`, `"100Tx"`, `"150LxTx"`,
-#' `"150Lx"`, `"150Tx"`, `"200LxTx"`, `"200Lx"`, `"200Tx"`, `"250LxTx"`, `"250Lx"`,
-#' `"250Tx"`
+#' @param gSGC.type [character] (*with default*):
+#' growth curve type according to Table 3 in Li et al. (2015). Allowed options
+#' are `"50LxTx"`, `"50Lx"`, `"50Tx"`, `"100LxTx"`, `"100Lx"`, `"100Tx"`,
+#' `"150LxTx"`, `"150Lx"`, `"150Tx"`, `"200LxTx"`, `"200Lx"`, `"200Tx"`,
+#' `"250LxTx"`, `"250Lx"`, `"250Tx"`. This is ignored if `gSGC.parameters` is
+#' set.
 #'
-#'@param gSGC.parameters [data.frame] (*optional*): an own parameter set for the
-#'gSGC with the following columns `y1`, `y1_err`, `D1`
-#'`D1_err`, `y2`, `y2_err`, `y0`, `y0_err`.
+#' @param gSGC.parameters [data.frame] (*optional*):
+#' custom gSGC parameters used for fitting, provided as a data frame with
+#' columns: `y1`, `y1_err`, `D1`, `D1_err`, `y2`, `y2_err`, `D2`, `D2_err`,
+#' `y0`, `y0_err`. If set, option `gSGC.type` will be ignored.
 #'
-#'@param n.MC [numeric] (*with default*): number of Monte-Carlo runs for the
-#'error calculation
+#' @param n.MC [numeric] (*with default*):
+#' number of Monte-Carlo runs for the error calculation.
 #'
 #'@param plot [logical] (*with default*): enable/disable the plot output.
 #'
@@ -42,8 +46,9 @@
 #'
 #' @seealso [Luminescence::RLum.Results-class], [Luminescence::get_RLum], [uniroot], [Luminescence::calc_gSGC]
 #'
-#' @references Li, B., Roberts, R.G., Jacobs, Z., Li, S.-H., Guo, Y.-J., 2015.
-#' Construction of a “global standardised growth curve” (gSGC) for infrared
+#' @references
+#' Li, B., Roberts, R.G., Jacobs, Z., Li, S.-H., Guo, Y.-J., 2015.
+#' Construction of a 'global standardised growth curve' (gSGC) for infrared
 #' stimulated luminescence dating of K-feldspar 27, 119–130. \doi{10.1016/j.quageo.2015.02.010}
 #'
 #' @keywords datagen
@@ -108,6 +113,15 @@ calc_gSGC_feldspar <- function(
 
   # these are user specified parameters if they so desire
   if (!is.null(gSGC.parameters)) {
+    exp.names <- c("y1", "D1", "y2", "y0")
+    exp.names <- c(exp.names, paste0(exp.names, "_err"))
+    mis.names <- setdiff(exp.names, names(gSGC.parameters))
+    if (length(mis.names) > 0) {
+      .throw_error("Please provide named values for all model parameters ",
+                   "in 'gSGC.parameters'. Missing parameters: ",
+                   toString(mis.names))
+    }
+
     y1 <- gSGC.parameters$y1
     y1_err <- gSGC.parameters$y1_err
     D1 <- gSGC.parameters$D1

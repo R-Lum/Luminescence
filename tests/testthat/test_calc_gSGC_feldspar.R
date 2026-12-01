@@ -43,6 +43,10 @@ test_that("input validation", {
 
   expect_error(calc_gSGC_feldspar(iris),
                "'data' should only contain numerical values")
+  expect_error(calc_gSGC_feldspar(data, gSGC.parameters = 3),
+               "'gSGC.parameters' should be of class 'data.frame'")
+  expect_error(calc_gSGC_feldspar(data, gSGC.parameters = data.frame(3)),
+               "provide named values for all model parameters in 'gSGC.parameters'")
   expect_error(calc_gSGC_feldspar(data, n.MC = -1),
                "'n.MC' should be a single positive value")
   expect_error(calc_gSGC_feldspar(data, plot = NA),
