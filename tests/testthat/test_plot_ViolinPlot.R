@@ -27,12 +27,12 @@ test_that("input validation", {
                "'data' cannot be an empty data.frame")
   expect_error(plot_ViolinPlot(df[0, ]),
                "'data' cannot be an empty data.frame")
+  expect_error(plot_ViolinPlot(df, mtext = list()),
+               "'mtext' should be of class 'character' and have length 1")
   expect_warning(plot_ViolinPlot(df[1, ]),
                  "Single data point found, no density calculated")
   expect_warning(plot_ViolinPlot(df, summary = "error"),
                  "Only keywords for unweighted statistical measures are supported")
-  expect_warning(plot_ViolinPlot(df, mtext = list()),
-                 "'mtext' should be of class 'character' and have length 1")
 
   ## missing values
   df.na <- df
