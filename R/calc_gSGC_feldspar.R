@@ -39,7 +39,7 @@
 #' **`@info`**\cr
 #' `$ call`` ([call]) the original function call
 #'
-#' @section Function version: 0.1.2
+#' @section Function version: 0.1.3
 #'
 #' @author Harrison Gray, USGS (United States),
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -113,7 +113,7 @@ calc_gSGC_feldspar <- function(
 
   # these are user specified parameters if they so desire
   if (!is.null(gSGC.parameters)) {
-    exp.names <- c("y1", "D1", "y2", "y0")
+    exp.names <- c("y1", "D1", "y2", "D2", "y0")
     exp.names <- c(exp.names, paste0(exp.names, "_err"))
     mis.names <- setdiff(exp.names, names(gSGC.parameters))
     if (length(mis.names) > 0) {
@@ -128,6 +128,8 @@ calc_gSGC_feldspar <- function(
     D1_err <- gSGC.parameters$D1_err
     y2 <- gSGC.parameters$y2
     y2_err <- gSGC.parameters$y2_err
+    D2 <- gSGC.parameters$D2
+    D2_err <- gSGC.parameters$D2_err
     y0 <- gSGC.parameters$y0
     y0_err <- gSGC.parameters$y0_err
 
