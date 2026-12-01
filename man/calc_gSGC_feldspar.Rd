@@ -13,21 +13,24 @@ calc_gSGC_feldspar(
 )
 }
 \arguments{
-\item{data}{\link{data.frame} (\strong{required}): data frame with five columns per sample
-\code{c("LnTn", "LnTn.error", "Lr1Tr1", "Lr1Tr1.error","Dr1")}}
+\item{data}{\link{data.frame} (\strong{required}):
+data frame with five columns per sample ("LnTn", "LnTn.error", "Lr1Tr1",
+"Lr1Tr1.error", "Dr1").}
 
-\item{gSGC.type}{\link{character} (\emph{with default}): growth curve type to be selected
-according to Table 3 in Li et al. (2015). Allowed options are
-\code{"50LxTx"}, \code{"50Lx"}, \code{"50Tx"}, \code{"100LxTx"}, \code{"100Lx"}, \code{"100Tx"}, \code{"150LxTx"},
-\code{"150Lx"}, \code{"150Tx"}, \code{"200LxTx"}, \code{"200Lx"}, \code{"200Tx"}, \code{"250LxTx"}, \code{"250Lx"},
-\code{"250Tx"}}
+\item{gSGC.type}{\link{character} (\emph{with default}):
+growth curve type according to Table 3 in Li et al. (2015). Allowed options
+are \code{"50LxTx"}, \code{"50Lx"}, \code{"50Tx"}, \code{"100LxTx"}, \code{"100Lx"}, \code{"100Tx"},
+\code{"150LxTx"}, \code{"150Lx"}, \code{"150Tx"}, \code{"200LxTx"}, \code{"200Lx"}, \code{"200Tx"},
+\code{"250LxTx"}, \code{"250Lx"}, \code{"250Tx"}. This is ignored if \code{gSGC.parameters} is
+set.}
 
-\item{gSGC.parameters}{\link{data.frame} (\emph{optional}): an own parameter set for the
-gSGC with the following columns \code{y1}, \code{y1_err}, \code{D1}
-\code{D1_err}, \code{y2}, \code{y2_err}, \code{y0}, \code{y0_err}.}
+\item{gSGC.parameters}{\link{data.frame} (\emph{optional}):
+custom gSGC parameters used for fitting, provided as a data frame with
+columns: \code{y1}, \code{y1_err}, \code{D1}, \code{D1_err}, \code{y2}, \code{y2_err}, \code{D2}, \code{D2_err},
+\code{y0}, \code{y0_err}. If set, option \code{gSGC.type} will be ignored.}
 
-\item{n.MC}{\link{numeric} (\emph{with default}): number of Monte-Carlo runs for the
-error calculation}
+\item{n.MC}{\link{numeric} (\emph{with default}):
+number of Monte-Carlo runs for the error calculation.}
 
 \item{plot}{\link{logical} (\emph{with default}): enable/disable the plot output.}
 }
@@ -74,7 +77,7 @@ plot_AbanicoPlot(results)
 }
 \references{
 Li, B., Roberts, R.G., Jacobs, Z., Li, S.-H., Guo, Y.-J., 2015.
-Construction of a “global standardised growth curve” (gSGC) for infrared
+Construction of a 'global standardised growth curve' (gSGC) for infrared
 stimulated luminescence dating of K-feldspar 27, 119–130. \doi{10.1016/j.quageo.2015.02.010}
 }
 \seealso{

@@ -20,11 +20,11 @@
 #' `gSGC.parameters` is set.
 #'
 #' @param gSGC.parameters [list] (*optional*):
-#' option to provide own function parameters used for fitting as named list.
+#' custom gSGC parameters used for fitting, provided as a named list.
 #' Nomenclature follows Li et al., 2015, i.e. `list(A, A.error, D0, D0.error,
 #' c, c.error, Y0, Y0.error, range)`, where `range` is defines the interval
-#' where the function is considered as valid, e.g. `range = c(0,250)`.\cr
-#' If set, option `gSGC.type` will be ignored.
+#' where the function is considered as valid, e.g. `range = c(0,250)`. If set,
+#' option `gSGC.type` will be ignored.
 #'
 #' @param n.MC [integer] (*with default*):
 #' number of Monte Carlo simulation runs for error estimation, see details.
@@ -118,6 +118,15 @@ calc_gSGC<- function(
 
     ##set general parameters
     if (!is.null(gSGC.parameters)) {
+      exp.names <- c("A", "D0", "c", "Y0")
+      exp.names <- c(exp.names, paste0(exp.names, ".error"))
+      mis.names <- setdiff(exp.names, names(gSGC.parameters))
+      if (length(mis.names) > 0) {
+        .throw_error("Please provide named values for all model parameters ",
+                     "in 'gSGC.parameters'. Missing parameters: ",
+                     toString(mis.names))
+      }
+
       A <- gSGC.parameters$A
       A.error <- gSGC.parameters$A.error
       D0 <- gSGC.parameters$D0
