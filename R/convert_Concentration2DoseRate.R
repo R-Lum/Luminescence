@@ -60,7 +60,7 @@
 #' provided, the function returns a template [data.frame] that can be used as
 #' input.
 #'
-#' @section Function version: 0.1.1
+#' @section Function version: 0.1.2
 #'
 #'@author Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
 #'Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)
@@ -84,8 +84,7 @@
 #'
 #'@keywords datagen
 #'
-#'@examples
-#'
+#' @examples
 #'## create input template
 #'input <- convert_Concentration2DoseRate()
 #'
@@ -160,10 +159,8 @@ convert_Concentration2DoseRate <- function(
     .throw_error("'object' should have only one row")
   if (anyNA(object))
     .throw_error("'object' should not contain NA values")
-  for (idx in 2:ncol(object)) {
-    .validate_class(object[, idx], c("numeric", "integer"),
-                    name = "All columns of 'object' other than the first")
-  }
+  .validate_numeric_columns(object[, -1, drop = FALSE],
+                            name = "All columns of 'object' other than the first")
   if (!"GrainSize" %in% colnames(object))
     .throw_error("'object' should contain a 'GrainSize' column")
 

@@ -15,6 +15,8 @@ test_that("input validation", {
 
   expect_error(calc_CentralDose(data = "error"),
                "'data' should be of class 'data.frame' or 'RLum.Results'")
+  expect_error(calc_CentralDose(iris[, 4:5]),
+               "'data' should only contain numerical values")
   expect_error(calc_CentralDose(temp, sigmab = -10),
                "'sigmab' should be a single non-negative value")
   expect_error(calc_CentralDose(temp, sigmab = 10),

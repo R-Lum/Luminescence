@@ -249,7 +249,7 @@ This function has BETA status, in particular for the GOK implementation. Please 
 your results carefully.
 }
 \section{Function version}{
- 0.4.9
+ 0.4.10
 }
 
 \examples{

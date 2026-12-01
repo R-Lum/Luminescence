@@ -55,8 +55,11 @@ Input values can also be provided as a \code{data.frame} or \code{matrix} where
 the first column contains the time values and each following column contains
 the counts of each curve.
 }
-\examples{
+\section{Function version}{
+ 0.3.1
+}
 
+\examples{
 ## load example data
 data("ExampleData.BINfileData", envir = environment())
 

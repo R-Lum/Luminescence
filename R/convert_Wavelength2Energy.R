@@ -43,7 +43,7 @@
 #' @note This conversion works solely for emission spectra. In case of absorption spectra only
 #' the x-axis has to be converted.
 #'
-#' @section Function version: 0.1.1
+#' @section Function version: 0.1.2
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -53,7 +53,6 @@
 #' @keywords IO
 #'
 #' @references
-#'
 #' Blasse, G., Grabmaier, B.C., 1994. Luminescent Materials. Springer.
 #'
 #' Mooney, J., Kambhampati, P., 2013. Get the Basics Right: Jacobian Conversion of Wavelength and
@@ -74,8 +73,6 @@
 #' luminescence signals. Journal of Luminescence 142, 202–211. \doi{10.1016/j.jlumin.2013.03.052}
 #'
 #' @examples
-#'
-#' ##=====================##
 #' ##(1) Literature example after Mooney et al. (2013)
 #' ##(1.1) create matrix
 #' m <- matrix(
@@ -198,11 +195,9 @@ convert_Wavelength2Energy <- function(
     if (ncol(object) < 2) {
       .throw_error("'object' should have at least two columns")
     }
+    .validate_numeric_columns(object)
 
     temp <- as.matrix(object[, 2:ncol(object), drop = FALSE])
-    if (!is.numeric(temp)) {
-      .throw_error("'object' should have only numeric fields")
-    }
 
     ##set rownames
     rownames(temp) <- object[,1]

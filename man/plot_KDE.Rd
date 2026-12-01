@@ -113,11 +113,10 @@ The plot output is no 'probability density' plot (cf. the discussion
 of Berger and Galbraith in Ancient TL; see references)!
 }
 \section{Function version}{
- 3.6.2
+ 3.6.3
 }
 
 \examples{
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <-

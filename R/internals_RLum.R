@@ -1293,6 +1293,37 @@ SW <- function(expr) {
   TRUE
 }
 
+#' @title Validate that all columns are numerical
+#'
+#' @description
+#' Checks that all columns of a data frame (or matrix) are numerical. A column
+#' (other than the first) containing only missing values is accepted.
+#'
+#' @param x [data.frame] or [matrix] (**required**): the object whose columns
+#'        should be validated.
+#' @inheritParams .validate_class
+#'
+#' @return
+#' If `throw.error = TRUE`, the function throws an error and doesn't return
+#' anything. Otherwise, it will return a boolean to indicate whether validation
+#' was successful or not.
+#'
+#' @noRd
+.validate_numeric_columns <- function(x, throw.error = TRUE, name = NULL) {
+  is_numeric <- vapply(seq_len(ncol(x)), function(i) {
+    col <- x[, i]
+    is.numeric(col) || (i > 1 && is.logical(col) && all(is.na(col)))
+  }, logical(1))
+
+  if (!all(is_numeric)) {
+    msg <- paste0(name %||% .first_argument(),
+                  " should only contain numerical values")
+    .error_or_warning(msg, throw.error)
+    return(FALSE)
+  }
+  TRUE
+}
+
 #' @title Validate the length of a variable
 #'
 #' @param exp.length [integer] (**required**): the expected length.

@@ -222,11 +222,10 @@ global minimum rather than a local minimum! In any case of doubt, the use of
 manual start values is highly recommended.
 }
 \section{Function version}{
- 0.3.8
+ 0.3.9
 }
 
 \examples{
-
 ##(1) fit LM data without background subtraction
 data(ExampleData.FittingLM, envir = environment())
 fit_LMCurve(values.curve, n.components = 3, log = "x")

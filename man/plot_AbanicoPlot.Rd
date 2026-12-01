@@ -300,7 +300,7 @@ documentation of \code{axis}. Specifying tick positions manually overrides a
 }
 }
 \section{Function version}{
- 0.1.26
+ 0.1.27
 }
 
 \examples{

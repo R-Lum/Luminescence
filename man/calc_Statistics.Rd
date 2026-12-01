@@ -54,11 +54,10 @@ values. See Dietze et al. (2016) and \link{plot_AbanicoPlot} for
 details.
 }
 \section{Function version}{
- 0.1.9
+ 0.1.10
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 

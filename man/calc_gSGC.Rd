@@ -67,7 +67,7 @@ Solving of the equation is realised using \link{uniroot}.
 Large values for \code{n.MC} will significantly increase the computation time.
 }
 \section{Function version}{
- 0.1.3
+ 0.1.4
 }
 
 \examples{

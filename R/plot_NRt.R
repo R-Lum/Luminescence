@@ -37,6 +37,7 @@
 #'
 #' @param ... further parameters passed to [plot] (also see [par]).
 #'
+#' @section Function version: 0.3.1
 #'
 #' @author Christoph Burow, University of Cologne (Germany)
 #'
@@ -49,7 +50,6 @@
 #' unstable signal components. Quaternary Geochronology, 4, 353-362.
 #'
 #' @examples
-#'
 #' ## load example data
 #' data("ExampleData.BINfileData", envir = environment())
 #'
@@ -150,9 +150,7 @@ plot_NRt <- function(data, log = "", smooth = c("none", "spline", "rmean"), k = 
       .throw_error("'data' contains only curve data for the natural signal")
     if (is.matrix(data))
       data <- as.data.frame(data)
-    if (!all(sapply(data, class) %in% c("numeric", "integer"))) {
-      .throw_error("'data' contains non-numerical columns")
-    }
+    .validate_numeric_columns(data[, -1])
     curves <- apply(data[2:ncol(data)], MARGIN = 2, function(curve) {
       data.frame(data[ ,1], curve)
     })

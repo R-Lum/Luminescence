@@ -92,7 +92,7 @@
 #' The plot output is no 'probability density' plot (cf. the discussion
 #' of Berger and Galbraith in Ancient TL; see references)!
 #'
-#' @section Function version: 3.6.2
+#' @section Function version: 3.6.3
 #'
 #' @author
 #' Michael Dietze, GFZ Potsdam (Germany)\cr
@@ -101,7 +101,6 @@
 #' @seealso [density], [plot]
 #'
 #' @examples
-#'
 #' ## read example data set
 #' data(ExampleData.DeValues, envir = environment())
 #' ExampleData.DeValues <-
@@ -207,6 +206,7 @@ plot_KDE <- function(
         data_i <- data_i[, 1:2]
         attr(data_i, "De.errors.available") <- TRUE
       }
+    .validate_numeric_columns(data_i, name = "'data'")
 
     ## remove rows with infinite values
     data_i <- .rm_inf_rows(data_i)

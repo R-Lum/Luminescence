@@ -125,7 +125,7 @@
 #'
 #' @return Returns a plot object.
 #'
-#' @section Function version: 0.5.13
+#' @section Function version: 0.5.14
 #'
 #' @author
 #' Michael Dietze, GFZ Potsdam (Germany)\cr
@@ -161,7 +161,6 @@
 #' recommendations. Quaternary Geochronology 11, 1-27.
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.DeValues, envir = environment())
 #' ExampleData.DeValues <- convert_Second2Gray(
@@ -316,8 +315,9 @@ plot_RadialPlot <- function(
     }
 
     ## ensure that the dataset is not degenerate
-    .validate_not_empty(data_i,
-                        name = paste0("Input 'data[[", i, "]]'"))
+    .validate_not_empty(data_i, name = paste0("Input 'data[[", i, "]]'"))
+    .validate_numeric_columns(data_i[, 1:min(ncol(data_i), 2), drop = FALSE],
+                              name = "'data'")
 
     ## remove rows with infinite values
     data_i <- .rm_inf_rows(data_i)

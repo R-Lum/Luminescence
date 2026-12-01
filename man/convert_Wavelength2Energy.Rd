@@ -53,12 +53,10 @@ This conversion works solely for emission spectra. In case of absorption spectra
 the x-axis has to be converted.
 }
 \section{Function version}{
- 0.1.1
+ 0.1.2
 }
 
 \examples{
-
-##=====================##
 ##(1) Literature example after Mooney et al. (2013)
 ##(1.1) create matrix
 m <- matrix(

@@ -24,7 +24,7 @@
 #'
 #' The output should be accessed using the function [Luminescence::get_RLum].
 #'
-#' @section Function version: 0.3.0
+#' @section Function version: 0.3.1
 #'
 #' @author
 #' Christoph Burow, University of Cologne (Germany)\cr
@@ -37,7 +37,6 @@
 #' of dose obtained using OSL. Ancient TL 21, 75-77.
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.DeValues, envir = environment())
 #'
@@ -51,7 +50,6 @@
 #'    y = c(4.8, 7.1, 6.8, 4.3, 5.2, 5.9, 3.0))
 #'
 #' calc_HomogeneityTest(df)
-#'
 #'
 #' @export
 calc_HomogeneityTest <- function(
@@ -73,8 +71,7 @@ calc_HomogeneityTest <- function(
     .throw_error("'data' should have 2 columns")
   }
   data <- data[, 1:2]
-  lapply(data, .validate_class, classes = c("numeric", "integer"),
-         name = "All columns of 'data'")
+  .validate_numeric_columns(data)
   .validate_logical_scalar(log)
 
   ##==========================================================================##

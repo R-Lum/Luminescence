@@ -35,7 +35,7 @@
 #' **`@info`**\cr
 #' `$ call`` ([call]) the original function call
 #'
-#' @section Function version: 0.1.1
+#' @section Function version: 0.1.2
 #'
 #' @author Harrison Gray, USGS (United States),
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -49,7 +49,6 @@
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' ##test on a generated random sample
 #' n_samples <- 10
 #' data <- data.frame(
@@ -82,6 +81,7 @@ calc_gSGC_feldspar <- function(
   if (ncol(data) != 5) {
     .throw_error("'data' should have 5 columns")
   }
+  .validate_numeric_columns(data)
   colnames(data) <- c("LnTn", "LnTn.error", "Lr1Tr1", "Lr1Tr1.error",
                       "Dr1")
   .validate_positive_scalar(n.MC)

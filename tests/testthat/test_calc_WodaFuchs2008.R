@@ -9,7 +9,11 @@ test_that("input validation", {
   expect_error(calc_WodaFuchs2008(data.frame()),
                "'data' cannot be an empty data.frame")
   expect_error(calc_WodaFuchs2008(data.frame(a = letters)),
-               "'data' should have only numeric fields")
+               "'data' should only contain numerical values")
+  expect_error(calc_WodaFuchs2008(iris[, 4:5]),
+               "'data' should only contain numerical values")
+  expect_error(calc_WodaFuchs2008(data.frame(NA, 1:10)),
+               "'data' should only contain numerical values")
   expect_error(calc_WodaFuchs2008(ExampleData.DeValues$CA1, breaks = 0),
                "'breaks' should be a single positive value")
   expect_error(calc_WodaFuchs2008(ExampleData.DeValues$CA1, plot = 0),

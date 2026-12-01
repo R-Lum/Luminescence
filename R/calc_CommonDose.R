@@ -48,7 +48,7 @@
 #'
 #' The output should be accessed using the function [Luminescence::get_RLum].
 #'
-#' @section Function version: 0.1.1
+#' @section Function version: 0.1.2
 #'
 #' @author
 #' Christoph Burow, University of Cologne (Germany)
@@ -89,7 +89,6 @@
 #' obtain a reproducible distribution?. Ancient TL 26, 3-10.
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.DeValues, envir = environment())
 #'
@@ -120,6 +119,7 @@ calc_CommonDose <- function(
   if (any(data[, 1] < 0)) {
     .throw_error("'data' cannot contain negative times")
   }
+  .validate_numeric_columns(data[, 1:2], name = "'data'")
   .validate_nonnegative_scalar(sigmab)
   .validate_logical_scalar(log)
   if (log && (sigmab < 0 || sigmab > 1)) {

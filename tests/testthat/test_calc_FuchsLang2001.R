@@ -11,6 +11,8 @@ test_that("input validation", {
                "'data' cannot be an empty data.frame")
   expect_error(calc_FuchsLang2001(iris[, 1, drop = FALSE]),
                "'data' should have 2 columns")
+  expect_error(calc_FuchsLang2001(iris[, 4:5,]),
+               "'data' should only contain numerical values")
   expect_error(calc_FuchsLang2001(ExampleData.DeValues$BT998, "error"),
                "'cvThreshold' should be a single positive value")
   expect_error(calc_FuchsLang2001(ExampleData.DeValues$BT998, startDeValue = numeric()),
@@ -71,8 +73,8 @@ test_that("regression tests", {
                                    verbose = FALSE))
 
   ## issue 917
-  expect_output(calc_FuchsLang2001(data.frame(ED = NA,
+  expect_error(calc_FuchsLang2001(data.frame(ED = NA,
                                               ED_Error = rnorm(5) + 1),
                                    verbose = FALSE),
-                "need finite 'xlim' values")
+                "'data' should only contain numerical values")
 })

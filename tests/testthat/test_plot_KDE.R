@@ -11,6 +11,8 @@ test_that("input validation", {
                "Input data 1 has 0 rows")
   expect_error(plot_KDE(list()),
                "'data' is an empty list")
+  expect_error(plot_KDE(iris[, 4:5]),
+               "'data' should only contain numerical values")
   expect_error(expect_warning(plot_KDE(data.frame(a = Inf, b = 1)),
                               "1 Inf value removed from data set"),
                "Your input is empty due to Inf removal")

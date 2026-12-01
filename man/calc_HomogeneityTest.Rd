@@ -32,11 +32,10 @@ A simple homogeneity test for De estimates.
 For details see Galbraith (2003).
 }
 \section{Function version}{
- 0.3.0
+ 0.3.1
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 
@@ -50,7 +49,6 @@ df <-
    y = c(4.8, 7.1, 6.8, 4.3, 5.2, 5.9, 3.0))
 
 calc_HomogeneityTest(df)
-
 
 }
 \references{

@@ -55,11 +55,10 @@ calculated using the un-logged estimates of De and their absolute standard
 error (Galbraith & Roberts 2012, p. 14).
 }
 \section{Function version}{
- 0.1.1
+ 0.1.2
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 

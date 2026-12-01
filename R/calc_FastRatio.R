@@ -72,7 +72,7 @@
 #' \item{args}{[list] of used arguments}
 #' \item{call}{[call] the function call}
 #'
-#' @section Function version: 0.1.2
+#' @section Function version: 0.1.3
 #'
 #' @author
 #' Georgina E. King, University of Bern (Switzerland) \cr
@@ -93,7 +93,6 @@
 #'
 #' Steffen, D., Preusser, F. & Schlunegger, 2009. OSL quartz age underestimation
 #' due to unstable signal components. Quaternary Geochronology 4, 353-362.
-#'
 #'
 #' @seealso [Luminescence::fit_CWCurve], [Luminescence::get_RLum], [Luminescence::RLum.Analysis-class],
 #' [Luminescence::RLum.Results-class], [Luminescence::RLum.Data.Curve-class]
@@ -167,6 +166,7 @@ calc_FastRatio <- function(object,
     if (ncol(object) < 2)
       .throw_error("'object' should have at least two columns")
     object <- object[, 1:2, drop = FALSE]
+    .validate_numeric_columns(object)
   }
 
   if (!inherits(object, "list"))

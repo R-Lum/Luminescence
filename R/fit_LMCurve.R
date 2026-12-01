@@ -194,7 +194,7 @@
 #' global minimum rather than a local minimum! In any case of doubt, the use of
 #' manual start values is highly recommended.
 #'
-#' @section Function version: 0.3.8
+#' @section Function version: 0.3.9
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -223,7 +223,6 @@
 #' @keywords dplot models
 #'
 #' @examples
-#'
 #' ##(1) fit LM data without background subtraction
 #' data(ExampleData.FittingLM, envir = environment())
 #' fit_LMCurve(values.curve, n.components = 3, log = "x")
@@ -298,6 +297,8 @@ fit_LMCurve<- function(
   if (ncol(object) < 2) {
     .throw_error("'object' should have 2 columns")
   }
+  object <- object[, 1:2]
+  .validate_numeric_columns(object)
 
   ##(2) data.frame or RLum.Data.Curve object?
   if (!missing(object.bg)) {

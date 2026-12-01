@@ -15,6 +15,10 @@ test_that("input validation", {
                "'object' cannot be an empty matrix")
   expect_error(calc_FastRatio(matrix()),
                "'object' should have at least two columns")
+  expect_error(calc_FastRatio(iris[, 4:5]),
+               "'object' should only contain numerical values")
+  expect_error(calc_FastRatio(data.frame(NA, 1:4, 1:4)),
+               "'object' should only contain numerical values")
 
   expect_error(calc_FastRatio(obj, stimulation.power = iris),
                "'stimulation.power' should be a single positive value")
@@ -67,8 +71,6 @@ test_that("input validation", {
                "'dead.channels' should be of class 'integer' or 'numeric' and have length 2")
   expect_error(calc_FastRatio(ExampleData.CW_OSL_Curve, dead.channels = c(-1, 1)),
                "All elements of 'dead.channels' should be non-negative")
-  expect_error(calc_FastRatio(data.frame(NA, 1:4, 1:4)),
-               "After NA removal, nothing is left from the data set")
   expect_error(calc_FastRatio(data.frame(1:4, NA)),
                "After NA removal, nothing is left from the data set")
   expect_error(expect_warning(calc_FastRatio(data.frame(1:4, Inf)),
@@ -110,6 +112,11 @@ test_that("check functionality", {
                        tolerance = snapshot.tolerance)
 
   SW({
+  ## NA values
+  expect_warning(calc_FastRatio(data.frame(1:4, c(1:3, NA))),
+                 "L3 contains more counts (3) than L2 (3)", # TODO(mcol)
+                 fixed = TRUE)
+
   ## RLum.Analysis object
   calc_FastRatio(sar)
 
