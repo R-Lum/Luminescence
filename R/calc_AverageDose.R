@@ -41,7 +41,7 @@
 #'
 #' Further supported arguments: `mtext` ([character]), `rug` (`TRUE/FALSE`).
 #'
-#' @section Function version: 0.1.7
+#' @section Function version: 0.1.8
 #'
 #' @author Claire Christophe, IRAMAT-CRP2A, Université de Nantes (France)\cr
 #' Anne Philippe, Université de Nantes, (France)\cr
@@ -241,6 +241,7 @@ calc_AverageDose <- function(
     .throw_warning("'data' contains > 2 columns, ",
                    "only the first 2 columns were used")
   }
+  .validate_numeric_columns(data)
 
   ##exclude NA values
   if (anyNA(data)) {

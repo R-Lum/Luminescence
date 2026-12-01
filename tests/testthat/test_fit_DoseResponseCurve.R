@@ -32,6 +32,8 @@ test_that("input validation", {
                "'object' cannot be an empty data.frame")
   expect_error(fit_DoseResponseCurve(iris[, 1, drop = FALSE]),
                "'object' should have at least 2 columns")
+  expect_error(fit_DoseResponseCurve(iris[, 4:5]),
+               "'object' should only contain numerical values")
   expect_error(fit_DoseResponseCurve(as.list(LxTxData)),
                "All elements of 'object' should be of class 'data.frame'")
 

@@ -14,7 +14,7 @@ test_that("input validation", {
   expect_error(convert_Wavelength2Energy(matrix()),
                "'object' should have at least two columns")
   expect_error(convert_Wavelength2Energy(list(iris)),
-               "'object' should have only numeric fields")
+               "'object' should only contain numerical values")
   expect_error(convert_Wavelength2Energy(set_RLum("RLum.Data.Spectrum")),
                "'object' cannot be an empty RLum.Data.Spectrum")
 })

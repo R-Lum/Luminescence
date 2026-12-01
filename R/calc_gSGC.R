@@ -50,7 +50,7 @@
 #' **`@info`**\cr
 #' `$ call`` ([call]) the original function call
 #'
-#' @section Function version: 0.1.3
+#' @section Function version: 0.1.4
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -91,6 +91,7 @@ calc_gSGC<- function(
   .validate_not_empty(data)
   if (ncol(data) != 5)
     .throw_error("'data' is expected to have 5 columns")
+  .validate_numeric_columns(data)
   gSGC.type <- .validate_args(gSGC.type, c("0-250", "0-450"))
   .validate_class(gSGC.parameters, "list", null.ok = TRUE)
   .validate_positive_scalar(n.MC, int = TRUE)

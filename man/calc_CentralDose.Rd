@@ -56,11 +56,10 @@ be found in the appendix of Galbraith & Laslett (1993, 468-470) and
 Galbraith & Roberts (2012, 15)
 }
 \section{Function version}{
- 1.6
+ 1.7
 }
 
 \examples{
-
 ##load example data
 data(ExampleData.DeValues, envir = environment())
 

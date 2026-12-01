@@ -25,6 +25,8 @@ test_that("input validation", {
                "'data' should contain at least 4 dose points")
   expect_error(calc_Huntley2006(iris[, 1, drop = FALSE]),
                "'data' should have at least 2 columns")
+  expect_error(calc_Huntley2006(iris[, 4:5]),
+               "'data' should only contain numerical values")
 
   expect_error(calc_Huntley2006(data, fit.method = "test"),
                "'fit.method' should be one of 'SSE' or 'GOK'")
@@ -35,6 +37,8 @@ test_that("input validation", {
                "'LnTn' should be of class 'data.frame'")
   expect_error(calc_Huntley2006(data, LnTn = data),
                "'LnTn' should be a data frame with 2 columns")
+  expect_error(calc_Huntley2006(data, LnTn = iris[, 4:5]),
+               "'LnTn' should only contain numerical values")
   expect_error(calc_Huntley2006(cbind(data, data), LnTn = data[, 1:2]),
                "When 'LnTn' is specified, 'data' should have only 2 or 3")
   expect_error(calc_Huntley2006(cbind(data, data[, 1])),

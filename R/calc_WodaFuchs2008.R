@@ -27,7 +27,7 @@
 #'
 #' @param ... Further plot arguments passed to the function.
 #'
-#' @section Function version: 0.2.0
+#' @section Function version: 0.2.1
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
@@ -40,7 +40,6 @@
 #' obtain equivalent doses in OSL dating and dosimetry. Radiation Measurements 43, 26-37.
 #'
 #' @examples
-#'
 #' ## read example data set
 #' data(ExampleData.DeValues, envir = environment())
 #'
@@ -79,10 +78,6 @@ calc_WodaFuchs2008 <- function(
                          error = function(e) get_RLum(data))
   }
 
-  if (!is.numeric(data[[1]])) {
-    .throw_error("'data' should have only numeric fields")
-  }
-
       ## if data is a numeric vector or a single-column data frame,
       ## append a second column of NAs
       if (NCOL(data) < 2) {
@@ -93,6 +88,8 @@ calc_WodaFuchs2008 <- function(
       if (nrow(data) < 2) {
         .throw_error("Insufficient number of data points")
       }
+  data <- data[, 1:2]
+  .validate_numeric_columns(data)
 
   if (any(is.infinite(unlist(data)))) {
     .throw_warning("Inf values found in 'data', replaced by NA")

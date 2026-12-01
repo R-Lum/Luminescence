@@ -15,6 +15,8 @@ test_that("input validation", {
   expect_error(plot_AbanicoPlot(ExampleData.DeValues[, 1, drop = FALSE]),
                "Data set 1 has fewer than 2 columns: data without errors",
                fixed = TRUE)
+  expect_error(plot_AbanicoPlot(iris[, 4:5]),
+               "Data set 1 should only contain numerical values")
 
   expect_message(expect_null(plot_AbanicoPlot(list())),
                  "Error: 'data' is empty, nothing plotted")

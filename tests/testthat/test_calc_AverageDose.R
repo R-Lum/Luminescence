@@ -12,6 +12,8 @@ test_that("input validation", {
                "'data' should be of class 'RLum.Results' or 'data.frame'")
   expect_error(calc_AverageDose("test"),
                "'data' should be of class 'RLum.Results' or 'data.frame'")
+  expect_error(calc_AverageDose(iris[, 4:5], 2),
+               "'data' should only contain numerical values")
   expect_error(calc_AverageDose(data),
                "'sigma_m' should be a single positive value")
   expect_error(calc_AverageDose(data, sigma_m = NULL),
@@ -31,7 +33,7 @@ test_that("input validation", {
   expect_warning(calc_AverageDose(rbind(data, NA), sigma_m = 0.1),
                  "NA values in 'data' detected")
   expect_message(expect_null(
-      calc_AverageDose(data.frame(NA, NA), sigma_m = 0.1)),
+      calc_AverageDose(data.frame(1:10, NA), sigma_m = 0.1)),
       "Error: After NA removal, nothing is left from the data set")
   expect_warning(expect_error(
       calc_AverageDose(data * c(1e-12, 1e12), sigma_m = 0.9),

@@ -39,7 +39,7 @@
 #'
 #' @return Returns a list with weighted and unweighted statistic measures.
 #'
-#' @section Function version: 0.1.9
+#' @section Function version: 0.1.10
 #'
 #' @keywords datagen
 #'
@@ -51,7 +51,6 @@
 #' Quaternary Geochronology 31, 1-7. \doi{10.1016/j.quageo.2015.09.003}
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.DeValues, envir = environment())
 #'
@@ -104,6 +103,7 @@ calc_Statistics <- function(
                    "the unweighted ones")
     data[, 2] <- 1
   }
+  .validate_numeric_columns(data[, 1:2], name = "'data'")
 
   ## deprecated names
   deprecated <- c(inverse_var = "square", "inverse_std" = "reciprocal")

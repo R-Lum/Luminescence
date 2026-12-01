@@ -18,9 +18,9 @@ test_that("input validation", {
   expect_error(plot_NRt(curves[[1]]@data),
                 "'data' contains only curve data for the natural signal")
   expect_error(plot_NRt(iris),
-                "'data' contains non-numerical columns")
+                "'data' should only contain numerical values")
   expect_error(plot_NRt(data.frame(a = NA, b = 1:5, c = 1:5)),
-                "'data' contains non-numerical columns")
+                "'data' contains missing values in the time column")
   expect_error(plot_NRt(list(a = 1, b = iris)),
                 "'data' contains elements of different types: 'numeric', 'data.frame'")
   expect_error(plot_NRt(list(a = 1, b = 2)),

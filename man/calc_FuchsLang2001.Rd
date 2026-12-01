@@ -60,7 +60,7 @@ Please consider the requirements and the constraints of this method
 (see Fuchs & Lang, 2001)
 }
 \section{Function version}{
- 0.4.1
+ 0.4.2
 }
 
 \examples{

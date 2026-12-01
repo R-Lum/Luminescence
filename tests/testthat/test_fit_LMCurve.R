@@ -10,6 +10,8 @@ test_that("input validation", {
                "'object' cannot be an empty data.frame")
   expect_error(fit_LMCurve(iris[, 1, drop = FALSE]),
                "'object' should have 2 columns")
+  expect_error(fit_LMCurve(iris[, 4:5]),
+               "'object' should only contain numerical values")
   expect_error(fit_LMCurve(set_RLum("RLum.Data.Curve")),
                "'object' cannot be an empty RLum.Data.Curve")
   expect_error(fit_LMCurve(set_RLum("RLum.Data.Curve", data = as.matrix(values.curve),
@@ -36,6 +38,8 @@ test_that("input validation", {
     verbose = FALSE),
                "'recordType' for 'object.bg' should be 'RBR'")
   expect_error(fit_LMCurve(data.frame(NA, 1:5)),
+               "'object' should only contain numerical values")
+  expect_error(fit_LMCurve(data.frame(1:5, NA)),
                "After NA removal, nothing is left from the data set")
   expect_error(fit_LMCurve(values.curve[1:5, ]),
                "At least 6 data points are required to fit 3 components")

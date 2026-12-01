@@ -35,11 +35,10 @@ model is estimated based on all input equivalent doses smaller that of the
 modelled central value.
 }
 \section{Function version}{
- 0.2.0
+ 0.2.1
 }
 
 \examples{
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 

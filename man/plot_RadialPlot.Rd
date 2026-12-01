@@ -160,11 +160,10 @@ one or more of the following keywords:
 }
 }
 \section{Function version}{
- 0.5.13
+ 0.5.14
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <- convert_Second2Gray(

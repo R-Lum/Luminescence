@@ -50,7 +50,7 @@
 #' @note Please consider the requirements and the constraints of this method
 #' (see Fuchs & Lang, 2001)
 #'
-#' @section Function version: 0.4.1
+#' @section Function version: 0.4.2
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
@@ -69,7 +69,6 @@
 #' Quaternary Science Reviews 22, 1161-1167.
 #'
 #' @keywords dplot
-#'
 #'
 #' @examples
 #' ## load example data
@@ -99,6 +98,8 @@ calc_FuchsLang2001 <- function(
   if (ncol(data) < 2) {
     .throw_error("'data' should have 2 columns")
   }
+  data <- data[, 1:2]
+  .validate_numeric_columns(data)
   .validate_positive_scalar(cvThreshold)
   .validate_positive_scalar(startDeValue, int = TRUE)
   if (startDeValue > nrow(data)) {

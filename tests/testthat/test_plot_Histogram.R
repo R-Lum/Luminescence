@@ -12,7 +12,10 @@ test_that("input validation", {
   expect_error(plot_Histogram(data.frame()),
                "'data' cannot be an empty data.frame")
   expect_error(plot_Histogram(data.frame(a = letters)),
-               "All columns of 'data' should be of class 'numeric'")
+               "'data' should only contain numerical values")
+  expect_error(expect_message(plot_Histogram(data.frame(NA_real_, 1:10)),
+                              "10 NA values excluded"),
+               "After NA removal, nothing is left from the data set")
   expect_error(plot_Histogram(set_RLum("RLum.Results")),
                "'data' cannot be an empty RLum.Results")
   expect_error(plot_Histogram(df, mtext = numeric()),

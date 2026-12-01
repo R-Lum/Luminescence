@@ -36,6 +36,8 @@ test_that("input validation", {
                "'data' contains only NA values")
   expect_error(calc_Statistics(data.frame(a = 1:10, b = NA)),
                "'data' contains only NA values")
+  expect_error(calc_Statistics(iris[, 4:5]),
+               "'data' should only contain numerical values")
   expect_error(calc_Statistics(data = df, weight.calc = "error"),
                "'weight.calc' should be one of 'inverse_var', 'inverse_std'")
   expect_error(calc_Statistics(df, digits = 2.4),
@@ -74,6 +76,6 @@ test_that("regression tests", {
   obj <- set_RLum("RLum.Results", data = list(data = data.frame(1:10)))
   expect_warning(calc_Statistics(obj),
                  "All errors are NA or zero, weighted statistics will match")
-  obj@data$data <- cbind(obj@data$data, 1, NA)
+  obj@data$data <- cbind(obj@data$data, 1, NA_real_)
   expect_silent(calc_Statistics(obj))
 })

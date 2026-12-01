@@ -222,7 +222,7 @@
 #' `args` \tab `list` \tab arguments of the original function call \cr
 #' }
 #'
-#' @section Function version: 0.4.9
+#' @section Function version: 0.4.10
 #'
 #' @author
 #' Georgina E. King, University of Lausanne (Switzerland) \cr
@@ -236,7 +236,6 @@
 #' your results carefully.
 #'
 #' @references
-#'
 #' Kars, R.H., Wallinga, J., Cohen, K.M., 2008. A new approach towards anomalous fading correction for feldspar
 #' IRSL dating-tests on samples in field saturation. Radiation Measurements 43, 786-790. \doi{10.1016/j.radmeas.2008.01.021}
 #'
@@ -331,6 +330,7 @@ calc_Huntley2006 <- function(
   ## Check 'data'
   if (ncol(data) < 2)
     .throw_error("'data' should have at least 2 columns")
+  .validate_numeric_columns(data)
   if (ncol(data) == 2) {
       .throw_warning("'data' has only two columns: we assume that the errors ",
                      "on LxTx are missing and automatically add a 5% error.\n",
@@ -345,6 +345,7 @@ calc_Huntley2006 <- function(
   if (!is.null(LnTn)) {
     if (ncol(LnTn) != 2)
       .throw_error("'LnTn' should be a data frame with 2 columns")
+    .validate_numeric_columns(LnTn)
     if (ncol(data) > 3)
       .throw_error("When 'LnTn' is specified, 'data' should have only ",
                    "2 or 3 columns")

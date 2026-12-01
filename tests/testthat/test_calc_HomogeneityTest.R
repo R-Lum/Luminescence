@@ -13,7 +13,7 @@ test_that("input validation", {
   expect_error(calc_HomogeneityTest(iris[, 1, drop = FALSE]),
                "'data' should have 2 columns")
   expect_error(calc_HomogeneityTest(data.frame(1:4, letters[1:4])),
-               "All columns of 'data' should be of class 'numeric' or 'integer'")
+               "'data' should only contain numerical values")
   expect_error(calc_HomogeneityTest(iris, verbose = NA),
                "'verbose' should be a single logical value")
 })

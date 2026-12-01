@@ -474,6 +474,25 @@ test_that("Test internals", {
                                                   throw.error = FALSE)),
                  "'test' cannot be an empty list")
 
+  ## .validate_numeric_columns() --------------------------------------------
+  expect_true(.validate_numeric_columns(iris[, 1:4]))
+  expect_true(.validate_numeric_columns(matrix(1:10, ncol = 2)))
+  expect_true(.validate_numeric_columns(data.frame(1:5, NA)))
+
+  expect_error(.validate_numeric_columns(data.frame(c(TRUE, FALSE, TRUE), 1:3),
+                                         name = "'data'"),
+               "'data' should only contain numerical values")
+  expect_error(.validate_numeric_columns(data <- data.frame(NA, 1:5)),
+               "'data' should only contain numerical values")
+  expect_error(.validate_numeric_columns(data <- iris[, 4:5]),
+               "'data' should only contain numerical values")
+  expect_error(.validate_numeric_columns(iris),
+               "'iris' should only contain numerical values")
+  expect_warning(expect_false(.validate_numeric_columns(
+                                test <- data.frame(1:5, letters[1:5]),
+                                throw.error = FALSE)),
+                 "'test' should only contain numerical values")
+
   ## .validate_length() -----------------------------------------------------
   expect_true(.validate_length(letters, 26))
   expect_error(.validate_length(letters),

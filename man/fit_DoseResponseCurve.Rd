@@ -297,11 +297,10 @@ especially for the composed functions (\code{SSE+LIN} and \code{DSE}).
 }
 }
 \section{Function version}{
- 1.9
+ 1.10
 }
 
 \examples{
-
 ##(1) fit growth curve for a dummy data.set and show De value
 data(ExampleData.LxTxData, envir = environment())
 temp <- fit_DoseResponseCurve(LxTxData)

@@ -52,11 +52,10 @@ Implementation of the gSGC approach for feldspar MET-pIRIR by Li et al. (2015)
 ##TODO
 }
 \section{Function version}{
- 0.1.1
+ 0.1.2
 }
 
 \examples{
-
 ##test on a generated random sample
 n_samples <- 10
 data <- data.frame(

@@ -274,7 +274,7 @@
 #' `.De.raw` \tab [numeric] \tab equivalent dose reported 'as is', that is, containing infinities and negative values if they could be calculated. Bear in mind that negative values are meaningless and may be arbitrary.\cr
 #' }
 #'
-#' @section Function version: 1.9
+#' @section Function version: 1.10
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
@@ -282,7 +282,6 @@
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
 #' @references
-#'
 #' Berger, G.W., Huntley, D.J., 1989. Test data for exponential fits. Ancient TL 7, 43-46. \doi{10.26034/la.atl.1989.150}
 #'
 #' Guralnik, B., Li, B., Jain, M., Chen, R., Paris, R.B., Murray, A.S., Li, S.-H., Pagonis, P.,
@@ -299,7 +298,6 @@
 #' [minpack.lm::nlsLM], [lm], [uniroot], [lamW::lambertW0]
 #'
 #' @examples
-#'
 #' ##(1) fit growth curve for a dummy data.set and show De value
 #' data(ExampleData.LxTxData, envir = environment())
 #' temp <- fit_DoseResponseCurve(LxTxData)
@@ -493,6 +491,7 @@ fit_DoseResponseCurve <- function(
   match.idx <- stats::na.omit(match(default_cln, tolower(colnames(object))))
   if (length(match.idx) >= 3)
     object <- object[, match.idx]
+  .validate_numeric_columns(object)
 
   ## ensure consistent naming of the test dose column
   test_dose.idx <- grep("Test_Dose", colnames(object), ignore.case = TRUE)

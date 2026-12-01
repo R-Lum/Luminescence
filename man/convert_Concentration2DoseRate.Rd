@@ -67,11 +67,10 @@ The water content provided by the user should be calculated according to:
 The unit for the weight is gram (g).
 }
 \section{Function version}{
- 0.1.1
+ 0.1.2
 }
 
 \examples{
-
 ## create input template
 input <- convert_Concentration2DoseRate()
 

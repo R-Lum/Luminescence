@@ -250,7 +250,7 @@
 #' @return
 #' Returns a plot object and, optionally, a list with plot calculus data.
 #'
-#' @section Function version: 0.1.26
+#' @section Function version: 0.1.27
 #'
 #' @author
 #' Michael Dietze, GFZ Potsdam (Germany)\cr
@@ -533,6 +533,7 @@ plot_AbanicoPlot <- function(
       ## keep only the first two columns
       data_i <- data_i[, 1:2]
     }
+    .validate_numeric_columns(data_i, name = paste("Data set", i))
 
     ## remove rows with infinite values
     data_i <- .rm_inf_rows(data_i)

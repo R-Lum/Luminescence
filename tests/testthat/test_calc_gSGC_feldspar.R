@@ -1,3 +1,13 @@
+## load data
+set.seed(1234)
+n_samples <- 2
+data <- data.frame(
+    LnTn = rnorm(n=n_samples, mean=1.0, sd=0.02),
+    LnTn.error = rnorm(n=n_samples, mean=0.05, sd=0.002),
+    Lr1Tr1 = rnorm(n=n_samples, mean=1.0, sd=0.02),
+    Lr1Tr1.error = rnorm(n=n_samples, mean=0.05, sd=0.002),
+    Dr1 = rep(100,n_samples))
+
 test_that("input validation", {
   testthat::skip_on_cran()
 
@@ -31,23 +41,16 @@ test_that("input validation", {
     "'data' should have 5 columns"
   )
 
-  expect_error(calc_gSGC_feldspar(iris, n.MC = -1))
-  expect_error(calc_gSGC_feldspar(iris, plot = NA))
+  expect_error(calc_gSGC_feldspar(iris),
+               "'data' should only contain numerical values")
+  expect_error(calc_gSGC_feldspar(data, n.MC = -1),
+               "'n.MC' should be a single positive value")
+  expect_error(calc_gSGC_feldspar(data, plot = NA),
+               "'plot' should be a single logical value")
 })
 
 test_that("test functionality", {
   testthat::skip_on_cran()
-
- ##finally run with plot output
- #test on a generated random sample
- set.seed(1234)
- n_samples <- 2
-  data <- data.frame(
-    LnTn = rnorm(n=n_samples, mean=1.0, sd=0.02),
-    LnTn.error = rnorm(n=n_samples, mean=0.05, sd=0.002),
-    Lr1Tr1 = rnorm(n=n_samples, mean=1.0, sd=0.02),
-    Lr1Tr1.error = rnorm(n=n_samples, mean=0.05, sd=0.002),
-    Dr1 = rep(100,n_samples))
 
   snapshot.tolerance <- 1.5e-6
 
