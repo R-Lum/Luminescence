@@ -22,8 +22,8 @@
 #' @param gSGC.parameters [list] (*optional*):
 #' custom gSGC parameters used for fitting, provided as a named list.
 #' Nomenclature follows Li et al., 2015, i.e. `list(A, A.error, D0, D0.error,
-#' c, c.error, Y0, Y0.error, range)`, where `range` is defines the interval
-#' where the function is considered as valid, e.g. `range = c(0,250)`. If set,
+#' c, c.error, Y0, Y0.error, range)`, where `range` defines the interval
+#' where the function is considered valid, e.g. `range = c(0,250)`. If set,
 #' option `gSGC.type` will be ignored.
 #'
 #' @param n.MC [integer] (*with default*):
@@ -50,7 +50,7 @@
 #' **`@info`**\cr
 #' `$ call`` ([call]) the original function call
 #'
-#' @section Function version: 0.1.4
+#' @section Function version: 0.1.5
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -119,7 +119,7 @@ calc_gSGC<- function(
     ##set general parameters
     if (!is.null(gSGC.parameters)) {
       exp.names <- c("A", "D0", "c", "Y0")
-      exp.names <- c(exp.names, paste0(exp.names, ".error"))
+      exp.names <- c(exp.names, paste0(exp.names, ".error"), "range")
       mis.names <- setdiff(exp.names, names(gSGC.parameters))
       if (length(mis.names) > 0) {
         .throw_error("Please provide named values for all model parameters ",
@@ -136,6 +136,7 @@ calc_gSGC<- function(
       Y0 <- gSGC.parameters$Y0
       Y0.error <- gSGC.parameters$Y0.error
       range <- gSGC.parameters$range
+      .validate_class(range, "numeric", length = 2)
 
     }else{
       if (gSGC.type == "0-450") {
@@ -148,7 +149,7 @@ calc_gSGC<- function(
         Y0 <- 0.009159
         Y0.error <- 0.004795
 
-        range <- c(0.1,250)
+        range <- c(0.1, 450)
 
       }else if (gSGC.type == "0-250") {
         A <- 0.787
@@ -191,7 +192,7 @@ for(i in 1:nrow(data)){
   ##calculate mean value
   temp <- try(stats::uniroot(
       f,
-      interval = c(0.1,450),
+      interval = range,
       tol = 0.001,
       A = A,
       D0 = D0,
@@ -231,7 +232,7 @@ for(i in 1:nrow(data)){
       temp.MC.matrix[,7] <- vapply(X = 1:n.MC, FUN = function(x){
         stats::uniroot(
                 f,
-                interval = c(0.1,450),
+                interval = range,
                 tol = 0.001,
                 A = temp.MC.matrix[x,3],
                 D0 = temp.MC.matrix[x,4],
