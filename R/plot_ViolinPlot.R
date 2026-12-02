@@ -161,7 +161,7 @@ plot_ViolinPlot <- function(
     mtext = ifelse(is.sub, stat.text, ""),
     cex = 1
   ), val = list(...))
-
+  .validate_class(plot.settings$mtext, "character", length = 1, name = "'mtext'")
 
   # Plot ----------------------------------------------------------------------------------------
 

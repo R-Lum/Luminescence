@@ -596,6 +596,7 @@ plot_AbanicoPlot <- function(
   .validate_logical_scalar(y.axis)
   .validate_logical_scalar(error.bars)
   .validate_logical_scalar(interactive)
+  .validate_class(mtext, "character", length = 1)
   .validate_class(bar.col, c("character", "numeric", "integer", "logical"),
                   length = unique(c(1, length(data))), null.ok = TRUE)
   .validate_class(polygon.col, c("character", "numeric", "integer", "logical"),
@@ -705,7 +706,7 @@ plot_AbanicoPlot <- function(
     De.global <- De.global + De.add
   }
 
-  if (!is.null(line.mtext) && mtext == "" && summary.pos != "sub")
+  if (!is.null(line.mtext) && identical(mtext, "") && summary.pos != "sub")
     mtext <- line.mtext
 
   ## calculate and append statistical measures --------------------------------
@@ -1859,7 +1860,7 @@ plot_AbanicoPlot <- function(
              family = layout$abanico$font.type$summary,
              font = .font_style(layout$abanico$font.deco$summary),
              cex = layout$abanico$font.size$summary / 12)
-    } else if (mtext == "") {
+    } else if (identical(mtext, "")) {
           mtext(side = 3,
                 line = (shift.lines - 1 + add.shift - i) *
                   layout$abanico$dimension$summary / 100 ,

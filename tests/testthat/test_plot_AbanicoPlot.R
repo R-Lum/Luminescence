@@ -63,6 +63,8 @@ test_that("input validation", {
                "'legend.pos' cannot contain missing values")
   expect_error(plot_AbanicoPlot(ExampleData.DeValues, stats = NA),
                "'stats' should be of class 'character' or NULL and have length")
+  expect_error(plot_AbanicoPlot(ExampleData.DeValues, mtext = Sys.Date()),
+               "'mtext' should be of class 'character' and have length 1")
   expect_error(plot_AbanicoPlot(ExampleData.DeValues, bar.col = matrix()),
                "'bar.col' should be of class 'character', 'numeric'")
   expect_error(plot_AbanicoPlot(ExampleData.DeValues, polygon.col = array(0, 0)),
@@ -477,4 +479,8 @@ test_that("regression tests", {
 
   ## issue 1705
   expect_silent(plot_AbanicoPlot(list(ExampleData.DeValues, iris[1:10, ])))
+
+  ## issue 1869
+  expect_silent(plot_AbanicoPlot(ExampleData.DeValues, mtext = NA_character_))
+  expect_silent(plot_AbanicoPlot(CAM, summary.pos = "top", mtext = NA_character_))
 })

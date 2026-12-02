@@ -328,7 +328,7 @@ plot_Histogram <- function(
            labels = label.text[[i]],
            col = colour[2],
            cex = 0.8)
-    } else if (mtext == "") {
+    } else if (identical(mtext, "")) {
         mtext(side = 3,
               line = 1 - i,
               text = label.text[[i]],

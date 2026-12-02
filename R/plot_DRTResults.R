@@ -406,7 +406,7 @@ plot_DRTResults <- function(
   ## Plot output ------------------------------------------------------------
 
   ## determine number of subheader lines to shift the plot
-  shift.lines <- if (mtext == "") {
+  shift.lines <- if (identical(mtext, "")) {
                    if (summary.pos[1] == "sub") length(label.text) else 0
                  } else 1
 
@@ -618,7 +618,7 @@ plot_DRTResults <- function(
          cex = 0.8,
          col = col)
   } else {
-    if (mtext == "") {
+    if (identical(mtext, "")) {
       mtext(side = 3,
             line = length(label.text) - i,
             text = label.text[[i]],

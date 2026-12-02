@@ -36,6 +36,8 @@ test_that("input validation", {
                "'bw' should be a single positive value")
   expect_error(plot_KDE(df, ylim = c(0, 1)),
                "'ylim' should be of class 'numeric' and have length 4")
+  expect_error(plot_KDE(df, mtext = 1:3),
+               "'mtext' should be of class 'character' and have length 1")
 
   expect_warning(plot_KDE(df[1, ]),
                  "Single point found in dataset 1, no density calculated")
@@ -130,4 +132,7 @@ test_that("regression tests", {
   ## issue 1700
   obj <- set_RLum("RLum.Results", data = list(data = data.frame(1:10)))
   expect_silent(plot_KDE(obj))
+
+  ## issue 1869
+  expect_silent(plot_KDE(df, mtext = NA_character_))
 })
