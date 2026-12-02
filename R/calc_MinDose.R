@@ -397,7 +397,7 @@ calc_MinDose <- function(
   if (!is.null(init.values)) {
     exp.names <- c("gamma", "sigma", "p0", "mu")
     mis.names <- setdiff(exp.names, names(init.values))
-    if (length(init.values) < length(exp.names) || length(mis.names) > 0) {
+    if (length(mis.names) > 0) {
       .throw_error("Please provide named values for all model parameters ",
                    "in 'init.values'. Missing parameters: ",
                    toString(mis.names))
