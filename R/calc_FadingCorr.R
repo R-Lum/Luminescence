@@ -1,11 +1,13 @@
-#'@title Fading Correction after Huntley & Lamothe (2001)
+#' @title Fading Correction after Huntley & Lamothe (2001)
 #'
-#'@description Apply a fading correction according to Huntley & Lamothe (2001) for a given
-#'\eqn{g}-value and a given \eqn{t_{c}}
+#' @description
+#' Apply a fading correction according to Huntley & Lamothe (2001) for a given
+#' \eqn{g}-value and a given \eqn{t_{c}}.
 #'
-#'@details
-#'This function solves the equation used for correcting the fading affected age
-#'including the error for a given \eqn{g}-value according to Huntley & Lamothe (2001):
+#' @details
+#' This function solves the equation used for correcting the fading affected
+#' age including the error for a given \eqn{g}-value according to Huntley &
+#' Lamothe (2001):
 #'
 #'\deqn{
 #' \frac{A_{f}}{A} = 1 - \kappa * \Big[\ln(\frac{A}{t_c}) - 1\Big]
@@ -131,7 +133,8 @@
 #' @param verbose [logical] (*with default*):
 #' enable/disable output to the terminal.
 #'
-#' @return Returns an S4 object of type [Luminescence::RLum.Results-class].\cr
+#' @return
+#' Returns an S4 object of type [Luminescence::RLum.Results-class].\cr
 #'
 #' Slot: **`@data`**\cr
 #' \tabular{lll}{
@@ -147,13 +150,13 @@
 #'  `info` \tab [character] \tab the original function call
 #' }
 #'
-#'
-#' @note Special thanks to Sébastien Huot for his support and clarification via e-mail.
-#'
+#' @note
+#' Special thanks to Sébastien Huot for his support and clarification via e-mail.
 #'
 #' @section Function version: 0.4.4
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Results-class], [Luminescence::analyse_FadingMeasurement],
 #' [Luminescence::get_RLum], [uniroot]
@@ -166,7 +169,6 @@
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' ##run the examples given in the appendix of Huntley and Lamothe, 2001
 #'
 #' ##(1) faded age: 100 a

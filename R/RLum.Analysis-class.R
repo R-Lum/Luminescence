@@ -32,7 +32,6 @@
 #' @keywords classes methods
 #'
 #' @examples
-#'
 #' ## show method
 #' showClass("RLum.Analysis")
 #'

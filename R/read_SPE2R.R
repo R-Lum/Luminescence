@@ -77,7 +77,6 @@
 #' @keywords IO
 #'
 #' @examples
-#'
 #' ## to run examples uncomment lines and run the code
 #'
 #' ##(1) Import data as RLum.Data.Spectrum object

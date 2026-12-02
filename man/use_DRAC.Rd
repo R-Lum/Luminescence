@@ -42,7 +42,8 @@ if the version has changed, but not the column order
 }}
 }
 \value{
-Returns an \link[=RLum.Results-class]{RLum.Results} object containing the following elements:
+Returns an \link[=RLum.Results-class]{RLum.Results} object containing the
+following elements:
 
 \item{DRAC}{\link{list}: a named list containing the following elements in slot \verb{@data}:
 
@@ -72,7 +73,6 @@ CSV file is passed to the DRAC website and results are re-imported into R.
 }
 
 \examples{
-
 ## (1) Method using the DRAC spreadsheet
 
 file <-  "/PATH/TO/DRAC_Input_Template.csv"

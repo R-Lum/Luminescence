@@ -72,7 +72,6 @@
 #' @keywords IO manip
 #'
 #' @examples
-#'
 #' ##merge two objects
 #' data(ExampleData.BINfileData, envir = environment())
 #'

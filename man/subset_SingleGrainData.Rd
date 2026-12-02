@@ -14,7 +14,7 @@ input object with the data to subset.}
 selection table with two columns for position and grain, respectively.}
 }
 \value{
-A subset \link[=Risoe.BINfileData-class]{Risoe.BINfileData} object
+A subset \link[=Risoe.BINfileData-class]{Risoe.BINfileData} object.
 }
 \description{
 Most measured single grains do not exhibit light and it usually makes sense
@@ -25,7 +25,6 @@ to subset single grain datasets using a table of position and grain pairs.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.BINfileData, envir = environment())
 

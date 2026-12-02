@@ -38,10 +38,12 @@
 #' wavelength has the lowest energy value and the shortest wavelength the
 #' highest. While this is correct, some R functions expect increasing x-values.
 #'
-#' @return The same object class as provided as input is returned.
+#' @return
+#' The same object class as provided as input is returned.
 #'
-#' @note This conversion works solely for emission spectra. In case of absorption spectra only
-#' the x-axis has to be converted.
+#' @note
+#' This conversion works solely for emission spectra. In case of absorption
+#' spectra, only the x-axis has to be converted.
 #'
 #' @section Function version: 0.1.2
 #'
@@ -49,8 +51,6 @@
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @seealso [Luminescence::RLum.Data.Spectrum-class], [Luminescence::plot_RLum]
-#'
-#' @keywords IO
 #'
 #' @references
 #' Blasse, G., Grabmaier, B.C., 1994. Luminescent Materials. Springer.
@@ -71,6 +71,8 @@
 #'
 #' Wang, Y., Townsend, P.D., 2013. Potential problems in collection and data processing of
 #' luminescence signals. Journal of Luminescence 142, 202–211. \doi{10.1016/j.jlumin.2013.03.052}
+#'
+#' @keywords IO
 #'
 #' @examples
 #' ##(1) Literature example after Mooney et al. (2013)

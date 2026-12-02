@@ -50,7 +50,6 @@ such as \code{ggplot2}.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 

@@ -57,7 +57,7 @@ calculation (e.g. 2nd or 3rd value).
 }
 \note{
 Please consider the requirements and the constraints of this method
-(see Fuchs & Lang, 2001)
+(see Fuchs & Lang, 2001).
 }
 \section{Function version}{
  0.4.2

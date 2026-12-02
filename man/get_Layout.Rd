@@ -32,7 +32,6 @@ definitions (\code{user.layout <- get_Layout(data = "empty")}).
 }
 
 \examples{
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 

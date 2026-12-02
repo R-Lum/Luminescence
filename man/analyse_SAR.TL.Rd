@@ -61,8 +61,8 @@ returned containing the following elements:
 The output should be accessed using the function \link{get_RLum}.
 }
 \description{
-The function performs a SAR TL analysis on a
-\link[=RLum.Analysis-class]{RLum.Analysis} object including growth curve fitting.
+The function performs a SAR TL analysis on a \link[=RLum.Analysis-class]{RLum.Analysis}
+object including growth curve fitting.
 }
 \details{
 This function performs a SAR TL analysis on a set of curves. The SAR
@@ -89,7 +89,6 @@ No TL curves will be removed from the input object without further warning.
 }
 
 \examples{
-
 ##load data
 data(ExampleData.BINfileData, envir = environment())
 

@@ -4,7 +4,8 @@
 #' The function performs an analysis of post-IR IRSL sequences including curve
 #' fitting on [Luminescence::RLum.Analysis-class] objects.
 #'
-#' @details To allow post-IR IRSL protocol (Thomsen et al., 2008) measurement
+#' @details
+#' To allow post-IR IRSL protocol (Thomsen et al., 2008) measurement
 #' analyses, this function has been written as an extended wrapper for
 #' [Luminescence::analyse_SAR.CWOSL], thus facilitating an entire sequence analysis in
 #' one run. With this, its functionality is strictly limited by the
@@ -93,7 +94,8 @@
 #'
 #' @section Function version: 0.2.8
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::analyse_SAR.CWOSL], [Luminescence::calc_OSLLxTxRatio],
 #' [Luminescence::plot_DoseResponseCurve], [Luminescence::fit_DoseResponseCurve]
@@ -113,7 +115,6 @@
 #' @keywords datagen plot
 #'
 #' @examples
-#'
 #' ### NOTE: For this example existing example data are used. These data are non pIRIR data.
 #' ###
 #' ##(1) Compile example data set based on existing example data (SAR quartz measurement)

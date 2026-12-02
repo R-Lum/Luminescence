@@ -49,8 +49,8 @@ For transforming the wavelength axis (x-values) the equation as follow is used
 \deqn{E = hc/\lambda}
 }
 \note{
-This conversion works solely for emission spectra. In case of absorption spectra only
-the x-axis has to be converted.
+This conversion works solely for emission spectra. In case of absorption
+spectra, only the x-axis has to be converted.
 }
 \section{Function version}{
  0.1.2

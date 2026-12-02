@@ -55,8 +55,8 @@ Slot \code{data} contains a \link{list} with the following structure:
 }\if{html}{\out{</div>}}
 }
 \description{
-Calculate \code{Lx/Tx} ratios from a given set of decomposed
-CW-OSL curves decomposed by \code{OSLdecomposition::RLum.OSL_decomposition}.
+Calculate \code{Lx/Tx} ratios from a given set of CW-OSL curves decomposed by
+\code{OSLdecomposition::RLum.OSL_decomposition}.
 }
 \section{Function version}{
  0.1.1

@@ -73,7 +73,7 @@ of a curve.
 \item \code{norm = 2.2}: Curve values are normalised to a positive number (e.g., 2.2).
 }
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{normalise_RLum(list)}: Returns a \link{list} of \link[=RLum-class]{RLum} objects with all supported
 elements normalised; elements that are neither
@@ -97,7 +97,6 @@ the argument \code{norm}
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.CW_OSL_Curve, envir = environment())
 

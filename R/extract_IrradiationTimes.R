@@ -70,13 +70,6 @@
 #' @param txtProgressBar [logical] (*with default*):
 #' enable/disable the progress bar during import and export.
 #'
-#' @note The function can be also used to extract irradiation times from
-#' [Luminescence::RLum.Analysis-class] objects imported via [Luminescence::read_BIN2R] with option
-#' `fastForward = TRUE`, or in combination with
-#' [Luminescence::Risoe.BINfileData2RLum.Analysis].
-#' Unfortunately the timestamp might not be very precise (or even invalid),
-#' but it allows to essentially treat different formats in a similar manner.
-#'
 #' @return
 #' An [Luminescence::RLum.Results-class] object is returned with the
 #' following structure:
@@ -96,6 +89,14 @@
 #'
 #' In the self call mode (input is a `list` of [Luminescence::RLum.Analysis-class] objects
 #' a list of [Luminescence::RLum.Results-class] is returned.
+#'
+#' @note
+#' The function can be also used to extract irradiation times from
+#' [Luminescence::RLum.Analysis-class] objects imported via [Luminescence::read_BIN2R] with option
+#' `fastForward = TRUE`, or in combination with
+#' [Luminescence::Risoe.BINfileData2RLum.Analysis].
+#' Unfortunately the timestamp might not be very precise (or even invalid),
+#' but it allows to essentially treat different formats in a similar manner.
 #'
 #' @note
 #' The produced output object contains still the irradiation steps to

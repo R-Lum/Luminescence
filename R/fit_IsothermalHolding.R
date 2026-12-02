@@ -1,8 +1,10 @@
 #' @title Fit Isothermal Holding Data
 #'
-#' @description ##TODO
+#' @description
+#' ##TODO
 #'
-#' @details ##TODO
+#' @details
+#' ##TODO
 #'
 #' @param data [character] or [data.frame] (**required**): file path or data
 #' frame with 5 columns named "SAMPLE", "TEMP", "TIME", "LxTx", "LxTx_ERROR".
@@ -32,15 +34,6 @@
 #' @param ... further arguments and graphical parameters that will be passed
 #' to the `plot` function.
 #'
-#' @section Function version: 0.1.0
-#'
-#' @author
-#' Svenja Riedesel, DTU Risø (Denmark)\cr
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-#' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
-#'
-#' @keywords datagen
-#'
 #' @return
 #' The function returns an [Luminescence::RLum.Results-class] object and an *optional* plot.
 #' The object returned contains the following elements:
@@ -51,6 +44,13 @@
 #'
 #' It may return `NULL` if no model could be fitted.
 #'
+#' @section Function version: 0.1.0
+#'
+#' @author
+#' Svenja Riedesel, DTU Risø (Denmark)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
+#'
 #' @seealso [Luminescence::analyse_ThermochronometryData], [Luminescence::analyse_FadingMeasurement]
 #'
 #' @references
@@ -58,6 +58,8 @@
 #' thermal stability of the infrared stimulated luminescence
 #' from K-feldspar, Journal of Luminescence 136 (2013) 5–10.
 #' \doi{10.1016/j.jlumin.2012.08.043}
+#'
+#' @keywords datagen
 #'
 #' @examples
 #' # example code ##TODO

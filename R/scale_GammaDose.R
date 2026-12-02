@@ -130,7 +130,6 @@
 #' @param ... Further parameters passed to [barplot].
 #'
 #' @return
-#'
 #' After performing the calculations the user is provided with different outputs.
 #' 1. The total gamma dose rate received by the sample (+/- uncertainties) as a
 #' print in the console.
@@ -182,13 +181,11 @@
 #' - A barplot visualising the contribution of each layer to the total dose rate
 #' received by the sample in the target layer.
 #'
-#' @section Function version: 0.1.4
-#'
-#' @keywords datagen
-#'
 #' @note
 #' This function has **BETA** status. If possible, results should be
 #' cross-checked.
+#'
+#' @section Function version: 0.1.4
 #'
 #' @author
 #' Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
@@ -196,11 +193,14 @@
 #' Christoph Burow, University of Cologne (Germany) \cr
 #' Based on an excel spreadsheet and accompanying macro written by Ian Bailiff.
 #'
+#' @section Acknowledgements:
+#' We thank Dr Ian Bailiff for the provision of an excel spreadsheet, which has
+#' been very helpful when writing this function.
+#'
 #' @seealso [Luminescence::ExampleData.ScaleGammaDose],
 #' [Luminescence::BaseDataSet.ConversionFactors], [stats::approx], [barplot]
 #'
 #' @references
-#'
 #' Aitken, M.J., 1985. Thermoluminescence Dating. Academic Press, London.
 #'
 #' Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update.
@@ -217,13 +217,9 @@
 #' A re-evaluation of radiation dose-rate conversion factors. Mediterranean
 #' Archaeology and Archaeometry 13, 1-15.
 #'
-#' @section Acknowledgements:
-#'
-#' We thank Dr Ian Bailiff for the provision of an excel spreadsheet, which has
-#' been very helpful when writing this function.
+#' @keywords datagen
 #'
 #' @examples
-#'
 #' # Load example data
 #' data("ExampleData.ScaleGammaDose", envir = environment())
 #'

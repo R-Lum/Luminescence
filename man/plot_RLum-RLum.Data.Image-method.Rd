@@ -34,7 +34,7 @@ to the specific plot functions. Standard supported parameters are \code{xlim},
 over different images), \code{stretch}, \code{digits}, scientific (\code{TRUE} or \code{FALSE}).}
 }
 \value{
-Returns a plot.
+Produces a plot.
 }
 \description{
 The function provides very basic plot functionality for image data of an
@@ -42,8 +42,8 @@ The function provides very basic plot functionality for image data of an
 plotting, it is recommended to use more powerful packages for image processing.
 }
 \note{
-The axes limits (\code{xlim}, \code{ylim}, \code{zlim}) work directly on the object,
-so that regardless of the chosen limits, the image parameters can be adjusted
+The axes limits (\code{xlim}, \code{ylim}, \code{zlim}) work directly on the object, so
+that regardless of the chosen limits, the image parameters can be adjusted
 for best visibility. However, in particular for z-scale limits, this is not
 always desirable; use \code{zlim_image} to maintain a particular value range over
 a series of images.

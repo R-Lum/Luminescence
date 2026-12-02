@@ -28,7 +28,6 @@ Objects can be created by calls of the form \code{new("RLum.Results", ...)}.
 }
 
 \examples{
-
 showClass("RLum.Results")
 
 ##create an empty object from this class

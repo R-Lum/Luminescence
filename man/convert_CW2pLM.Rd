@@ -45,7 +45,6 @@ resolution of at least 0.05 s/channel.
 }
 
 \examples{
-
 ##read curve from CWOSL.SAR.Data transform curve and plot values
 data(ExampleData.BINfileData, envir = environment())
 

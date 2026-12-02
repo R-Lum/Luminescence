@@ -81,14 +81,14 @@ calc_CobbleDoseRate(ExampleData.CobbleData)
 
 }
 \references{
-Riedesel, S., Autzen, M., 2020. Beta and gamma dose rate attenuation in rocks and sediment.
-Radiation Measurements 133, 106295.
+Riedesel, S., Autzen, M., 2020. Beta and gamma dose rate attenuation in rocks
+and sediment. Radiation Measurements 133, 106295.
 }
 \seealso{
 \link{convert_Concentration2DoseRate}
 }
 \author{
 Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
-Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)
+Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 }
 \keyword{datagen}

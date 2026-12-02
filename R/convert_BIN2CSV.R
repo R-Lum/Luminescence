@@ -1,8 +1,9 @@
 #' @title Export Risoe BIN-file(s) to CSV-files
 #'
-#' @description This function is a wrapper function around the functions [Luminescence::read_BIN2R] and
-#' [Luminescence::write_RLum2CSV] and it imports a Risoe BIN-file and directly exports its
-#' content to CSV-files. If nothing is set for the argument `path`
+#' @description
+#' This function is a wrapper function around [Luminescence::read_BIN2R] and
+#' [Luminescence::write_RLum2CSV]. It imports a Risoe BIN-file and directly
+#' exports its content to CSV-files. If nothing is set for the argument `path`
 #' ([Luminescence::write_RLum2CSV]) the input folder will become the output folder.
 #'
 #' @param file [character] (**required**):
@@ -17,7 +18,8 @@
 #'
 #' @section Function version: 0.1.0
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data-class], [Luminescence::RLum.Results-class],
 #' [utils::write.table], [Luminescence::write_RLum2CSV], [Luminescence::read_BIN2R]
@@ -25,7 +27,6 @@
 #' @keywords IO
 #'
 #' @examples
-#'
 #' ##transform Risoe.BINfileData values to a list
 #' data(ExampleData.BINfileData, envir = environment())
 #' convert_BIN2CSV(subset(CWOSL.SAR.Data, POSITION == 1), export = FALSE)
@@ -36,7 +37,6 @@
 #'
 #' ##convert
 #' convert_BIN2CSV(file)
-#'
 #' }
 #'
 #' @export

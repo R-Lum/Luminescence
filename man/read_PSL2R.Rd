@@ -69,7 +69,6 @@ function can be updated.
 }
 
 \examples{
-
 # (1) Import PSL file to R
 
 file <- system.file("extdata", "DorNie_0016.psl", package = "Luminescence")

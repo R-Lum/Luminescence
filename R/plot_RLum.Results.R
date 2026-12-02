@@ -17,7 +17,8 @@
 #' @param ... further arguments and graphical parameters will be passed to
 #' the `plot` function.
 #'
-#' @return Returns multiple plots.
+#' @return
+#' Produces multiple plots.
 #'
 #' @note
 #' Not all arguments available for [plot] will be passed!

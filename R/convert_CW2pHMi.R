@@ -117,7 +117,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ##(1) - simple transformation
 #'
 #' ##load CW-OSL curve data

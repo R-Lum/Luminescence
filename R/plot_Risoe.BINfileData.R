@@ -68,7 +68,8 @@
 #'
 #' @param ... further undocumented plot arguments.
 #'
-#' @return Returns a plot.
+#' @return
+#' Produces a plot.
 #'
 #' @note
 #' The function has been successfully tested for the Sequence Editor file

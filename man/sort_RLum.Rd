@@ -65,7 +65,6 @@ lead to the impression that the sorting did not work.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 obj <- OSL.SARMeasurement$Sequence.Object[1:9]

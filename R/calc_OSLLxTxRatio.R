@@ -237,7 +237,6 @@
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' ##load data
 #' data(ExampleData.LxTxOSLData, envir = environment())
 #'

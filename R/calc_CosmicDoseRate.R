@@ -154,7 +154,6 @@
 #' for near-surface samples as there is no equation known to the author of this
 #' function at the time of writing.
 #'
-#'
 #' @section Function version: 0.5.3
 #'
 #' @author
@@ -189,7 +188,6 @@
 #' thermoluminescence dating. Latitude, altitude and depth dependences. PACT 6, 17-25.
 #'
 #' @examples
-#'
 #' ##(1) calculate cosmic dose rate (one absorber)
 #' calc_CosmicDoseRate(depth = 2.78, density = 1.7,
 #'                     latitude = 38.06451, longitude = 1.49646,

@@ -74,8 +74,8 @@ enable/disable the plot output.}
 \code{cdf_ADr_quantiles} (\code{TRUE}/\code{FALSE}), \code{legend.pos}, \code{legend} (\code{TRUE}/\code{FALSE})}
 }
 \value{
-The function returns a plot if \code{plot = TRUE} and an \link[=RLum.Results-class]{RLum.Results}
-object with the following slots:
+The function produces a plot if \code{plot = TRUE}, and returns an
+\link[=RLum.Results-class]{RLum.Results} object with the following slots:
 
 \verb{@data}\cr
 \code{.. $Ages}: a \link{numeric} vector with the modelled ages to be further analysed or visualised\cr
@@ -187,10 +187,10 @@ Critical Reviews in Analytical Chemistry 36, 221–242. \doi{10.1080/10408340600
 \link{plot_OSLAgeSummary}, \link[rjags:rjags]{rjags::rjags}, \link[mclust:mclust-package]{mclust::mclust-package}
 }
 \author{
-Anne Philippe, Université de Nantes (France),
-Jean-Michel Galharret, Université de Nantes (France),
-Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France),
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Anne Philippe, Université de Nantes (France)\cr
+Jean-Michel Galharret, Université de Nantes (France)\cr
+Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}
 \keyword{distribution}

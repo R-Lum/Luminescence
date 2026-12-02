@@ -93,7 +93,6 @@ and \link[=RLum.Data-class]{RLum.Data} objects.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.BINfileData, envir = environment())
 

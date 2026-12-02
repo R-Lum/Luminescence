@@ -36,19 +36,19 @@
 #' `"show_n_neighbours"` (indicates numbers of neighbours) and the normal
 #' base plot `pch` options.
 #'
-#' @details Note that this function plots on the y-axis the mean of the neighbours, while the function
+#' @return
+#' Returns (invisibly) a data frame with plotting coordinates and
+#' grain location id's, for creating user-defined plots.
+#'
+#' @note
+#' Note that this function plots on the y-axis the mean of the neighbours, while the function
 #' [Luminescence::calc_MoransI] by default will for its global calculation weight every border the same. So, grain locations
 #' with 1, 2 or 3 neighbours will appear higher on the y-axis than their influence on Moran's I justify -- apart
 #' from scaling, this explains a part of the differences of Moran's scatter plots between different packages.
 #' Also note that island' grain locations (=those not bordering other grains) are left out of these plots but
 #' might still influence Moran's I calculations.
 #'
-#' @return
-#' Returns (invisibly) a data frame with plotting coordinates and
-#' grain location id's, for creating user-defined plots.
-#'
-#' @examples
-#' plot_MoranScatterplot(1:100)
+#' @section Function version: 0.1
 #'
 #' @author
 #' Anna-Maartje de Boer, Wageningen University & Research (The Netherlands)\cr
@@ -58,6 +58,9 @@
 #' de Boer, A-M., Steinbuch, L., Heuvelink, G.B.M., Wallinga, J., 2025.
 #' A novel method to assess crosstalk in single-grain luminescence detection.
 #' Radiation Measurements 186, 107459. \doi{10.1016/j.radmeas.2025.107459}
+#'
+#' @examples
+#' plot_MoranScatterplot(1:100)
 #'
 #' @export
 plot_MoranScatterplot <- function(

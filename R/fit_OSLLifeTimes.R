@@ -79,7 +79,6 @@
 #' object is of type [Luminescence::RLum.Analysis-class] this arguments can be provided as a [list].
 #'
 #' @return
-#'
 #' -----------------------------------\cr
 #' `[ NUMERICAL OUTPUT ]`\cr
 #' -----------------------------------\cr

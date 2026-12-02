@@ -4,7 +4,7 @@
 \alias{extdata}
 \title{Collection of External Data}
 \description{
-Description and listing of data provided in the folder \code{data/extdata}
+Description and listing of data provided in the folder \code{data/extdata}.
 }
 \details{
 The \strong{R} package \code{Luminescence} includes a number of raw data files, which are mostly used in

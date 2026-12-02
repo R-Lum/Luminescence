@@ -83,8 +83,8 @@ The original function call
 }
 }
 \description{
-The function provides the analysis of cross-talk measurements
-on a FI lexsyg SMART reader using Al2O3:C chips.
+The function provides the analysis of cross-talk measurements on a FI
+lexsyg SMART reader using Al2O3:C chips.
 }
 \section{Function version}{
  0.1.5
@@ -107,6 +107,6 @@ Geochronometria 45, 56-67. \doi{10.1515/geochr-2015-0086}
 \link{analyse_Al2O3C_ITC}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}

@@ -79,7 +79,6 @@ background for both curves results in a zero error and is therefore set to \code
 }
 
 \examples{
-
 ##load package example data
 data(ExampleData.BINfileData, envir = environment())
 

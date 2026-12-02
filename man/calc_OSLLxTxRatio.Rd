@@ -233,7 +233,6 @@ own \code{sigmab} value or use \code{background.count.distribution = "poisson"}.
 }
 
 \examples{
-
 ##load data
 data(ExampleData.LxTxOSLData, envir = environment())
 

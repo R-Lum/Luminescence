@@ -20,16 +20,16 @@
 #' Returns an [Luminescence::RLum.Data.Image-class] object. Results are
 #' returned as a list when multiple files are processed or `file` is a list.
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
 #' @section Function version: 0.2.1
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #'@seealso [tiff::readTIFF], [Luminescence::RLum.Data.Image-class]
 #'
 #'@keywords IO
 #'
 #'@examples
-#'
 #'## use system file
 #'file <- system.file("extdata", "TIFFfile.tif", package = "Luminescence")
 #'

@@ -126,7 +126,7 @@ due to unstable signal components. Quaternary Geochronology 4, 353-362.
 }
 \seealso{
 \link{fit_CWCurve}, \link{get_RLum}, \link[=RLum.Analysis-class]{RLum.Analysis},
-\link[=RLum.Results-class]{RLum.Results}, \link[=RLum.Data.Curve-class]{RLum.Data.Curve}
+[\link[=RLum.Data.Curve-class]{RLum.Data.Curve}
 }
 \author{
 Georgina E. King, University of Bern (Switzerland) \cr

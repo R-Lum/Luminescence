@@ -6,7 +6,6 @@
 #' in Kars et al. (2008) or Guralnik et al. (2015).
 #'
 #' @details
-#'
 #' This function applies the approach described in Kars et al. (2008) or Guralnik et al. (2015),
 #' which are both developed from the model of Huntley (2006), to calculate the expected sample
 #' specific fraction of saturation of a feldspar and also to calculate fading
@@ -199,7 +198,8 @@
 #' particular `mode` for the De calculation mode, `fit.force_through_origin`,
 #' and `fit.bounds`).
 #'
-#' @return An [Luminescence::RLum.Results-class] object is returned:
+#' @return
+#' An [Luminescence::RLum.Results-class] object is returned:
 #'
 #' Slot: **@data**\cr
 #'
@@ -222,6 +222,10 @@
 #' `args` \tab `list` \tab arguments of the original function call \cr
 #' }
 #'
+#' @note
+#' This function has BETA status, in particular for the GOK implementation.
+#' Please verify your results carefully.
+#'
 #' @section Function version: 0.4.10
 #'
 #' @author
@@ -229,11 +233,6 @@
 #' Christoph Burow, University of Cologne (Germany) \cr
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
-#'
-#' @keywords datagen
-#'
-#' @note This function has BETA status, in particular for the GOK implementation. Please verify
-#' your results carefully.
 #'
 #' @references
 #' Kars, R.H., Wallinga, J., Cohen, K.M., 2008. A new approach towards anomalous fading correction for feldspar
@@ -253,6 +252,8 @@
 #'
 #' Morthekai, P., Jain, M., Cunha, P.P., Azevedo, J.M., Singhvi, A.K., 2011. An attempt to correct
 #' for the fading in million year old basaltic rocks. Geochronometria 38(3), 223-230.
+#'
+#' @keywords datagen
 #'
 #' @examples
 #' ## Load example data (sample UNIL/NB123, see ?ExampleData.Fading)

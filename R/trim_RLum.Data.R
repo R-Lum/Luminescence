@@ -37,11 +37,13 @@
 #' value beyond the second is silently ignored. If nothing is set (default),
 #' then all curves are trimmed to the same maximum length.
 #'
-#'@returns A trimmed object or [list] of such objects similar to the input objects
+#' @return
+#' A trimmed object or [list] of such objects similar to the input objects.
 #'
 #'@section Function version: 0.2
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#'@author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #'@seealso [Luminescence::RLum.Data-class], [Luminescence::RLum.Analysis-class]
 #'

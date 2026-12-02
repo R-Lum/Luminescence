@@ -134,7 +134,6 @@ and using the function \link[graphics:legend]{graphics::legend} instead.
 }
 
 \examples{
-
 ## (For legal reasons no real filter data are provided)
 
 ## Create filter sets
@@ -164,7 +163,7 @@ plot_FilterCombinations(filters = list(filter1, filter2), interactive = TRUE)
 \link[=RLum.Results-class]{RLum.Results}, \link{approx}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{aplot}
 \keyword{datagen}

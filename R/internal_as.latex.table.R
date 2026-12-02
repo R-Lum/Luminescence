@@ -32,6 +32,9 @@
 #'
 #' @param ... options: `verbose`
 #'
+#' @return
+#' Returns LaTeX code
+#'
 #' @section Function version: 0.2.1
 #'
 #' @author
@@ -39,9 +42,6 @@
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @keywords internal
-#'
-#' @return
-#' Returns LaTeX code
 #'
 #' @examples
 #'  df <- data.frame(x = 1:10, y = letters[1:10])

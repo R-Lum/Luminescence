@@ -10,20 +10,20 @@
 #' @param selection [data.frame], [matrix] (**required**):
 #' selection table with two columns for position and grain, respectively.
 #'
-#' @return A subset [Luminescence::Risoe.BINfileData-class] object
+#' @return
+#' A subset [Luminescence::Risoe.BINfileData-class] object.
 #'
 #' @section Function version: 0.1.1
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
-#'@keywords manip datagen
-#'
 #'@seealso [Luminescence::Risoe.BINfileData-class], [Luminescence::read_BIN2R],
 #'[Luminescence::verify_SingleGrainData]
 #'
-#'@examples
+#' @keywords manip datagen
 #'
+#'@examples
 #'## load example data
 #'data(ExampleData.BINfileData, envir = environment())
 #'

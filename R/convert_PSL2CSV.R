@@ -1,10 +1,11 @@
 #' @title Export PSL-file(s) to CSV-files
 #'
-#' @description This function is a wrapper function around the functions [Luminescence::read_PSL2R] and
-#' [Luminescence::write_RLum2CSV] and it imports an PSL-file (SUERC portable OSL reader file format)
-#' and directly exports its content to CSV-files.
-#' If nothing is set for the argument `path` ([Luminescence::write_RLum2CSV]) the input folder will
-#' become the output folder.
+#' @description
+#' This function is a wrapper function around [Luminescence::read_PSL2R] and
+#' [Luminescence::write_RLum2CSV]. It imports a PSL-file (SUERC portable OSL
+#' reader file format) and directly exports its content to CSV-files.
+#' If nothing is set for the argument `path` ([Luminescence::write_RLum2CSV]),
+#' the input folder will become the output folder.
 #'
 #' @param file [character] (**required**):
 #' name of the PSL-file to be converted to CSV-files
@@ -36,7 +37,6 @@
 #' @keywords IO
 #'
 #' @examples
-#'
 #' ## export into single data.frame
 #' file <- system.file("extdata/DorNie_0016.psl", package="Luminescence")
 #' convert_PSL2CSV(file, export = FALSE, single_table = TRUE)

@@ -1,12 +1,14 @@
 #' @title Convert Nuclide Activities to Abundance and Vice Versa
 #'
-#' @description The function performs the conversion of the specific activities into
+#' @description
+#' The function performs the conversion of the specific activities into
 #' mass abundance and vice versa for the radioelements U, Th, and K to
 #' harmonise the measurement unit with the required data input unit of
 #' potential analytical tools for, e.g. dose rate calculation or related
 #' functions such as [Luminescence::use_DRAC].
 #'
-#' @details The conversion from nuclide activity of a sample to nuclide concentration
+#' @details
+#' The conversion from nuclide activity of a sample to nuclide concentration
 #' is performed using conversion factors that are based on the mass-related
 #' specific activity of the respective nuclide.
 #'
@@ -56,9 +58,23 @@
 #' @param verbose [logical] (*with default*):
 #' enable/disable output to the terminal.
 #'
+#' @return
+#' Returns an [Luminescence::RLum.Results-class] object with a [data.frame]
+#' containing inputs and newly calculated values. Please not that the column
+#' header µg/g is written as `mug/g` due to the R requirement to maintain
+#' packages portable using  ASCII characters only.
+#'
+#' @note
+#' Although written otherwise for historical reasons. Input values must be element values.
+#' For instance, if a value is provided for U-238 the function assumes that this value
+#' represents the sum (activity or abundance) of U-238, U-235 and U-234.
+#' In other words, 1 µg/g of U means that this is the composition of 0.992 parts of U-238,
+#' 0.000054 parts of U-234, and 0.00072 parts of U-235.
+#'
 #' @section Function version: 0.1.2
 #'
-#' @author Margret C. Fuchs, Helmholtz-Institute Freiberg for Resource Technology (Germany)
+#' @author
+#' Margret C. Fuchs, Helmholtz-Institute Freiberg for Resource Technology (Germany)
 #'
 #' @references
 #' Debertin, K., Helmer, R.G., 1988. Gamma- and X-ray Spectrometry with
@@ -70,19 +86,7 @@
 #'
 #' @keywords IO
 #'
-#' @note Although written otherwise for historical reasons. Input values must be element values.
-#' For instance, if a value is provided for U-238 the function assumes that this value
-#' represents the sum (activity or abundance) of U-238, U-235 and U-234.
-#' In other words, 1 µg/g of U means that this is the composition of 0.992 parts of U-238,
-#' 0.000054 parts of U-234, and 0.00072 parts of U-235.
-#'
-#' @return Returns an [Luminescence::RLum.Results-class] object with a [data.frame] containing
-#' input and newly calculated values. Please not that in the column header µg/g
-#' is written as `mug/g` due to the R requirement to maintain packages portable using
-#' ASCII characters only.
-#'
 #' @examples
-#'
 #' ##construct data.frame
 #' data <- data.frame(
 #'  NUCLIDES = c("U-238", "Th-232", "K-40"),

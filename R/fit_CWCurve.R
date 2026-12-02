@@ -127,7 +127,6 @@
 #' sum for this values.
 #'
 #' @note
-#'
 #' **Beta version - This function has not been properly tested yet and**
 #' **should therefore not be used for publication purposes!**
 #'
@@ -159,7 +158,6 @@
 #' @keywords dplot models
 #'
 #' @examples
-#'
 #' ##load data
 #' data(ExampleData.CW_OSL_Curve, envir = environment())
 #'

@@ -1,7 +1,8 @@
 #' @title Apply crosstalk
 #'
-#' @description Add crosstalk, evenly spread in rook (top-right-bottom-left)
-#' directions, to all grain whole locations on one measurement discs
+#' @description
+#' Add crosstalk, evenly spread in rook (top-right-bottom-left) directions,
+#' to all grain whole locations on one measurement discs
 #' (=on position on a measurement wheel in a reader). An
 #' added crosstalk value of as example 0.2 means that 0.2 of the value of
 #' the central grain is added to each grain in the rook directions. This is an additive
@@ -9,7 +10,8 @@
 #' turn increase because of crosstalk from its neighbours).
 #' This function is used for simulations: can this added crosstalk be detected?
 #'
-#' @details If an element in `object` is `NA`, it is internally set to 0, so it will not
+#' @details
+#' If an element in `object` is `NA`, it is internally set to 0, so it will not
 #' be added.
 #'
 #' @param object [Luminescence::RLum.Results-class] or [numeric] (**required**):
@@ -21,8 +23,6 @@
 #' A single number quantifying the added
 #' crosstalk. Defaults for testing purposes to 0.2. Can be any number, even negative,
 #' but for realistic simulations we suggest something between 0 and 0.25.
-#'
-#' @keywords manip
 #'
 #' @return
 #' A vector of size 100, with the value at each grain hole location including
@@ -36,6 +36,8 @@
 #' de Boer, A-M., Steinbuch, L., Heuvelink, G.B.M., Wallinga, J., 2025.
 #' A novel method to assess crosstalk in single-grain luminescence detection.
 #' Radiation Measurements 186, 107459. \doi{10.1016/j.radmeas.2025.107459}
+#'
+#' @keywords manip
 #'
 #' @examples
 #' ## Create artificial disc observation

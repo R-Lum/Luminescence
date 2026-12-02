@@ -3,7 +3,8 @@
 #' \figure{Luminescence_logo.png}{options: width="75" alt="r-luminescence.org"}
 #' }
 #'
-#' @description A collection of various R functions for the purpose of luminescence dating
+#' @description
+#' A collection of various R functions for the purpose of luminescence dating
 #' data analysis. This includes, amongst others, data import, export,
 #' application of age models, curve deconvolution, sequence analysis and
 #' plotting of equivalent dose distributions.
@@ -440,12 +441,12 @@ NULL
 #' @title Example data from a SAR OSL and SAR TL measurement for the package
 #' Luminescence
 #'
-#' @description Example data from a SAR OSL and TL measurement for package Luminescence
-#' directly extracted from a Risoe BIN-file and provided in an object of type
-#' [Luminescence::Risoe.BINfileData-class]
+#' @description
+#' Example data from a SAR OSL and TL measurement extracted directly from a
+#' Risoe BIN-file and provided as an object of type
+#' [Luminescence::Risoe.BINfileData-class].
 #'
 #' @format
-#'
 #' `CWOSL.SAR.Data`: SAR OSL measurement data
 #'
 #' `TL.SAR.Data`: SAR TL measurement data
@@ -453,6 +454,11 @@ NULL
 #' Each class object contains two slots: (a) `METADATA` is a [data.frame] with
 #' all metadata stored in the BIN file of the measurements and (b) `DATA`
 #' contains a list of vectors of the measured data (usually count values).
+#'
+#' @note
+#' Please note that this example data cannot be exported to a BIN-file using
+#' function [Luminescence::write_R2BIN] as it was generated and implemented in
+#' the package long time ago. In the meantime the BIN-file format changed.
 #'
 #' @section Version: 0.1
 #'
@@ -482,11 +488,6 @@ NULL
 #' Reference: \tab unpublished \cr
 #' Remarks: \tab dataset limited to one position
 #' }
-#'
-#' @note
-#' Please note that this example data cannot be exported to a BIN-file using the function
-#' `writeR2BIN` as it was generated and implemented in the package long time ago. In the meantime
-#' the BIN-file format changed.
 #'
 #' @docType data
 #'
@@ -656,7 +657,6 @@ NULL
 #' @keywords datasets internal
 #'
 #' @examples
-#'
 #' ##load data
 #' data(ExampleData.LxTxOSLData, envir = environment())
 #'
@@ -1246,9 +1246,10 @@ NULL
 #' [Luminescence::analyse_Al2O3C_CrossTalk] or [Luminescence::analyse_Al2O3C_Measurement]
 #' }
 #'
-#' @note From both datasets unneeded curves have been removed and
-#' the number of aliquots have been reduced to a required minimum to keep the file size small, but
-#' still being able to run the corresponding functions.
+#' @note
+#' Unneeded curves have been removed from both datasets, and the number of
+#' aliquots have been reduced to a required minimum to keep the file size small
+#' but still being able to run the corresponding functions.
 #'
 #' @seealso [Luminescence::analyse_Al2O3C_ITC], [Luminescence::analyse_Al2O3C_CrossTalk],
 #' [Luminescence::analyse_Al2O3C_Measurement]
@@ -1297,7 +1298,8 @@ NULL
 
 #' Collection of External Data
 #'
-#' @description Description and listing of data provided in the folder `data/extdata`
+#' @description
+#' Description and listing of data provided in the folder `data/extdata`.
 #'
 #' @details
 #' The **R** package `Luminescence` includes a number of raw data files, which are mostly used in

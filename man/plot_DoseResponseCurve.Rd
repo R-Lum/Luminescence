@@ -55,7 +55,6 @@ regenerative or additive protocol as implemented in \link{fit_DoseResponseCurve}
 }
 
 \examples{
-
 ##(1) plot dose-response curve for a dummy dataset
 data(ExampleData.LxTxData, envir = environment())
 fit <- fit_DoseResponseCurve(LxTxData)

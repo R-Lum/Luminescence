@@ -24,7 +24,8 @@
 #' will attempt to import via [utils::read.csv]. When `object` is a [list],
 #' the provided data will be used to correct all spectra.
 #'
-#' @return Returns same object as provided as input
+#' @return
+#' Returns same object as provided as input.
 #'
 #' @note
 #' Please note that the spectral efficiency data from the camera alone may not
@@ -42,7 +43,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ##(1) - use with your own data (uncomment for usage)
 #' ## spectral.efficiency <- read.csv("your data")
 #' ##

@@ -68,7 +68,8 @@
 #' named list of elements to plot, to be passed directly to [Luminescence::get_RLum]
 #' (e.g., `subset = list(curveType = "measured")`).
 #'
-#' @return Returns multiple plots.
+#' @return
+#' Produces multiple plots.
 #'
 #' @note
 #' Not all arguments available for [plot] will be passed and they partly do not behave in the

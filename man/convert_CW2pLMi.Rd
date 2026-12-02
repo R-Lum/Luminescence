@@ -95,7 +95,6 @@ message is returned.
 }
 
 \examples{
-
 ##(1)
 ##load CW-OSL curve data
 data(ExampleData.CW_OSL_Curve, envir = environment())

@@ -36,9 +36,8 @@
 #' output. Supported are: `main`, `xlab`, `ylab`, `xlim`, `ylim`, `lty`, `lwd`,
 #' `pch`, `col.pch`, `col.lty`, `mtext`, and `pt.cex` (point size).
 #'
-#' @section Function version: 0.2.5
-#'
-#'@return An [Luminescence::RLum.Results-class] object is returned:
+#' @return
+#' An [Luminescence::RLum.Results-class] object is returned:
 #'
 #' Slot: **@data**\cr
 #'
@@ -58,13 +57,15 @@
 #'
 #'*Note: If the input object is a [list] a list of [Luminescence::RLum.Results-class] objects is returned.*
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
+#' @section Function version: 0.2.5
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
 #' Christoph Burow, University of Cologne (Germany)
 #'
 #'@seealso [Luminescence::RLum.Results-class], [Luminescence::analyse_SAR.CWOSL]
 #'
 #'@examples
-#'
 #'#load data example data
 #'data(ExampleData.BINfileData, envir = environment())
 #'
@@ -82,7 +83,6 @@
 #'##plot only DRC
 #'plot_DRCSummary(results)
 #'
-#'@md
 #'@export
 plot_DRCSummary <- function(
   object,

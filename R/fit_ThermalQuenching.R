@@ -1,9 +1,9 @@
 #' @title Fitting Thermal Quenching Data
 #'
-#' @description Applying a nls-fitting to thermal quenching data.
+#' @description
+#' Applying a nls-fitting to thermal quenching data.
 #'
 #' @details
-#'
 #' **Used equation**\cr
 #'
 #' The equation used for the fitting is
@@ -66,7 +66,6 @@
 #' `col_fit`, `col_points`, `lty`, `lwd`, `xlab`, `ylab`, `xlim`, `ylim`, `xaxt`
 #'
 #' @return
-#'
 #' The function returns numerical output and an (*optional*) plot.
 #'
 #' -----------------------------------\cr
@@ -108,14 +107,12 @@
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
-#' @references
-#'
-#' Wintle, A.G., 1975. Thermal Quenching of Thermoluminescence in Quartz. Geophys. J. R. astr. Soc. 41, 107–113.
-#'
 #' @seealso [minpack.lm::nlsLM]
 #'
-#' @examples
+#' @references
+#' Wintle, A.G., 1975. Thermal Quenching of Thermoluminescence in Quartz. Geophys. J. R. astr. Soc. 41, 107–113.
 #'
+#' @examples
 #' ##create short example dataset
 #' data <- data.frame(
 #'   T = c(25, 40, 50, 60, 70, 80, 90, 100, 110),

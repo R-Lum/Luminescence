@@ -227,6 +227,6 @@ Icarus 221, 160-166.
 \link{ExampleData.SurfaceExposure}, \link[minpack.lm:nlsLM]{minpack.lm::nlsLM}
 }
 \author{
-Christoph Burow, University of Cologne (Germany)
+Christoph Burow, University of Cologne (Germany)\cr
 }
 \keyword{datagen}

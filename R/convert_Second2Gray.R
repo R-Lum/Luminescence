@@ -35,7 +35,6 @@
 #'
 #' Applicable under the assumption that errors of `De` and `se` are correlated.
 #'
-#'
 #' @param data [data.frame] (**required**):
 #' input values, structure: data (`values[,1]`) and data error (`values [,2]`)
 #' are required.

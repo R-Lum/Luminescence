@@ -1,12 +1,14 @@
 #' @title Plot a disc with its values
 #'
-#' @description Shows a schematic representation of the physical appearance
-#' of one disc (one position in the reader)
-#' and illustrates the measured or calculated values per grain location.
+#' @description
+#' Shows a schematic representation of the physical appearance of one disc
+#' (one position in the reader) and illustrates the measured or calculated
+#' values per grain location.
 #'
-#' @details Depending of the available plotting space, some optional elements might have not enough room
-#' to be displayed. As this function is wrapped around the base plot function, one can also choose to add elements
-#' manually.
+#' @details
+#' Depending of the available plotting area, some optional elements might not
+#' enough have space to be displayed. As this function is wrapped around the
+#' base plot function, one can also choose to add elements manually.
 #'
 #' @param object [Luminescence::RLum.Results-class] or [numeric] (**required**):
 #' the values to show, should have length 100.
@@ -48,6 +50,8 @@
 #' as `main`, `col` and `pch`. `legend` can be used to enable/disable the
 #' legend (`FALSE` by default).
 #'
+#' @section Function version: 0.1
+#'
 #' @author
 #' Anna-Maartje de Boer, Wageningen University & Research (The Netherlands)\cr
 #' Luc Steinbuch, Wageningen University & Research (The Netherlands)\cr
@@ -58,7 +62,6 @@
 #' Radiation Measurements 186, 107459. \doi{10.1016/j.radmeas.2025.107459}
 #'
 #' @examples
-#'
 #' plot_SingleGrainDisc(1:100)
 #'
 #' @export

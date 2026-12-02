@@ -1,6 +1,7 @@
 #' @title Converts Single-Grain Data to Multiple-Grain Data
 #'
-#' @description Conversion of single-grain data to multiple-grain data by adding signals
+#' @description
+#' Conversion of single-grain data to multiple-grain data by adding signals
 #' from grains belonging to one disc (unique pairs of position, set and run).
 #'
 #' @param object [Luminescence::Risoe.BINfileData-class], [character] (**required**):

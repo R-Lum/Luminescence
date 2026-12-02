@@ -37,13 +37,15 @@
 #'
 #' @param ... further parameters passed to [plot] (also see [par]).
 #'
+#' @return
+#' Returns a plot and [Luminescence::RLum.Analysis-class] object.
+#'
 #' @section Function version: 0.3.1
 #'
-#' @author Christoph Burow, University of Cologne (Germany)
+#' @author
+#' Christoph Burow, University of Cologne (Germany)\cr
 #'
 #' @seealso [plot]
-#'
-#' @return Returns a plot and [Luminescence::RLum.Analysis-class] object.
 #'
 #' @references
 #' Steffen, D., Preusser, F., Schlunegger, F., 2009. OSL quartz underestimation due to

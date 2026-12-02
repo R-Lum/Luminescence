@@ -1,7 +1,6 @@
 #' @title Calculate Moran's I
 #'
 #' @details
-#'
 #' **Case of no spatial autocorrelation**
 #'
 #' Perhaps a bit counter-intuitive, the expected value of Moran's I under the
@@ -58,7 +57,8 @@
 #' function should return a list with several intermediate calculation results
 #' (defaults to `FALSE`). Ignored if `spatial_autocorrelation` is `FALSE`.
 #'
-#' @return By default one numerical value, roughly between -1 and 1, where
+#' @return
+#' By default one numerical value, roughly between -1 and 1, where
 #' close to zero means no spatial correlation, and value close to 1 a positive
 #' spatial correlation given the pattern we interested in (by default all rook
 #' neighbours). A value closer to -1 has no meaning within the context of
@@ -66,6 +66,8 @@
 #' pseudo p-value is returned. If `return_intermediate_values` is set to `TRUE`,
 #' a list with several values used for calculation is returned instead of a
 #' single outcome.
+#'
+#' @section Function version: 0.1
 #'
 #' @author
 #' Anna-Maartje de Boer, Wageningen University & Research (The Netherlands)\cr
@@ -77,7 +79,6 @@
 #' Radiation Measurements 186, 107459. \doi{10.1016/j.radmeas.2025.107459}
 #'
 #' @examples
-#'
 #' ## Test a fictional sample with spatial correlation
 #' calc_MoransI(object = c(1:100))
 #'
@@ -200,13 +201,14 @@ calc_MoransI <- function(object,
 #' @param df_neighbours [data.frame] (**required**): Data frame indicating
 #' which borders to consider, and their respective weights.
 #'
-#' @return Pseudo p-value
-#'
-#' @seealso https://geodacenter.github.io/workbook/5a_global_auto/lab5a.html#permutation-inference
+#' @return
+#' Pseudo p-value.
 #'
 #' @author
 #' Anna-Maartje de Boer, Wageningen University & Research (The Netherlands)\cr
 #' Luc Steinbuch, Wageningen University & Research (The Netherlands)\cr
+#'
+#' @seealso https://geodacenter.github.io/workbook/5a_global_auto/lab5a.html#permutation-inference
 #'
 #' @references
 #' de Boer, A-M., Steinbuch, L., Heuvelink, G.B.M., Wallinga, J., 2025.
@@ -250,7 +252,8 @@ calc_MoransI <- function(object,
 
 #' @title Get neighbour positions
 #'
-#' @description  Determines which locations on one or more
+#' @description
+#' Determines which locations on one or more
 #' 10x10 discs are neighbouring horizontally and/or vertically ("rook"), in
 #' order to calculate Moran's I.
 #' For the general case, we assume symmetry, and all adjacency get
@@ -258,7 +261,8 @@ calc_MoransI <- function(object,
 #' In case there are holes in the image, indicated by `NA` (no value observed),
 #' the related border or borders are removed.
 #'
-#' @details Will mostly be used as an helper function. If called without any
+#' @details
+#' Will mostly be used as an helper function. If called without any
 #' arguments, it will return the neighbouring positions data frame for one
 #' disc (POS) with on every grain location an observation.
 #'
@@ -271,7 +275,8 @@ calc_MoransI <- function(object,
 #' disc are considered; thus only the inner 8x8 grain locations rather than
 #' the full 10x10.
 #'
-#' @return Data frame with columns `location`, `neighbour` and `weight`,
+#' @return
+#' Data frame with columns `location`, `neighbour` and `weight`,
 #' respectively. The integers in the first two columns indicate the index
 #' of the vector with observations; the relative weight is standard set to one.
 #' Note that the concept of "location" versus "neighbour" is symmetric.

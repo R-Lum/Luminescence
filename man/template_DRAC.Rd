@@ -60,7 +60,6 @@ print(input)
 print(input$`Project ID`)
 print(input[[4]])
 
-
 ## Example: DRAC Quartz example
 # note that you only have to assign new values where they
 # are different to the default values
@@ -99,9 +98,6 @@ output <- use_DRAC(input)
 \references{
 Durcan, J.A., King, G.E., Duller, G.A.T., 2015. DRAC: Dose Rate and Age Calculator for trapped charge dating.
 Quaternary Geochronology 28, 54-61. \doi{10.1016/j.quageo.2015.03.012}
-}
-\seealso{
-\link{as.data.frame}, \link{list}
 }
 \author{
 Christoph Burow, University of Cologne (Germany)\cr

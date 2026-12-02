@@ -16,18 +16,20 @@
 #' @param verbose [logical] (*with default*): enable/disable output to the
 #' terminal.
 #'
+#' @return
+#' Always returns a [list], either empty or containing
+#' [Luminescence::RLum.Analysis-class] objects.
+#'
 #' @section Function version: 0.1.6
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
-#'@returns Always returns a [list]; empty or filled with [Luminescence::RLum.Analysis-class] objects
+#'@author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso `r toString(paste0("[Luminescence::", sort(grep("^read_", getNamespaceExports("Luminescence"), value = TRUE)), "]"))`
 #'
 #'@keywords datagen
 #'
 #'@examples
-#'
 #' ## import BINX/BIN
 #' file <- system.file("extdata/BINfile_V8.binx", package = "Luminescence")
 #' temp <- import_Data(file)

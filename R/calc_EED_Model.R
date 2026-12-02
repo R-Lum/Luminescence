@@ -1,9 +1,11 @@
 #' @title Modelling Exponential Exposure Distribution
 #'
-#' @description Modelling incomplete and heterogeneous bleaching of mobile grains partially
+#' @description
+#' Modelling incomplete and heterogeneous bleaching of mobile grains partially
 #' exposed to the light, an implementation of the EED model proposed by Guibert et al. (2019).
 #'
-#' @details The function is an implementation and enhancement of the scripts used in
+#' @details
+#' The function is an implementation and enhancement of the scripts used in
 #' Guibert et al. (2019). The implementation supports a semi-automated estimation
 #' of the parameters `kappa` and `sigma_distr`. If set to `NULL`, a surface interpolation
 #' is used to estimated those values.
@@ -59,24 +61,23 @@
 #' @param ... further parameters that can be passed to better control the plot output. Support arguments
 #' are `xlab`, `xlim`.
 #'
+#' @section Function version: 0.1.1
+#'
 #' @author
 #' Pierre Guibert, IRAMAT-CRP2A, UMR 5060, Université Bordeaux Montaigne (France)\cr
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
-#' @section Function version: 0.1.1
+#' @seealso [Luminescence::RLum.Results-class], [Luminescence::calc_MinDose], [Luminescence::calc_FuchsLang2001],
+#' [Luminescence::calc_IEU], [Luminescence::calc_FiniteMixture]
 #'
 #' @references Guibert, P., Christophe, C., Urbanova, P., Guérin, G., Blain, S., 2017.
 #' Modelling incomplete and heterogeneous bleaching of mobile grains partially exposed to the
 #' light - Towards a new tool for single grain OSL dating of poorly bleached mortars.
 #' Radiation Measurements 107, 48–57. \doi{10.1016/j.radmeas.2017.10.003}
 #'
-#' @seealso [Luminescence::RLum.Results-class], [Luminescence::calc_MinDose], [Luminescence::calc_FuchsLang2001],
-#' [Luminescence::calc_IEU], [Luminescence::calc_FiniteMixture]
-#'
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' data(ExampleData.MortarData, envir = environment())
 #' calc_EED_Model(
 #'  data = MortarData,

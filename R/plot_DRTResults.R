@@ -82,7 +82,8 @@
 #' output (see [plot]). Supported are: `xlab`, `ylab`, `xlim`, `ylim`, `main`,
 #' `cex`, `pt.cex` (point size), `las`, and `pch`.
 #'
-#' @return A plot is returned.
+#' @return
+#' A plot is produced.
 #'
 #' @note
 #' Further data and plot arguments can be added by using the appropriate R
@@ -105,7 +106,6 @@
 #' @keywords dplot
 #'
 #' @examples
-#'
 #' ## read example data set and misapply them for this plot type
 #' data(ExampleData.DeValues, envir = environment())
 #'

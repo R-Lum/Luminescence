@@ -47,7 +47,6 @@ A virtual Class: No objects can be created from it.
 }
 
 \examples{
-
 showClass("RLum")
 
 }
@@ -57,6 +56,6 @@ showClass("RLum")
 \link[=RLum.Analysis-class]{RLum.Analysis}, \link[=RLum.Results-class]{RLum.Results}, \link{methods_RLum}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{classes}

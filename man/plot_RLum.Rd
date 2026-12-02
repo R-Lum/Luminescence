@@ -45,7 +45,7 @@ with the respective function:
 \link{plot_RLum,RLum.Results-method}
 }
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{plot_RLum(list)}: Plot method for a list of \link[=RLum-class]{RLum} objects: after
 flattening sublists and removing non-RLum objects, each object is plotted

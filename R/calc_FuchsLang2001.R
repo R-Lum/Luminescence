@@ -6,7 +6,6 @@
 #' threshold.
 #'
 #' @details
-#'
 #' **Used values**
 #'
 #' If the coefficient of variation (`c[v]`) of the first
@@ -47,8 +46,9 @@
 #' \item{call}{[call] the function call}
 #' \item{usedDeValues}{[data.frame] containing the used values for the calculation}
 #'
-#' @note Please consider the requirements and the constraints of this method
-#' (see Fuchs & Lang, 2001)
+#' @note
+#' Please consider the requirements and the constraints of this method
+#' (see Fuchs & Lang, 2001).
 #'
 #' @section Function version: 0.4.2
 #'

@@ -165,7 +165,6 @@ global minimum rather than a local minimum!
 }
 
 \examples{
-
 ##load data
 data(ExampleData.CW_OSL_Curve, envir = environment())
 

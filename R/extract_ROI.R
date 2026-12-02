@@ -1,33 +1,39 @@
-#'@title Extract Pixel Values through Circular Region-of-Interests (ROI) from an Image
+#' @title Extract Pixel Values through Circular Region-of-Interests (ROI) from an Image
 #'
-#'@description Light-weighted function to extract pixel values from pre-defined regions-of-interest (ROI) from
-#'[Luminescence::RLum.Data.Image-class], [array] or [matrix] objects and provide simple image processing
-#'capacity. The function is limited to circular ROIs.
+#' @description
+#' Light-weighted function to extract pixel values from pre-defined
+#' regions-of-interest (ROI) from [Luminescence::RLum.Data.Image-class],
+#' [array] or [matrix] objects and provide simple image processing capacity.
+#' The function is limited to circular ROIs.
 #'
-#'@details The function uses a cheap approach to decide whether a pixel lies within
-#'a circle or not. It assumes that pixel coordinates are integer values and
-#'that a pixel centring within the circle is satisfied by:
+#' @details
+#' The function uses a cheap approach to decide whether a pixel lies within
+#' a circle or not. It assumes that pixel coordinates are integer values and
+#' that a pixel centring within the circle is satisfied by:
 #'
-#'\deqn{x^2 + y^2 <= (d/2)^2}
+#' \deqn{x^2 + y^2 <= (d/2)^2}
 #'
-#'where \eqn{x} and \eqn{y} are integer pixel coordinates and \eqn{d} is the integer
-#'diameter of the circle in pixel.
+#' where \eqn{x} and \eqn{y} are integer pixel coordinates and \eqn{d} is the
+#' integer diameter of the circle in pixel.
 #'
-#'@param object [Luminescence::RLum.Data.Image-class], [array] or [matrix] (**required**): input image data
+#' @param object [Luminescence::RLum.Data.Image-class], [array] or [matrix] (**required**):
+#' input image data.
 #'
-#'@param roi [matrix] (**required**): matrix with three columns containing the centre coordinates
-#'of the ROI (first two columns) and the diameter of the circular ROI. All numbers must by of type [integer]
-#'and will forcefully coerced into such numbers using `as.integer()` regardless.
+#' @param roi [matrix] (**required**):
+#' matrix with three columns containing the centre coordinates of the ROI
+#' (first two columns) and the diameter of the circular ROI. All numbers must
+#' by of type [integer] and will forcefully coerced into such numbers using
+#' `as.integer()` regardless.
 #'
-#'@param roi_summary (*with default*): defines what is returned in the
-#'`roi_summary` element; it can be `"mean"` (default), `"median"`, `"sd"` or
-#'`"sum"`.
-#'Pixel values are conveniently summarised using the above defined keyword.
+#' @param roi_summary (*with default*):
+#' method to summarise pixel values in the `roi_summary` element; it can be
+#' `"mean"` (default), `"median"`, `"sd"` or `"sum"`.
 #'
-#' @param plot [logical] (*optional*): enable/disable the plot output. Only
-#' the first image frame is shown.
+#' @param plot [logical] (*optional*):
+#' enable/disable the plot output. Only the first image frame is shown.
 #'
-#'@return [Luminescence::RLum.Results-class] object with the following elements:
+#' @return
+#' An [Luminescence::RLum.Results-class] object with the following elements:
 #'`..$roi_signals`: a named [list] with all ROI values and their coordinates
 #'`..$roi_summary`: a [matrix] where rows are frames from the image, and columns are different ROI
 #'The element has two attributes: `summary` (the method used to summarise pixels) and `area` (the pixel area)
@@ -35,17 +41,16 @@
 #'
 #'If `plot = TRUE` a control plot is returned.
 #'
-#'@section Function version: 0.1.0
+#' @section Function version: 0.1.0
 #'
-#'@author
-#'Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
-#'@seealso [Luminescence::RLum.Data.Image-class]
+#' @seealso [Luminescence::RLum.Data.Image-class]
 #'
-#'@keywords manip
+#' @keywords manip
 #'
-#'@examples
-#'
+#' @examples
 #' m <- matrix(stats::runif(100,0,255), ncol = 10, nrow = 10)
 #' roi <- matrix(c(2.,4,2,5,6,7,3,1,1), ncol = 3)
 #' extract_ROI(object = m, roi = roi, plot = TRUE)

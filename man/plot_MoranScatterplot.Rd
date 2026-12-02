@@ -52,7 +52,7 @@ The plot area is divided into four quadrants, and also a least square line
 (which slopes indicates, but not exactly represents, Moran's I) and
 an 1:1 line (which indicates a Moran's I of around 1).
 }
-\details{
+\note{
 Note that this function plots on the y-axis the mean of the neighbours, while the function
 \link{calc_MoransI} by default will for its global calculation weight every border the same. So, grain locations
 with 1, 2 or 3 neighbours will appear higher on the y-axis than their influence on Moran's I justify -- apart
@@ -60,6 +60,10 @@ from scaling, this explains a part of the differences of Moran's scatter plots b
 Also note that island' grain locations (=those not bordering other grains) are left out of these plots but
 might still influence Moran's I calculations.
 }
+\section{Function version}{
+ 0.1
+}
+
 \examples{
 plot_MoranScatterplot(1:100)
 

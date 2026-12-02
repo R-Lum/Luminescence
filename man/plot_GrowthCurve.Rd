@@ -92,7 +92,6 @@ regenerative or additive protocol. This is a wrapper around
 }
 
 \examples{
-
 ##(1) plot growth curve for a dummy dataset
 data(ExampleData.LxTxData, envir = environment())
 plot_GrowthCurve(LxTxData)

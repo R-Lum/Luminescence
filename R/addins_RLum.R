@@ -28,7 +28,8 @@
 #'This add-in is a tool developers may want to use to briefly list all open
 #'issues in the terminal, instead of using search and stepping through the results.
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' ebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #'@noRd
 .listTODO <- function(){

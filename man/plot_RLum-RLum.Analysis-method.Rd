@@ -69,7 +69,7 @@ named list of elements to plot, to be passed directly to \link{get_RLum}
 (e.g., \code{subset = list(curveType = "measured")}).}
 }
 \value{
-Returns multiple plots.
+Produces multiple plots.
 }
 \description{
 The function provides a standardised plot output for curve data of an

@@ -48,8 +48,9 @@ enable/disable the progress bar. Ignored if \code{verbose = FALSE}.}
 Write a binary file and returns the name and path of the file as \link{character}.
 }
 \description{
-Exports a \link[=Risoe.BINfileData-class]{Risoe.BINfileData} object in a \verb{*.bin} or \verb{*.binx} file that can be
-opened by the Analyst software or other Risø software.
+Exports a \link[=Risoe.BINfileData-class]{Risoe.BINfileData} object in a \verb{*.bin}
+or \verb{*.binx} file that can be opened by the Analyst software or other Risø
+software.
 }
 \details{
 The structure of the exported binary data follows the data structure

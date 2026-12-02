@@ -155,9 +155,7 @@
 #' Rodnight, H. 2008. How many equivalent dose values are needed to obtain a
 #' reproducible distribution?. Ancient TL 26, 3-10.
 #'
-#'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.DeValues, envir = environment())
 #'

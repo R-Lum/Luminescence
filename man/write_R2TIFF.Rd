@@ -23,7 +23,7 @@ normalised.}
 \item{...}{further arguments to be passed to \link[tiff:writeTIFF]{tiff::writeTIFF}.}
 }
 \value{
-A TIFF file
+Produces a TIFF file.
 }
 \description{
 Simple wrapper around \link[tiff:writeTIFF]{tiff::writeTIFF} to export suitable \link[=RLum-class]{RLum}

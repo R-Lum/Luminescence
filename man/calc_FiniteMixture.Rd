@@ -132,7 +132,6 @@ and maximum log-likelihood estimates for each value of \emph{k}.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 

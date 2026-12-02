@@ -80,6 +80,9 @@
 #' Christoph Burow, University of Cologne (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
+#' @seealso [Luminescence::fit_CWCurve], [Luminescence::get_RLum], [Luminescence::RLum.Analysis-class],
+#' [[Luminescence::RLum.Data.Curve-class]
+#'
 #' @references
 #' Durcan, J.A. & Duller, G.A.T., 2011. The fast ratio: A rapid measure for testing
 #' the dominance of the fast component in the initial OSL signal from quartz.
@@ -93,9 +96,6 @@
 #'
 #' Steffen, D., Preusser, F. & Schlunegger, 2009. OSL quartz age underestimation
 #' due to unstable signal components. Quaternary Geochronology 4, 353-362.
-#'
-#' @seealso [Luminescence::fit_CWCurve], [Luminescence::get_RLum], [Luminescence::RLum.Analysis-class],
-#' [Luminescence::RLum.Results-class], [Luminescence::RLum.Data.Curve-class]
 #'
 #' @examples
 #' # load example CW-OSL curve

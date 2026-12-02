@@ -18,18 +18,17 @@
 #' Returns an S4 [Luminescence::Risoe.BINfileData-class] object that can be used to write a
 #' BIN file using [Luminescence::write_R2BIN].
 #'
-#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class],
-#' [Luminescence::Risoe.BINfileData-class]
+#' @section Function version: 0.0.1
 #'
 #' @author
-#' Christoph Burow, University of Cologne (Germany)
+#' Christoph Burow, University of Cologne (Germany)\cr
 #'
-#' @section Function version: 0.0.1
+#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class],
+#' [Luminescence::Risoe.BINfileData-class]
 #'
 #' @keywords IO
 #'
 #' @examples
-#'
 #' # (1) load and plot example data set
 #' data("ExampleData.portableOSL", envir = environment())
 #' plot_RLum(ExampleData.portableOSL)

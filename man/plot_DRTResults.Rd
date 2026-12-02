@@ -93,7 +93,7 @@ output (see \link{plot}). Supported are: \code{xlab}, \code{ylab}, \code{xlim}, 
 \code{cex}, \code{pt.cex} (point size), \code{las}, and \code{pch}.}
 }
 \value{
-A plot is returned.
+A plot is produced.
 }
 \description{
 The function provides a standardised plot output for dose recovery test
@@ -117,7 +117,6 @@ commands.
 }
 
 \examples{
-
 ## read example data set and misapply them for this plot type
 data(ExampleData.DeValues, envir = environment())
 

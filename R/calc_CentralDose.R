@@ -36,7 +36,8 @@
 #'
 #' @param ... further arguments (`trace`, `verbose`).
 #'
-#' @return Returns a plot (*optional*) and terminal output. In addition an
+#' @return
+#' Returns a plot (*optional*) and terminal output. In addition, an
 #' [Luminescence::RLum.Results-class] object is returned containing the following elements:
 #'
 #' \item{.$summary}{[data.frame] summary of all relevant model results.}

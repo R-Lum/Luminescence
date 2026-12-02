@@ -28,7 +28,6 @@ the input folder will become the output folder.
 }
 
 \examples{
-
 ##transform XSYG-file values to a list
 data(ExampleData.XSYG, envir = environment())
 convert_XSYG2CSV(OSL.SARMeasurement$Sequence.Object[1:10], export = FALSE)
@@ -39,7 +38,6 @@ file <- file.choose()
 
 ##convert
 convert_XSYG2CSV(file)
-
 }
 
 }
@@ -48,6 +46,6 @@ convert_XSYG2CSV(file)
 \link[utils:write.table]{utils::write.table}, \link{write_RLum2CSV}, \link{read_XSYG2R}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{IO}

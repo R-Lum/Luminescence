@@ -1,7 +1,8 @@
-#' @title Apply the internal-external-uncertainty (IEU) model after Thomsen et al.
-#' (2007) to a given De distribution
+#' @title Apply the internal-external-uncertainty (IEU) model to a given De distribution
 #'
-#' @description Function to calculate the IEU De for a De data set.
+#' @description
+#' Function to calculate the IEU De for a De data set after Thomsen et al.
+#' (2007).
 #'
 #' @details
 #' This function uses the equations of Thomsen et al. (2007). The parameters a
@@ -61,7 +62,6 @@
 #' using single grains of quartz. Radiation Measurements 42, 370-379.
 #'
 #' @examples
-#'
 #' ## load data
 #' data(ExampleData.DeValues, envir = environment())
 #'

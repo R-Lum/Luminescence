@@ -1,6 +1,7 @@
 #'@title Converts RLum.Analysis and RLum.Data.Curve objects to RLum2Risoe.BINfileData objects
 #'
-#' @description The functions converts [Luminescence::RLum.Analysis-class] and
+#' @description
+#' The functions converts [Luminescence::RLum.Analysis-class] and
 #' [Luminescence::RLum.Data.Curve-class] objects (or a [list] of such objects) to
 #' [Luminescence::Risoe.BINfileData-class] objects. The function intends to provide a
 #' minimum of compatibility between both formats. The created
@@ -13,24 +14,26 @@
 #'@param keep.position.number [logical] (*with default*): keeps the original
 #' position number or re-calculate the numbers to avoid doubling
 #'
+#' @return
+#' The function returns a [Luminescence::Risoe.BINfileData-class] object.
+#'
+#' @note
+#' The conversion can be never perfect. The `RLum` objects may contain
+#' information which are not part of the [Luminescence::Risoe.BINfileData-class]
+#' definition.
+#'
 #'@section Function version: 0.1.4
 #'
-#'@author  Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#'@author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #'@seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class], [Luminescence::write_R2BIN]
-#'
-#'@note The conversion can be never perfect. The `RLum` objects may contain information which are
-#'not part of the [Luminescence::Risoe.BINfileData-class] definition.
 #'
 #'@keywords IO
 #'
 #'@examples
-#'
-#'##simple conversion using the example dataset
 #'data(ExampleData.RLum.Analysis, envir = environment())
 #'convert_RLum2Risoe.BINfileData(IRSAR.RF.Data)
-#'
-#'@return The function returns a [Luminescence::Risoe.BINfileData-class] object.
 #'
 #'@export
 convert_RLum2Risoe.BINfileData <- function(

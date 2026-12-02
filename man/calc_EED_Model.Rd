@@ -88,7 +88,6 @@ is used to estimated those values.
 }
 
 \examples{
-
 data(ExampleData.MortarData, envir = environment())
 calc_EED_Model(
  data = MortarData,

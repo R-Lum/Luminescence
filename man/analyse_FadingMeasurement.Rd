@@ -122,10 +122,11 @@ output object. The output of this function can be passed to the function
 
 \strong{Fitting and error estimation}
 
-For the fitting the function \link[stats:lm]{stats::lm} is used without applying weights. For the
-error estimation all input values, except \code{tc}, as the precision can be considered as sufficiently
-high enough with regard to the underlying problem, are sampled assuming a normal distribution
-for each value with the value as the mean and the provided uncertainty as standard deviation.
+Fitting is performed using \link[stats:lm]{stats::lm} without applying weights. For error
+estimation, all input values (except \code{tc}, as its precision can be considered
+sufficiently high for the underlying problem), are sampled from normal
+distributions, with each value as the mean and the provided uncertainty as
+the standard deviation.
 
 \strong{The options for \code{t_star}}
 
@@ -161,10 +162,10 @@ Be aware that this function will always normalise all \eqn{\frac{L_x}{T_x}}
 values by the \eqn{\frac{L_x}{T_x}} value of the prompt measurement of the
 first aliquot. This implicitly assumes that there are no systematic
 inter-aliquot variations in the \eqn{\frac{L_x}{T_x}} values.
-If deemed necessary to normalise the \eqn{\frac{L_x}{T_x}} values  of each
-aliquot by its individual prompt measurement please do so \strong{before} running
-\link{analyse_FadingMeasurement} and provide the already normalised values for
-\code{object} instead.
+If deemed necessary to normalise the \eqn{\frac{L_x}{T_x}} values of each
+aliquot by its individual prompt measurement, please do so \strong{before} running
+\link{analyse_FadingMeasurement} and provide the already normalised
+values for \code{object} instead.
 
 \strong{Shine-down curve plots}
 Please note that the shine-down curve plots are for information only. As such
@@ -218,7 +219,7 @@ Radiation Measurements 43, 786-790. \doi{10.1016/j.radmeas.2008.01.021}
 \link{extract_IrradiationTimes}, \link{calc_FadingCorr}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 Christoph Burow, University of Cologne (Germany)
 }
 \keyword{datagen}

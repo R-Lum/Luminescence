@@ -19,7 +19,8 @@ during import or a \link{list} of such objects}
 terminal.}
 }
 \value{
-Always returns a \link{list}; empty or filled with \link[=RLum.Analysis-class]{RLum.Analysis} objects
+Always returns a \link{list}, either empty or containing
+\link[=RLum.Analysis-class]{RLum.Analysis} objects.
 }
 \description{
 Convenience wrapper function to provide a quicker and more standardised way of
@@ -31,7 +32,6 @@ functions starting with \code{read_}. Import data types can be mixed.
 }
 
 \examples{
-
 ## import BINX/BIN
 file <- system.file("extdata/BINfile_V8.binx", package = "Luminescence")
 temp <- import_Data(file)
@@ -45,6 +45,6 @@ temp <- import_Data(file)
 \link{read_BIN2R}, \link{read_BINXLOG2R}, \link{read_Daybreak2R}, \link{read_HeliosOSL2R}, \link{read_PSL2R}, \link{read_RF2R}, \link{read_SPE2R}, \link{read_TIFF2R}, \link{read_XLUM2R}, \link{read_XSYG2R}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}

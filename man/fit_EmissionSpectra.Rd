@@ -158,7 +158,6 @@ of the values of all curves in the plot for each frame analysed \cr
 }
 
 \examples{
-
 ##load example data
 data(ExampleData.XSYG, envir = environment())
 

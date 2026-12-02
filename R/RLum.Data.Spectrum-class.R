@@ -38,7 +38,6 @@
 #' @keywords classes
 #'
 #' @examples
-#'
 #' showClass("RLum.Data.Spectrum")
 #'
 #' ##show example data

@@ -117,7 +117,6 @@
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)\cr
 #' based on information provided by Torben Lapp and Karsten Bracht Nielsen (Risø DTU, Denmark)
 #'
-#'
 #' @seealso [Luminescence::write_R2BIN], [Luminescence::Risoe.BINfileData-class],
 #' [base::readBin], [Luminescence::merge_Risoe.BINfileData], [Luminescence::RLum.Analysis-class]
 #' [utils::txtProgressBar], [list.files]

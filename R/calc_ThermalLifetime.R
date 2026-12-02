@@ -5,7 +5,6 @@
 #' T (in deg. C.) parameters. The function can be used in two operational modes:
 #'
 #' @details
-#'
 #' **Mode 1 `(profiling = FALSE)`**
 #'
 #' An arbitrary set of input parameters (E, s, T) can be provided and the
@@ -103,13 +102,11 @@
 #' @seealso [graphics::matplot], [stats::rnorm][stats::Normal], [Luminescence::get_RLum]
 #'
 #' @references
-#'
 #' Furetta, C., 2010. Handbook of Thermoluminescence, Second Edition. World Scientific.
 #'
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' ##EXAMPLE 1
 #' ##calculation for two trap-depths with similar frequency factor for different temperatures
 #' E <- c(1.66, 1.70)

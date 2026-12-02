@@ -14,7 +14,6 @@
 #' @slot .RESERVED Object of class "list" containing list of undocumented raw values for internal use only.
 #'
 #' @note
-#'
 #' **Internal METADATA - object structure**
 #'
 #' This structure is compatible with BIN/BINX-files version 03-08, however, it does not follow (in its
@@ -202,7 +201,8 @@
 #'
 #' @section Function version: 0.4.1
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #' based on information provided by Torben Lapp and Karsten Bracht Nielsen (Risø DTU, Denmark)
 #'
 #' @seealso [Luminescence::plot_Risoe.BINfileData], [Luminescence::read_BIN2R],
@@ -219,7 +219,6 @@
 #' @keywords classes
 #'
 #' @examples
-#'
 #' showClass("Risoe.BINfileData")
 #'
 #' @export

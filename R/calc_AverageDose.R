@@ -41,15 +41,6 @@
 #'
 #' Further supported arguments: `mtext` ([character]), `rug` (`TRUE/FALSE`).
 #'
-#' @section Function version: 0.1.8
-#'
-#' @author Claire Christophe, IRAMAT-CRP2A, Université de Nantes (France)\cr
-#' Anne Philippe, Université de Nantes, (France)\cr
-#' Guillaume Guérin, IRAMAT-CRP2A, Université Bordeaux Montaigne, (France)\cr
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
-#' @seealso [graphics::hist]
-#'
 #' @return
 #' The function produces numerical output and an optional plot. In addition,
 #' an [Luminescence::RLum.Results-class] object containing the following
@@ -85,6 +76,19 @@
 #' (2) A histogram panel comprising 3 histograms with the equivalent dose and the bootstrapped average
 #' dose and the sigma values.
 #'
+#' @note
+#' This function has beta status!
+#'
+#' @section Function version: 0.1.8
+#'
+#' @author
+#' Claire Christophe, IRAMAT-CRP2A, Université de Nantes (France)\cr
+#' Anne Philippe, Université de Nantes, (France)\cr
+#' Guillaume Guérin, IRAMAT-CRP2A, Université Bordeaux Montaigne, (France)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#'
+#' @seealso [graphics::hist]
+#'
 #' @references
 #' Guérin, G., Christophe, C., Philippe, A., Murray, A.S., Thomsen, K.J., Tribolo, C., Urbanova, P.,
 #' Jain, M., Guibert, P., Mercier, N., Kreutzer, S., Lahaye, C., 2017. Absorbed dose, equivalent dose,
@@ -95,8 +99,6 @@
 #'
 #' Efron, B., Tibshirani, R., 1986. Bootstrap Methods for Standard Errors, Confidence Intervals,
 #' and Other Measures of Statistical Accuracy. Statistical Science 1, 54-75.
-#'
-#' @note This function has beta status!
 #'
 #' @keywords datagen
 #'

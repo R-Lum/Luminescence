@@ -19,12 +19,13 @@
 #'
 #' @param ... further arguments to be passed to [tiff::writeTIFF].
 #'
-#' @return A TIFF file
+#' @return
+#' Produces a TIFF file.
+#'
+#' @section Function version: 0.1.2
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
-#' @section Function version: 0.1.2
 #'
 #' @seealso [tiff::writeTIFF], [Luminescence::RLum.Data.Image-class],
 #' [Luminescence::RLum.Data.Spectrum-class]

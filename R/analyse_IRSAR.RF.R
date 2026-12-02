@@ -4,7 +4,8 @@
 #' The function analyses IRSAR RF measurements on K-feldspar samples performed
 #' using the protocol according to Erfurt et al. (2003) and beyond.
 #'
-#' @details The function performs an IRSAR analysis described for K-feldspar samples by
+#' @details
+#' The function performs an IRSAR analysis described for K-feldspar samples by
 #' Erfurt et al. (2003) assuming a negligible sensitivity change of the RF
 #' signal.
 #'
@@ -334,11 +335,11 @@
 #'
 #' @section Function version: 0.8.2
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Results-class], [Luminescence::get_RLum],
 #' [nls], [minpack.lm::nlsLM], [parallel::mclapply], [Luminescence::ExampleData.RF70Curves]
-#'
 #'
 #' @references
 #' Buylaert, J.P., Jain, M., Murray, A.S., Thomsen, K.J., Lapp, T.,

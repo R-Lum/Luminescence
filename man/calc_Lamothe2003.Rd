@@ -122,10 +122,7 @@ will internally recalculate values to an identical \code{tc} value.
 }
 
 \examples{
-
 ##load data
-##ExampleData.BINfileData contains two BINfileData objects
-##CWOSL.SAR.Data and TL.SAR.Data
 data(ExampleData.BINfileData, envir = environment())
 
 ##transform the values from the first position in a RLum.Analysis object
@@ -149,7 +146,6 @@ results_corr <- calc_Lamothe2003(
   g_value =  c(2.36, 0.6),
   plot = TRUE,
   fit.method = "SSE")
-
 
 }
 \references{

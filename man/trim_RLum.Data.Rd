@@ -24,7 +24,7 @@ value beyond the second is silently ignored. If nothing is set (default),
 then all curves are trimmed to the same maximum length.}
 }
 \value{
-A trimmed object or \link{list} of such objects similar to the input objects
+A trimmed object or \link{list} of such objects similar to the input objects.
 }
 \description{
 Trim off the number of channels of \link[=RLum.Data-class]{RLum.Data} objects
@@ -79,6 +79,6 @@ nrow(c@records[[4]]@data)
 \link[=RLum.Data-class]{RLum.Data}, \link[=RLum.Analysis-class]{RLum.Analysis}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{manip}

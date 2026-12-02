@@ -1,9 +1,11 @@
 #' @title Al2O3 Irradiation Time Correction Analysis
 #'
-#' @description The function provides a very particular analysis to correct the irradiation
+#' @description
+#' The function provides a very particular analysis to correct the irradiation
 #' time while irradiating Al2O3:C chips in a luminescence reader.
 #'
-#' @details Background: Due to their high dose sensitivity Al2O3:C chips are usually
+#' @details
+#' Background: Due to their high dose sensitivity Al2O3:C chips are usually
 #' irradiated for only a very short duration or under the closed beta-source
 #' within a luminescence reader. However, due to its high dose sensitivity, during
 #' the movement towards the beta-source, the pellet already receives and non-negligible
@@ -90,12 +92,12 @@
 #'
 #' @section Function version: 0.1.3
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::fit_DoseResponseCurve]
 #'
 #' @references
-#'
 #' Kreutzer, S., Martin, L., Guérin, G., Tribolo, C., Selva, P., Mercier, N., 2018. Environmental Dose Rate
 #' Determination Using a Passive Dosimeter: Techniques and Workflow for alpha-Al2O3:C Chips.
 #' Geochronometria 45, 56-67. \doi{10.1515/geochr-2015-0086}

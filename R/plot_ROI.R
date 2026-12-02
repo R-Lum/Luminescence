@@ -43,14 +43,14 @@
 #'
 #'@section Function version: 0.2.0
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::read_RF2R], [Luminescence::extract_ROI]
 #'
 #'@keywords datagen plot
 #'
 #'@examples
-#'
 #'## simple example
 #'file <- system.file("extdata", "RF_file.rf", package = "Luminescence")
 #'temp <- read_RF2R(file)

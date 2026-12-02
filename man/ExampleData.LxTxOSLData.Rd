@@ -15,7 +15,6 @@ Arbitrary OSL measurement.
 \code{Lx} and \code{Tx} data of continuous wave (CW-) OSL signal curves.
 }
 \examples{
-
 ##load data
 data(ExampleData.LxTxOSLData, envir = environment())
 

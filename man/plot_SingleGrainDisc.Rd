@@ -58,17 +58,20 @@ as \code{main}, \code{col} and \code{pch}. \code{legend} can be used to enable/d
 legend (\code{FALSE} by default).}
 }
 \description{
-Shows a schematic representation of the physical appearance
-of one disc (one position in the reader)
-and illustrates the measured or calculated values per grain location.
+Shows a schematic representation of the physical appearance of one disc
+(one position in the reader) and illustrates the measured or calculated
+values per grain location.
 }
 \details{
-Depending of the available plotting space, some optional elements might have not enough room
-to be displayed. As this function is wrapped around the base plot function, one can also choose to add elements
-manually.
+Depending of the available plotting area, some optional elements might not
+enough have space to be displayed. As this function is wrapped around the
+base plot function, one can also choose to add elements manually.
 }
-\examples{
+\section{Function version}{
+ 0.1
+}
 
+\examples{
 plot_SingleGrainDisc(1:100)
 
 }

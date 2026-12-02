@@ -173,7 +173,8 @@
 #' useful attributes such as `colour` and `pmat` (the transpose matrix from
 #' [graphics::persp]).
 #'
-#' @note Not all additional arguments (`...`) will be passed similarly!
+#' @note
+#' Not all additional arguments (`...`) will be forwarded in the same way.
 #'
 #' @section Function version: 0.7.0
 #'

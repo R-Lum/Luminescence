@@ -81,7 +81,7 @@ details for their usage.
 }}
 }
 \value{
-Returns a plot (\emph{optional}) and terminal output. In addition an
+Returns a plot (\emph{optional}) and terminal output. In addition, an
 \link[=RLum.Results-class]{RLum.Results} object is returned containing the
 following elements:
 
@@ -229,7 +229,6 @@ forwards all internal warning messages.
 }
 
 \examples{
-
 ## Load example data
 data(ExampleData.DeValues, envir = environment())
 

@@ -90,18 +90,21 @@ readline <- NULL
 #' @param type [integer] (*optional*):
 #' Make a decision: 1, 2 or 3
 #'
-#' @return Validates your data.
+#' @return
+#' Validates your data.
 #'
-#' @note This function should not be taken too seriously.
+#' @note
+#' This function should not be taken too seriously.
 #'
-#' @author R Luminescence Team, 2012-2046
+#' @author
+#' R Luminescence Team, 2012-2046
 #'
 #' @seealso [Luminescence::plot_KDE]
 #'
 #' @keywords manip
-#' @examples
 #'
-#' ##no example available
+#' @examples
+#' sTeve()
 #'
 #' @export
 sTeve <- function(n_frames = 10, t_animation = 2, n.tree = 7, type = NULL) {

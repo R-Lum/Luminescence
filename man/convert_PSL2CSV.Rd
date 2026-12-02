@@ -27,18 +27,17 @@ The function returns either a CSV-file (or many of them) or, when
 \code{export = FALSE}, a list of \link{data.frame} and \link{matrix} objects.
 }
 \description{
-This function is a wrapper function around the functions \link{read_PSL2R} and
-\link{write_RLum2CSV} and it imports an PSL-file (SUERC portable OSL reader file format)
-and directly exports its content to CSV-files.
-If nothing is set for the argument \code{path} (\link{write_RLum2CSV}) the input folder will
-become the output folder.
+This function is a wrapper function around \link{read_PSL2R} and
+\link{write_RLum2CSV}. It imports a PSL-file (SUERC portable OSL
+reader file format) and directly exports its content to CSV-files.
+If nothing is set for the argument \code{path} (\link{write_RLum2CSV}),
+the input folder will become the output folder.
 }
 \section{Function version}{
  0.1.2
 }
 
 \examples{
-
 ## export into single data.frame
 file <- system.file("extdata/DorNie_0016.psl", package="Luminescence")
 convert_PSL2CSV(file, export = FALSE, single_table = TRUE)

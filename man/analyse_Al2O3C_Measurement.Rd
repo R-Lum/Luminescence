@@ -72,7 +72,7 @@ the plot output to certain aliquots.}
 \code{title} (for self-call mode to specify, e.g., sample names)}
 }
 \value{
-Function returns results numerically and graphically:
+The function returns results numerically and graphically:
 
 -----------------------------------\cr
 \verb{[ NUMERICAL OUTPUT ]}\cr
@@ -107,8 +107,8 @@ The original function call
 }
 }
 \description{
-The function provides the analysis routines for measurements on a
-FI lexsyg SMART reader using Al2O3:C chips according to Kreutzer et al., 2018
+The function provides the analysis routines for measurements on a FI lexsyg
+SMART reader using Al2O3:C chips according to Kreutzer et al., 2018.
 }
 \details{
 \strong{Working with a travel dosimeter}
@@ -163,6 +163,6 @@ Geochronometria 45, 56-67.
 \link{analyse_Al2O3C_ITC}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}

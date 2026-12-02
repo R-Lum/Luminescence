@@ -114,7 +114,6 @@ with the following options:
 }
 
 \examples{
-
 ### NOTE: For this example existing example data are used. These data are non pIRIR data.
 ###
 ##(1) Compile example data set based on existing example data (SAR quartz measurement)
@@ -181,7 +180,7 @@ extracts. Radiation Measurements 43, 1474-1486.
 \link{get_RLum}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}
 \keyword{plot}

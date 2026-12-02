@@ -37,18 +37,20 @@
 #' @param na.rm [logical] (*with default*):
 #' indicating whether `NA` values should be stripped before the computation proceeds.
 #'
-#' @return Returns a list with weighted and unweighted statistic measures.
+#' @return
+#' Returns a list with weighted and unweighted statistic measures.
 #'
 #' @section Function version: 0.1.10
 #'
-#' @keywords datagen
-#'
-#' @author Michael Dietze, GFZ Potsdam (Germany)
+#' @author
+#' Michael Dietze, GFZ Potsdam (Germany)
 #'
 #' @references
 #' Dietze, M., Kreutzer, S., Burow, C., Fuchs, M.C., Fischer, M., Schmidt, C., 2016.
 #' The abanico plot: visualising chronometric data with individual standard errors.
 #' Quaternary Geochronology 31, 1-7. \doi{10.1016/j.quageo.2015.09.003}
+#'
+#' @keywords datagen
 #'
 #' @examples
 #' ## load example data

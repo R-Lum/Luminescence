@@ -19,7 +19,7 @@ will attempt to import via \link[utils:read.csv]{utils::read.csv}. When \code{ob
 the provided data will be used to correct all spectra.}
 }
 \value{
-Returns same object as provided as input
+Returns same object as provided as input.
 }
 \description{
 The function applies spectral efficiency correction to
@@ -44,7 +44,6 @@ sufficiently correct for spectral efficiency of the entire optical system
 }
 
 \examples{
-
 ##(1) - use with your own data (uncomment for usage)
 ## spectral.efficiency <- read.csv("your data")
 ##

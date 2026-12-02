@@ -15,10 +15,11 @@
 #'
 #' **Fitting and error estimation**
 #'
-#' For the fitting the function [stats::lm] is used without applying weights. For the
-#' error estimation all input values, except `tc`, as the precision can be considered as sufficiently
-#' high enough with regard to the underlying problem, are sampled assuming a normal distribution
-#' for each value with the value as the mean and the provided uncertainty as standard deviation.
+#' Fitting is performed using [stats::lm] without applying weights. For error
+#' estimation, all input values (except `tc`, as its precision can be considered
+#' sufficiently high for the underlying problem), are sampled from normal
+#' distributions, with each value as the mean and the provided uncertainty as
+#' the standard deviation.
 #'
 #' **The options for `t_star`**
 #'
@@ -54,10 +55,10 @@
 #' values by the \eqn{\frac{L_x}{T_x}} value of the prompt measurement of the
 #' first aliquot. This implicitly assumes that there are no systematic
 #' inter-aliquot variations in the \eqn{\frac{L_x}{T_x}} values.
-#' If deemed necessary to normalise the \eqn{\frac{L_x}{T_x}} values  of each
-#' aliquot by its individual prompt measurement please do so **before** running
-#' [Luminescence::analyse_FadingMeasurement] and provide the already normalised values for
-#' `object` instead.
+#' If deemed necessary to normalise the \eqn{\frac{L_x}{T_x}} values of each
+#' aliquot by its individual prompt measurement, please do so **before** running
+#' [Luminescence::analyse_FadingMeasurement] and provide the already normalised
+#' values for `object` instead.
 #'
 #' **Shine-down curve plots**
 #' Please note that the shine-down curve plots are for information only. As such
@@ -154,13 +155,15 @@
 #'
 #' @section Function version: 0.1.28
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #' Christoph Burow, University of Cologne (Germany)
 #'
-#' @keywords datagen
+#' @seealso [Luminescence::calc_OSLLxTxRatio], [Luminescence::read_BIN2R],
+#' [Luminescence::read_XSYG2R],
+#' [Luminescence::extract_IrradiationTimes], [Luminescence::calc_FadingCorr]
 #'
 #' @references
-#'
 #' Aitken, M.J., 1985. Thermoluminescence dating, Studies in archaeological science.
 #' Academic Press, London, Orlando.
 #'
@@ -175,9 +178,7 @@
 #' fading correction for feldspar  IRSL dating-tests on samples in field saturation.
 #' Radiation Measurements 43, 786-790. \doi{10.1016/j.radmeas.2008.01.021}
 #'
-#' @seealso [Luminescence::calc_OSLLxTxRatio], [Luminescence::read_BIN2R],
-#' [Luminescence::read_XSYG2R],
-#' [Luminescence::extract_IrradiationTimes], [Luminescence::calc_FadingCorr]
+#' @keywords datagen
 #'
 #' @examples
 #' ## load example data (sample UNIL/NB123, see ?ExampleData.Fading)

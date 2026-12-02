@@ -103,7 +103,6 @@
 #' - `line_lwd`: Line width of the fitted line (see `lwd` in `?par`)
 #'
 #' @return
-#'
 #' Function returns results numerically and graphically:
 #'
 #' -----------------------------------\cr
@@ -134,18 +133,18 @@
 #' A scatter plot of the provided depth-intensity OSL surface exposure data
 #' with the fitted model.
 #'
-#' @section Function version: 0.1.0
-#'
 #' @note
 #' **This function has BETA status. If possible, results should be**
 #' **cross-checked.**
 #'
-#' @author Christoph Burow, University of Cologne (Germany)
+#' @section Function version: 0.1.0
+#'
+#' @author
+#' Christoph Burow, University of Cologne (Germany)\cr
 #'
 #' @seealso  [Luminescence::ExampleData.SurfaceExposure], [minpack.lm::nlsLM]
 #'
 #' @references
-#'
 #' Sohbati, R., Murray, A.S., Chapot, M.S., Jain, M., Pederson, J., 2012a.
 #' Optically stimulated luminescence (OSL) as a chronometer for surface exposure
 #' dating. Journal of Geophysical Research 117, B09202.

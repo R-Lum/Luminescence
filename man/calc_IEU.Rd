@@ -2,8 +2,7 @@
 % Please edit documentation in R/calc_IEU.R
 \name{calc_IEU}
 \alias{calc_IEU}
-\title{Apply the internal-external-uncertainty (IEU) model after Thomsen et al.
-(2007) to a given De distribution}
+\title{Apply the internal-external-uncertainty (IEU) model to a given De distribution}
 \usage{
 calc_IEU(data, a, b, interval, decimal.point = 2, plot = TRUE, ...)
 }
@@ -44,7 +43,8 @@ following elements:
 The output should be accessed using the function \link{get_RLum}.
 }
 \description{
-Function to calculate the IEU De for a De data set.
+Function to calculate the IEU De for a De data set after Thomsen et al.
+(2007).
 }
 \details{
 This function uses the equations of Thomsen et al. (2007). The parameters a
@@ -55,7 +55,6 @@ and b are estimated from dose-recovery experiments.
 }
 
 \examples{
-
 ## load data
 data(ExampleData.DeValues, envir = environment())
 

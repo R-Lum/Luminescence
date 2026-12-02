@@ -8,14 +8,15 @@
 #'
 #' @param separated [logical] (*with default*): return result in separated form.
 #'
-#' @return Returns a character with quote and respective (false) author.
+#' @return
+#' Returns a character with quote and respective (false) author.
 #'
 #' @section Function version: 0.1.5
 #'
-#' @author Quote credits: Michael Dietze, GFZ Potsdam (Germany), Sebastian Kreutzer, Geography & Earth Science, Aberystwyth University (United Kingdom), Dirk Mittelstraß, TU Dresden (Germany), Jakob Wallinga (Wageningen University, Netherlands)
+#' @author
+#' Quote credits: Michael Dietze, GFZ Potsdam (Germany), Sebastian Kreutzer, Geography & Earth Science, Aberystwyth University (United Kingdom), Dirk Mittelstraß, TU Dresden (Germany), Jakob Wallinga (Wageningen University, Netherlands)
 #'
 #' @examples
-#'
 #' ## ask for an arbitrary quote
 #' get_Quote()
 #'

@@ -1,6 +1,7 @@
 #' @title Class `"RLum.Data"`
 #'
-#' @description Generalized virtual data class for luminescence data.
+#' @description
+#' Generalized virtual data class for luminescence data.
 #'
 #' @name RLum.Data-class
 #'
@@ -20,7 +21,6 @@
 #' @keywords classes internal
 #'
 #' @examples
-#'
 #' showClass("RLum.Data")
 #'
 #' @export

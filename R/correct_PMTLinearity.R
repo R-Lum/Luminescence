@@ -17,36 +17,35 @@
 #' @param object [Luminescence::RLum.Analysis-class] [Luminescence::RLum.Data.Curve-class] (**required**):
 #' object with records to correct; can be a [list] of such objects
 #'
-#' @param PMT_pulse_pair_resolution [numeric] (*with default*): pulse-pair resolution
-#' in ns. Values can be found on the PMT datasheets. If `NULL` nothing is done.
+#' @param PMT_pulse_pair_resolution [numeric] (*with default*):
+#' pulse-pair resolution in ns. Values can be found on the PMT datasheets.
+#' If `NULL`, nothing is done.
 #'
-#' @section Function version: 0.1.1
-#'
-#' @returns
+#' @return
 #' Returns the same type of object type as `object`.
 #'
 #' @note
 #' This function is an adaptation of core from the R package
 #' 'OSLdecomposition'.
 #'
+#' @section Function version: 0.1.1
+#'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #' Dirk Mittelstrass, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @references
-#'
 #' Hamamatsu Photonics K.K., 2017. Photomultiplier Tubes: Basics and Applications, 4th edition. ed. Hamamatsu.
 #'
 #' Mittelstraß, D., Kreutzer, S., Schmidt, C., 2022. OSLdecomposition: Signal
 #' component analysis for optically stimulated luminescence. \doi{10.32614/CRAN.package.OSLdecomposition}
 #'
+#' @keywords manip
+#'
 #' @examples
 #' o <- set_RLum("RLum.Data.Curve")
 #' correct_PMTLinearity(o, PMT_pulse_pair_resolution = 10)
 #'
-#' @keywords manip
-#'
-#' @md
 #' @export
 correct_PMTLinearity <- function(
     object,

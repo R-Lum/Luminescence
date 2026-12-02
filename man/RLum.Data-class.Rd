@@ -17,7 +17,6 @@ A virtual class: no objects can be created from it.
 }
 
 \examples{
-
 showClass("RLum.Data")
 
 }

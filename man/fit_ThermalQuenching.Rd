@@ -121,7 +121,6 @@ are applied. The weights are defined by the third column of the input \code{data
 }
 
 \examples{
-
 ##create short example dataset
 data <- data.frame(
   T = c(25, 40, 50, 60, 70, 80, 90, 100, 110),

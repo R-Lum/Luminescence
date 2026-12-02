@@ -10,8 +10,9 @@ correct_PMTLinearity(object, PMT_pulse_pair_resolution = NULL)
 \item{object}{\link[=RLum.Analysis-class]{RLum.Analysis} \link[=RLum.Data.Curve-class]{RLum.Data.Curve} (\strong{required}):
 object with records to correct; can be a \link{list} of such objects}
 
-\item{PMT_pulse_pair_resolution}{\link{numeric} (\emph{with default}): pulse-pair resolution
-in ns. Values can be found on the PMT datasheets. If \code{NULL} nothing is done.}
+\item{PMT_pulse_pair_resolution}{\link{numeric} (\emph{with default}):
+pulse-pair resolution in ns. Values can be found on the PMT datasheets.
+If \code{NULL}, nothing is done.}
 }
 \value{
 Returns the same type of object type as \code{object}.

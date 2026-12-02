@@ -90,7 +90,6 @@ object is set to 'unknown' if not stated otherwise.
 }
 
 \examples{
-
 ##load data
 data(ExampleData.BINfileData, envir = environment())
 

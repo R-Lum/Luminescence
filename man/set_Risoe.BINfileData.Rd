@@ -34,7 +34,6 @@ normally produced as output of \link{read_BIN2R} (with argument
 }
 
 \examples{
-
 ## create an empty Risoe.BINfileData object
 set_Risoe.BINfileData()
 

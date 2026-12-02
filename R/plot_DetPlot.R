@@ -7,7 +7,6 @@
 #' Example: `legend.pos` for legend position, `legend` for legend text.
 #'
 #' @details
-#'
 #' The original method presented by Bailey et al. (2003) shifts the signal
 #' integrals and slightly extends them to account for changes in counting
 #' statistics, producing sequences such as `c(1:3, 3:5, 5:7)`.
@@ -116,14 +115,15 @@
 #'
 #' @section Function version: 0.1.12
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#'
+#' @seealso [plot], [Luminescence::analyse_SAR.CWOSL], [Luminescence::analyse_pIRIRSequence]
 #'
 #' @references
 #' Bailey, R.M., Singarayer, J.S., Ward, S., Stokes, S., 2003. Identification of partial resetting
 #' using De as a function of illumination time. Radiation Measurements 37, 511-518.
 #' \doi{10.1016/S1350-4487(03)00063-5}
-#'
-#' @seealso [plot], [Luminescence::analyse_SAR.CWOSL], [Luminescence::analyse_pIRIRSequence]
 #'
 #' @examples
 #' \dontrun{

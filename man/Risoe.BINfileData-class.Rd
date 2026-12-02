@@ -237,7 +237,6 @@ The representation in R is a nested \link{list}.
 }
 
 \examples{
-
 showClass("Risoe.BINfileData")
 
 }

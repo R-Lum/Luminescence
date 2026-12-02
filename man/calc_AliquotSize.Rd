@@ -131,7 +131,6 @@ boxplot together with a statistical summary.
 }
 
 \examples{
-
 ## Estimate the amount of grains on a small aliquot
 calc_AliquotSize(grain.size = c(100,150), sample.diameter = 1, MC.iter = 100)
 

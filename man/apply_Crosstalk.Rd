@@ -22,8 +22,8 @@ A vector of size 100, with the value at each grain hole location including
 simulated crosstalk.
 }
 \description{
-Add crosstalk, evenly spread in rook (top-right-bottom-left)
-directions, to all grain whole locations on one measurement discs
+Add crosstalk, evenly spread in rook (top-right-bottom-left) directions,
+to all grain whole locations on one measurement discs
 (=on position on a measurement wheel in a reader). An
 added crosstalk value of as example 0.2 means that 0.2 of the value of
 the central grain is added to each grain in the rook directions. This is an additive

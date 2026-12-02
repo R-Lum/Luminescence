@@ -38,10 +38,12 @@
 #' `col`, `cex`, `axes` (`TRUE` or `FALSE`), `zlim_image` (adjust the z-scale
 #' over different images), `stretch`, `digits`, scientific (`TRUE` or `FALSE`).
 #'
-#' @return Returns a plot.
+#' @return
+#' Produces a plot.
 #'
-#' @note The axes limits (`xlim`, `ylim`, `zlim`) work directly on the object,
-#' so that regardless of the chosen limits, the image parameters can be adjusted
+#' @note
+#' The axes limits (`xlim`, `ylim`, `zlim`) work directly on the object, so
+#' that regardless of the chosen limits, the image parameters can be adjusted
 #' for best visibility. However, in particular for z-scale limits, this is not
 #' always desirable; use `zlim_image` to maintain a particular value range over
 #' a series of images.

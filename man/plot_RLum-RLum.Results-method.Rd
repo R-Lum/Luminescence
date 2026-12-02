@@ -18,7 +18,7 @@ few plot windows as possible.}
 the \code{plot} function.}
 }
 \value{
-Returns multiple plots.
+Produces multiple plots.
 }
 \description{
 The function provides a standardised plot output for data of an \code{RLum.Results}

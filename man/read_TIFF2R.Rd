@@ -32,7 +32,6 @@ stacks to be further processed within the 'Luminescence' package.
 }
 
 \examples{
-
 ## use system file
 file <- system.file("extdata", "TIFFfile.tif", package = "Luminescence")
 
@@ -44,6 +43,6 @@ image <- read_TIFF2R(file)
 \link[tiff:readTIFF]{tiff::readTIFF}, \link[=RLum.Data.Image-class]{RLum.Data.Image}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{IO}

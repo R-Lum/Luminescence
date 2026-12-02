@@ -176,7 +176,6 @@ function at the time of writing.
 }
 
 \examples{
-
 ##(1) calculate cosmic dose rate (one absorber)
 calc_CosmicDoseRate(depth = 2.78, density = 1.7,
                     latitude = 38.06451, longitude = 1.49646,

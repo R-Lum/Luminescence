@@ -151,7 +151,6 @@ performed via S3-generics: \code{+}, \code{-}, \code{/}, \code{*}.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 data(ExampleData.DeValues, envir = environment())

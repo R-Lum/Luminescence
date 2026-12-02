@@ -107,7 +107,6 @@ In every case a warning message is shown.
 }
 
 \examples{
-
 ##(1) - simple transformation
 
 ##load CW-OSL curve data

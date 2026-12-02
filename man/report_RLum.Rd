@@ -134,7 +134,6 @@ This function requires the R packages 'rmarkdown', 'pander' and 'rstudioapi'.
 }
 
 \examples{
-
 \dontrun{
 ## Example: RLum.Results ----
 

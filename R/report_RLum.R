@@ -1,6 +1,7 @@
 #' @title Create a HTML-report for (RLum) objects
 #'
-#' @details This function creates a HTML-report for a given object, listing its complete
+#' @details
+#' This function creates a HTML-report for a given object, listing its complete
 #' structure and content. The object itself is saved as a serialised .Rds file.
 #' The report file serves both as a convenient way of browsing through objects with
 #' complex data structures as well as a mean of properly documenting and saving
@@ -100,24 +101,23 @@
 #' @param ... further arguments passed to or from other methods and to control
 #' the document's structure (see details).
 #'
+#' @return
+#' Writes a HTML and .Rds file.
+#'
+#' @note
+#' This function requires the R packages 'rmarkdown', 'pander' and 'rstudioapi'.
+#'
 #' @section Function version: 0.1.5
 #'
 #' @author
 #' Christoph Burow, University of Cologne (Germany)\cr
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
 #'
-#' @note
-#' This function requires the R packages 'rmarkdown', 'pander' and 'rstudioapi'.
-#'
 #' @seealso [rmarkdown::render], [pander::pander_return],
 #' [pander::openFileInOS], [rstudioapi::viewer],
 #' [browseURL]
 #'
-#' @return
-#' Writes a HTML and .Rds file.
-#'
 #' @examples
-#'
 #' \dontrun{
 #' ## Example: RLum.Results ----
 #'

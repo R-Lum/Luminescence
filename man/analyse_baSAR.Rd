@@ -153,7 +153,7 @@ enable/disable output to the terminal.}
 \code{position}, \code{duplicated.rm}), see details.}
 }
 \value{
-Function returns results numerically and graphically:
+The function returns results numerically and graphically:
 
 -----------------------------------\cr
 \verb{[ NUMERICAL OUTPUT ]}\cr
@@ -359,15 +359,16 @@ functions.
 }
 }
 \note{
-\strong{If you provide more than one BIN-file}, it is \strong{strongly} recommended to provide
-a \code{list} with the same number of elements for the following parameters:
+\strong{If you provide more than one BIN-file}, it is \strong{strongly} recommended
+to provide #' a \code{list} with the same number of elements for the following
+parameters:
 
 \code{source_doserate}, \code{signal_integral}, \code{signal_integral_Tx}, \code{background_integral},
 \code{background_integral_Tx}, \code{sigmab}, \code{sig0}.
 
 Example for two BIN-files: \code{source_doserate = list(c(0.04, 0.006), c(0.05, 0.006))}
 
-\strong{The function is currently limited to work with standard Risoe BIN-files only!}
+The function is currently limited to work with \strong{standard Risoe BIN-files}.
 }
 \section{Function version}{
  0.1.41

@@ -83,7 +83,6 @@ Currently only \link[=RLum.Data.Curve-class]{RLum.Data.Curve} and
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.CW_OSL_Curve, envir = environment())
 

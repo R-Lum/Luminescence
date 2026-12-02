@@ -119,7 +119,6 @@ to 0. Note that, in such case, a surface plot cannot be produced.
 }
 
 \examples{
-
 ## example profile plot
 # (1) load example data set
 data("ExampleData.portableOSL", envir = environment())

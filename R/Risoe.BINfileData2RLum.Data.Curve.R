@@ -33,7 +33,8 @@
 #' to be stored in the [Luminescence::RLum.Data.Curve-class] object. If a value for `id` is
 #' provided, this argument is ignored.
 #'
-#' @return Returns an [Luminescence::RLum.Data.Curve-class] object.
+#' @return
+#' Returns an [Luminescence::RLum.Data.Curve-class] object.
 #'
 #' @note
 #' Due to changes in the BIN-file (version 3 to version 4) format the recalculation of TL-curves might be not
@@ -52,7 +53,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ##get package example data
 #' data(ExampleData.BINfileData, envir = environment())
 #'

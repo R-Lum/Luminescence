@@ -33,8 +33,7 @@ This amazing sophisticated function validates your data seriously.
 This function should not be taken too seriously.
 }
 \examples{
-
-##no example available
+sTeve()
 
 }
 \seealso{

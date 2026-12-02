@@ -62,10 +62,11 @@
 #'
 #' @section Function version: 0.1.2
 #'
-#'@author Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
-#'Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)
+#' @author
+#' Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
+#' Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 #'
-#'@references
+#' @references
 #'Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update. Ancient TL 16, 37-46.
 #'
 #'Cresswell., A.J., Carter, J., Sanderson, D.C.W., 2018. Dose rate conversion parameters:
@@ -82,7 +83,7 @@
 #'A re-evaluation of radiation dose-rate conversion factors. Mediterranean
 #'Archaeology and Archaeometry 13, 1-15.
 #'
-#'@keywords datagen
+#' @keywords datagen
 #'
 #' @examples
 #'## create input template

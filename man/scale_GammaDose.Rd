@@ -216,13 +216,11 @@ cross-checked.
 
 \section{Acknowledgements}{
 
-
 We thank Dr Ian Bailiff for the provision of an excel spreadsheet, which has
 been very helpful when writing this function.
 }
 
 \examples{
-
 # Load example data
 data("ExampleData.ScaleGammaDose", envir = environment())
 

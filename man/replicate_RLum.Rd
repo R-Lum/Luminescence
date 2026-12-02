@@ -33,7 +33,6 @@ of such objects.
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.RLum.Analysis, envir = environment())
 

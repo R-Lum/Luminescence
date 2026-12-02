@@ -1,7 +1,8 @@
 #' @title Al2O3:C Reader Cross-Talk Analysis
 #'
-#' @description The function provides the analysis of cross-talk measurements
-#' on a FI lexsyg SMART reader using Al2O3:C chips.
+#' @description
+#' The function provides the analysis of cross-talk measurements on a FI
+#' lexsyg SMART reader using Al2O3:C chips.
 #'
 #' @param object [Luminescence::RLum.Analysis-class] or [list] (**required**):
 #' measurement input
@@ -69,12 +70,12 @@
 #'
 #' @section Function version: 0.1.5
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::analyse_Al2O3C_ITC]
 #'
 #' @references
-#'
 #' Kreutzer, S., Martin, L., Guérin, G., Tribolo, C., Selva, P., Mercier, N., 2018. Environmental Dose Rate
 #' Determination Using a Passive Dosimeter: Techniques and Workflow for alpha-Al2O3:C Chips.
 #' Geochronometria 45, 56-67. \doi{10.1515/geochr-2015-0086}

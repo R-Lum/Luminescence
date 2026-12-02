@@ -15,15 +15,17 @@
 #'
 #'@param ... not in use, for compatibility reasons only
 #'
-#'@note Thanks to Krzysztof Maternicki for providing example data.
-#'
 #' @return
 #' A [Luminescence::RLum.Analysis-class] object. Results are returned as a
 #' list when multiple files are processed or `file` is a list.
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @note
+#' Thanks to Krzysztof Maternicki for providing example data.
 #'
 #' @section Function version: 0.1.1
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #'@seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::RLum.Analysis-class]
 #'

@@ -109,6 +109,6 @@ Archaeology and Archaeometry 13, 1-15.
 }
 \author{
 Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
-Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)
+Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 }
 \keyword{datagen}

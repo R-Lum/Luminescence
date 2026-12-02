@@ -25,9 +25,9 @@ The example data used in particular to allow test of the functions
 developed in framework of the work by Kreutzer et al., 2018.
 }
 \note{
-From both datasets unneeded curves have been removed and
-the number of aliquots have been reduced to a required minimum to keep the file size small, but
-still being able to run the corresponding functions.
+Unneeded curves have been removed from both datasets, and the number of
+aliquots have been reduced to a required minimum to keep the file size small
+but still being able to run the corresponding functions.
 }
 \examples{
 ##(1) curves

@@ -79,7 +79,6 @@ The function has been successfully tested for SPE format versions 2.x.
 }
 
 \examples{
-
 ## to run examples uncomment lines and run the code
 
 ##(1) Import data as RLum.Data.Spectrum object

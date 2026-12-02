@@ -64,7 +64,7 @@ global scaling factor.}
 \item{...}{further undocumented plot arguments.}
 }
 \value{
-Returns a plot.
+Produces a plot.
 }
 \description{
 Plots single luminescence curves from a \link[=Risoe.BINfileData-class]{Risoe.BINfileData} object

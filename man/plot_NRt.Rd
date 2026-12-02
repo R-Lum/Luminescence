@@ -139,5 +139,5 @@ unstable signal components. Quaternary Geochronology, 4, 353-362.
 \link{plot}
 }
 \author{
-Christoph Burow, University of Cologne (Germany)
+Christoph Burow, University of Cologne (Germany)\cr
 }

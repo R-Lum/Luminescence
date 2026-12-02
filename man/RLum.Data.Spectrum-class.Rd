@@ -36,7 +36,6 @@ Objects can be created by calls of the form \code{set_RLum("RLum.Data.Spectrum",
 }
 
 \examples{
-
 showClass("RLum.Data.Spectrum")
 
 ##show example data

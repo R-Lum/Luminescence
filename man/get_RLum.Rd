@@ -180,7 +180,6 @@ Returns:
 }
 
 \examples{
-
 ## Example based using data and from the calc_CentralDose() function
 
 ## load example data

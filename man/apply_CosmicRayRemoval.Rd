@@ -114,7 +114,6 @@ dataset (see example).
 }
 
 \examples{
-
 ##(1) - use with your own data and combine (uncomment for usage)
 ## run two times the default method and smooth with another method
 ## your.spectrum <- apply_CosmicRayRemoval(your.spectrum, method = "Pych")
@@ -132,6 +131,6 @@ Single Images. The Astronomical Society of the Pacific 116 (816), 148-153.
 \link[stats:smooth]{stats::smooth}, \link[stats:smooth.spline]{stats::smooth.spline}, \link{smooth_RLum}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{manip}

@@ -77,7 +77,6 @@ points in Gy (better axis scaling).
 }
 
 \examples{
-
 #load data example data
 data(ExampleData.BINfileData, envir = environment())
 

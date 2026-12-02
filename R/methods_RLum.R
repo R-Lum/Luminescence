@@ -77,12 +77,12 @@
 #' `methods_RLum` are not really new functions, everything given here are mostly just
 #' surrogates for existing functions in the package.
 #'
-#' @examples
+#' @keywords internal
 #'
+#' @examples
 #' ##load example data
 #' data(ExampleData.RLum.Analysis, envir = environment())
 #'
-#' @keywords internal
 #' @name methods_RLum
 NULL
 
@@ -251,7 +251,6 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
 #' @rdname methods_RLum
 #'
 #' @examples
-#'
 #' ## combine curves in various ways
 #' curve1 <- IRSAR.RF.Data[[1]]
 #' curve2 <-  IRSAR.RF.Data[[1]]
@@ -342,7 +341,6 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
 #' @rdname methods_RLum
 #'
 #' @examples
-#'
 #' ##`$` access curves
 #' IRSAR.RF.Data$RF
 #'

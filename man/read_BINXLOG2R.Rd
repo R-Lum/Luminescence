@@ -16,7 +16,7 @@ files).}
 \item{verbose}{\link{logical} (\emph{with default}):
 enable/disable output to the terminal.}
 
-\item{...}{further arguments that will be passed to the function (currently not used)}
+\item{...}{currently not used.}
 }
 \value{
 Returns an S4 \link[=RLum.Analysis-class]{RLum.Analysis} object. Results are
@@ -29,8 +29,8 @@ This is particularly helpful if the BINX file is broken and the data would
 be lost otherwise.
 }
 \details{
-This function is basically a hack trying to make the most out of a broken file in case
-at least the log file is salvageable. Please do not expect black magic; the extract is
+This function tries to make the most out of a broken file when at least the
+log file is salvageable. Please do not expect black magic; the extract is
 very basic, and the function was written to work for TL, OSL, IRSL curves only.
 If it breaks, it breaks.
 

@@ -1,7 +1,9 @@
 #' @title Export Risoe.BINfileData into Risø BIN/BINX-file
 #'
-#' @description Exports a [Luminescence::Risoe.BINfileData-class] object in a `*.bin` or `*.binx` file that can be
-#' opened by the Analyst software or other Risø software.
+#' @description
+#' Exports a [Luminescence::Risoe.BINfileData-class] object in a `*.bin`
+#' or `*.binx` file that can be opened by the Analyst software or other Risø
+#' software.
 #'
 #' @details
 #' The structure of the exported binary data follows the data structure
@@ -40,7 +42,8 @@
 #' @param txtProgressBar [logical] (*with default*):
 #' enable/disable the progress bar. Ignored if `verbose = FALSE`.
 #'
-#' @return Write a binary file and returns the name and path of the file as [character].
+#' @return
+#' Write a binary file and returns the name and path of the file as [character].
 #'
 #' @note
 #' The function just roughly checks the data structures. The validity of
@@ -58,14 +61,14 @@
 #' BIN/BINX-file may not fully compatible, at least not similar to the ones
 #' directly produced by the Risø readers!
 #'
+#' @note
+#' ROI definitions (introduced in BIN-file version 8) are not supported!
+#' There are furthermore ignored by the function [Luminescence::read_BIN2R].
+#'
 #' @section Function version: 0.5.5
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
-#' @note
-#' ROI definitions (introduced in BIN-file version 8) are not supported!
-#' There are furthermore ignored by the function [Luminescence::read_BIN2R].
 #'
 #' @seealso [Luminescence::read_BIN2R], [Luminescence::Risoe.BINfileData-class], [writeBin]
 #'

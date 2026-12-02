@@ -18,7 +18,8 @@
 #'
 #' @section Function version: 0.1.1
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data-class], [Luminescence::RLum.Results-class],
 #' [utils::write.table], [Luminescence::write_RLum2CSV], [Luminescence::read_XSYG2R]
@@ -26,7 +27,6 @@
 #' @keywords IO
 #'
 #' @examples
-#'
 #' ##transform XSYG-file values to a list
 #' data(ExampleData.XSYG, envir = environment())
 #' convert_XSYG2CSV(OSL.SARMeasurement$Sequence.Object[1:10], export = FALSE)
@@ -37,7 +37,6 @@
 #'
 #' ##convert
 #' convert_XSYG2CSV(file)
-#'
 #' }
 #'
 #' @export

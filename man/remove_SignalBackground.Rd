@@ -12,28 +12,32 @@ remove_SignalBackground(
 )
 }
 \arguments{
-\item{object}{\link[=RLum.Analysis-class]{RLum.Analysis} (\strong{required}): A non-empty \link[=RLum.Analysis-class]{RLum.Analysis} object
-with, e.g., OSL/IRSL/TL curves or a \link{list} of such object. If a list is provided
-non-conform list elements are silently removed from the \link{list}}
+\item{object}{\link[=RLum.Analysis-class]{RLum.Analysis} (\strong{required}):
+A non-empty \link[=RLum.Analysis-class]{RLum.Analysis} object with, e.g.,
+OSL/IRSL/TL curves or a \link{list} of such object. If a list is provided,
+non-conform elements are silently removed from the list.}
 
 \item{object_bg}{\link[=RLum.Data.Curve-class]{RLum.Data.Curve}, a \link{list} of such objects, a \link{matrix} or \link{numeric} (\emph{optional}):
 Sets the background as a curve that is subtracted from the record types set with \code{recordType}.
 If you provide a \link{matrix} or \link{numeric} internally, everything is coerced to a \link[=RLum.Data.Curve-class]{RLum.Data.Curve} object.
 If you desire full freedom, you can construct a \link{list} of \link[=RLum.Data.Curve-class]{RLum.Data.Curve} objects.}
 
-\item{recordType}{\link{character} (\emph{optional}): provide the \code{recordType} subject to the
-background subtraction. Subsequent curve selection uses \link{get_RLum}.
-If set to \code{NULL} the record type of highest occurrence will be used. Example: \code{recordType = "TL (UVVIS)"}}
+\item{recordType}{\link{character} (\emph{optional}):
+\code{recordType} subject to background subtraction. Subsequent curve selection
+uses \link{get_RLum}. If set to \code{NULL} the record type of highest
+occurrence will be used. Example: \code{recordType = "TL (UVVIS)"}.}
 
-\item{clean_up}{\link{logical} (\emph{with default}): enable/disable background curve removal
-after background subtraction. If \code{object_bg} is set, nothing is removed from
-the input object as the background is already stored separately.}
+\item{clean_up}{\link{logical} (\emph{with default}):
+enable/disable background curve removal after background subtraction.
+If \code{object_bg} is set, nothing is removed from the input object as the
+background is already stored separately.}
 }
 \value{
-Returns an \link[=RLum.Analysis-class]{RLum.Analysis} object or a \link{list} of such objects.
+Returns an \link[=RLum.Analysis-class]{RLum.Analysis} object or a \link{list} of such
+objects.
 }
 \description{
-Convenient (background) of luminescence curves using \link{merge_RLum}
+Background removal from luminescence curves using \link{merge_RLum}.
 }
 \details{
 The function aims to simplify a frequently encountered task: subtracting curves
@@ -50,7 +54,6 @@ utilises the \link{merge_RLum} function but simplifies the selection of pairs an
 }
 
 \examples{
-
 ## load example dataset
 xsyg <- read_XSYG2R(
 system.file("extdata/XSYG_file.xsyg", package = "Luminescence"),

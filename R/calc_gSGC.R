@@ -1,6 +1,7 @@
 #' @title Calculate De value based on the gSGC by Li et al., 2015
 #'
-#' @description The function computes De value and De value error using the
+#' @description
+#' The function computes De value and De value error using the
 #' global standardised growth curve (gSGC) assumption proposed by Li et al.,
 #' 2015 for OSL dating of sedimentary quartz.
 #'
@@ -37,7 +38,8 @@
 #'
 #' @param ... parameters will be passed to the plot output
 #'
-#' @return Returns an S4 object of type [Luminescence::RLum.Results-class].
+#' @return
+#' Returns an S4 object of type [Luminescence::RLum.Results-class].
 #'
 #' **`@data`**\cr
 #' `$ De.value` ([data.frame]) \cr

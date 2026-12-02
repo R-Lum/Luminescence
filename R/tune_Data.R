@@ -12,7 +12,8 @@
 #' @param increase.data [numeric]:
 #' factor by which the error is decreased, ranges between 0 and 1000.
 #'
-#' @return Returns a 2-column [data.frame] with tuned values.
+#' @return
+#' Returns a 2-column [data.frame] with tuned values.
 #'
 #' @note
 #' You should not use this function to improve your poor data set!
@@ -25,7 +26,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ## load example data set
 #' data(ExampleData.DeValues, envir = environment())
 #' x <- ExampleData.DeValues$CA1

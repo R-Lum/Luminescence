@@ -16,10 +16,10 @@
 #'
 #' @section Function version: 0.1.0
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @examples
-#'
 #' ##example using self created data
 #' object <- set_RLum(
 #' "RLum.Analysis",
@@ -56,10 +56,10 @@
 #'
 #' @section Function version: 0.2.0
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @examples
-#'
 #' f <- function() {
 #'  warning("warning 1")
 #'  warning("warning 1")
@@ -141,7 +141,6 @@
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
 #' @examples
-#'
 #' v <- 1:100
 #' .smoothing(v)
 #'
@@ -361,7 +360,8 @@
 #'
 #' @section Function version: 0.1.0
 #'
-#' @author Jack Aidley
+#' @author
+#' Jack Aidley
 #'
 #' @examples
 #' plot(seq(1e10, 1e20, length.out = 10),
@@ -393,13 +393,13 @@ fancy_scientific <- function(l) {
 #' @param ... extra arguments to be passed to [graphics::axis]. `at` and
 #' `labels` are pre-defined and cannot be modified.
 #'
-#'@return
-#'Returns fancy log axis
+#' @return
+#' Returns fancy log axis.
 #'
-#'@author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #'@examples
-#'
 #'y <- c(0.1, 0.001, 0.0001)
 #'plot(1:length(y), y, yaxt = "n", log = "y")
 #'.add_fancy_log_axis(side = 2, las = 1)
@@ -600,11 +600,11 @@ fancy_scientific <- function(l) {
 #' @param suffix [character] (*with default*):
 #' suffix to add to the string.
 #'
+#' @section Function version: 0.1.0
+#'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
-#'
-#' @section Function version: 0.1.0
 #'
 #'@noRd
 .create_StatisticalSummaryText <- function(
@@ -663,13 +663,16 @@ fancy_scientific <- function(l) {
 #'
 #' @param x [list] (**required**): list with lists
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @return
+#' A list with only one level left.
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @examples
 #' a <- list(b = list(c = list("test")))
 #' .unlist_RLum(a)
 #'
-#' @return [list] with only one level left
 #' @noRd
 .unlist_RLum <- function(x){
   stopifnot(is.list(x))
@@ -696,14 +699,15 @@ fancy_scientific <- function(l) {
 #' @param class [character] (*with default*):
 #' class of elements to keep, by default [Luminescence::RLum-class].
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @return
+#' A list containing only objects of the specified class.
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @examples
 #' x <- c(list(set_RLum("RLum.Analysis"), set_RLum("RLum.Analysis")), 2)
 #' .rm_nonRLum(x)
-#'
-#' @return
-#' A list containing only objects of the specified class.
 #'
 #' @noRd
 .rm_nonRLum <- function(x, class = "RLum") {
@@ -717,13 +721,15 @@ fancy_scientific <- function(l) {
 #'
 #' @param x [list] (**required**): list
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @return
+#' A without `NULL` elements, can be empty.
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @examples
 #' l <- list("a", NULL)
 #' .rm_NULL_elements(l)
-#'
-#' @return [list] without `NULL` elements, can be empty
 #'
 #' @noRd
 .rm_NULL_elements <- function(x){
@@ -738,13 +744,15 @@ fancy_scientific <- function(l) {
 #'
 #' @param x [list] (**required**): list
 #'
-#' @author Marco Colombo, Institute of Geography, Heidelberg University (Germany)
+#' @return
+#' A list without `NULL` elements, can be empty.
+#'
+#' @author
+#' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
 #' @examples
 #' l <- list(a1 = "a", a2 = NULL, 3, 4)
 #' .rm_unnamed_elements(l)
-#'
-#' @return [list] without `NULL` elements, can be empty
 #'
 #' @noRd
 .rm_unnamed_elements <- function(x) {
@@ -758,7 +766,8 @@ fancy_scientific <- function(l) {
 #++++++++++++++++++++++++++++++
 #' @title Efficient binning of matrices
 #'
-#' @description This function allows efficient binning of matrices including
+#' @description
+#' This function allows efficient binning of matrices including
 #' row and column name handling. Internally, the function uses [rowsum],
 #' means the binning is always applied on the rows. For column binning the function
 #' internally transposes the matrix first
@@ -776,14 +785,17 @@ fancy_scientific <- function(l) {
 #' `'sum'` to sum-up groups and you can provide any other value which will then be recycled throughout.
 #' For example: `c('row1', 'row2')`.
 #'
-#' @author Sebastian Kreutzer, IRAMAT-CRP2A, UMR 5060, CNRS - Université Bordeaux Montaigne (France)
+#' @return
+#' A matrix.
+#'
+#' @note
+#' Row and column names are transformed to numeric and also summed up; this
+#' is not a bug, but a feature.
 #'
 #' @section Function version: 0.1.2
 #'
-#' @note Row and column names are transformed to numeric and also summed up; this is not a bug
-#' but a feature!
-#'
-#' @return [matrix]
+#' @author
+#' Sebastian Kreutzer, IRAMAT-CRP2A, UMR 5060, CNRS - Université Bordeaux Montaigne (France)\cr
 #'
 #' @examples
 #'  m <- matrix(data = c(rep(1:20,each = 20)), ncol = 10, nrow = 20)
@@ -863,9 +875,9 @@ fancy_scientific <- function(l) {
 #++++++++++++++++++++++++++++++
 #' @title Calculates Highest Probability Density Interval
 #'
-#' @description The idea of this function is to provide a convenient
-#' method to calculate the highest probability density intervals for
-#' sets of data. This function might be exported later
+#' @description
+#' This function provides a convenient  method to calculate the highest
+#' probability density intervals for sets of data.
 #' Currently it follows roughly the idea of what is implemented
 #' in `coda` and `hdrcde`. If the result has more than one peak,
 #' also this is shown, therefore the output is a matrix
@@ -878,7 +890,11 @@ fancy_scientific <- function(l) {
 #'
 #' @param ... further arguments passed to [stats::density]
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @return
+#' A matrix with HPDI.
+#'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
 #' @references
 #' Hyndman, R.J., 1996. Computing and Graphing Highest Density Regions.
@@ -887,8 +903,6 @@ fancy_scientific <- function(l) {
 #' @examples
 #' x <- stats::rnorm(100)
 #' .calc_HPDI(x)
-#'
-#' @return [matrix] with HPDI
 #'
 #' @noRd
 .calc_HPDI <- function(object, prob = 0.95, plot = FALSE, ...){
@@ -1018,8 +1032,6 @@ fancy_scientific <- function(l) {
 #' `.throw_warning()` and `.throw_message()`. They must be called exactly once
 #' if the function calls one of the `.throw_*()` or `.validate_*()` functions.
 #'
-#' @param name [character] (**required**): the name of the function
-#'
 #' @details
 #' The `.LuminescenceEnv` package environment stores a list (`fn_stack`)
 #' that is used to store the stack of function calls currently executing.
@@ -1039,6 +1051,8 @@ fancy_scientific <- function(l) {
 #'
 #'   .set_function_name("name_of_the_function")
 #'   on.exit(.unset_function_name(), add = TRUE)
+#'
+#' @param name [character] (**required**): the name of the function
 #'
 #' @noRd
 .set_function_name <- function(name) {
@@ -1960,8 +1974,8 @@ SW <- function(expr) {
 
 #'@title Affine Transformation of Values
 #'
-#'@description Affine (linear) transformation of values; which we use
-#'a couple of times within functions
+#' @description
+#' Affine (linear) transformation of values.
 #'
 #'@param x [numeric] (*required*): values to be transformed
 #'
@@ -1973,7 +1987,6 @@ SW <- function(expr) {
 #' Rescaled values.
 #'
 #'@examples
-#'
 #' x <- stats::rnorm(100)
 #' y_dens <- stats::stats::density(x)
 #' .rescale(

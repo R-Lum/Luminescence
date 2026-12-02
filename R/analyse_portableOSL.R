@@ -97,18 +97,18 @@
 #' `.. $data`: [list] with the [Luminescence::RLum.Analysis-class] objects\cr
 #' `.. $args`: [list] the input arguments
 #'
-#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class], [Luminescence::read_PSL2R]
+#' @section Function version: 0.1.5
 #'
-#' @author Christoph Burow, University of Cologne (Germany) \cr
+#' @author
+#' Christoph Burow, University of Cologne (Germany) \cr
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
-#' @section Function version: 0.1.5
+#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class], [Luminescence::read_PSL2R]
 #'
 #' @keywords datagen plot
 #'
 #' @examples
-#'
 #' ## example profile plot
 #' # (1) load example data set
 #' data("ExampleData.portableOSL", envir = environment())

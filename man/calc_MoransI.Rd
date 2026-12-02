@@ -86,8 +86,11 @@ The expected Moran's I for the null hypothesis of no spatial correlation
 corresponds to \code{-1 / (n - 1)}, with \code{n} being the number of non-missing
 observations.
 }
-\examples{
+\section{Function version}{
+ 0.1
+}
 
+\examples{
 ## Test a fictional sample with spatial correlation
 calc_MoransI(object = c(1:100))
 

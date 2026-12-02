@@ -30,9 +30,11 @@
 #' @param ... further arguments and graphical parameters that will be passed
 #' to [graphics::plot.default] and [graphics::par].
 #'
-#' @return Returns a plot.
+#' @return
+#' Produces a plot.
 #'
-#' @note Not all arguments of [plot] will be passed!
+#' @note
+#' Not all arguments of [plot] will be passed.
 #'
 #' @section Function version: 0.5.0
 #'

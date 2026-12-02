@@ -170,7 +170,8 @@
 #' - `debug`: enable/disable extended console output.
 #' - all named argument of [calc_MinDose] can be passed to [calc_MaxDose].
 #'
-#' @return Returns a plot (*optional*) and terminal output. In addition an
+#' @return
+#' Returns a plot (*optional*) and terminal output. In addition, an
 #' [Luminescence::RLum.Results-class] object is returned containing the
 #' following elements:
 #'
@@ -256,7 +257,6 @@
 #' obtain a reproducible distribution?. Ancient TL 26, 3-10.
 #'
 #' @examples
-#'
 #' ## Load example data
 #' data(ExampleData.DeValues, envir = environment())
 #'

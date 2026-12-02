@@ -89,11 +89,13 @@
 #' to the [stats::smooth], [stats::smooth.spline] or [Luminescence::smooth_RLum].
 #' See details for more information.
 #'
-#' @return Returns same object as input.
+#' @return
+#' Returns same object as input.
 #'
 #' @section Function version: 0.4.1
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Data.Spectrum-class], [Luminescence::RLum.Analysis-class],
 #' [stats::smooth], [stats::smooth.spline], [Luminescence::smooth_RLum]
@@ -106,7 +108,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ##(1) - use with your own data and combine (uncomment for usage)
 #' ## run two times the default method and smooth with another method
 #' ## your.spectrum <- apply_CosmicRayRemoval(your.spectrum, method = "Pych")

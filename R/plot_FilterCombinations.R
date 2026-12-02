@@ -96,7 +96,8 @@
 #' Supported are `main`, `xlab`, `ylab`, `xlim`, `ylim`, `type`, `lty`, `lwd`.
 #' For non-common plotting parameters, see the details section.
 #'
-#' @return Returns an S4 object of type [Luminescence::RLum.Results-class].
+#' @return
+#' Returns an S4 object of type [Luminescence::RLum.Results-class].
 #'
 #' **@data**
 #'
@@ -116,14 +117,14 @@
 #'
 #' @section Function version: 0.3.3
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Results-class], [approx]
 #'
 #' @keywords datagen aplot
 #'
 #' @examples
-#'
 #' ## (For legal reasons no real filter data are provided)
 #'
 #' ## Create filter sets

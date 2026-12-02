@@ -1,6 +1,7 @@
 #' @title Use DRAC to calculate dose rate data
 #'
-#' @description The function provides an interface from R to DRAC. An R-object or a
+#' @description
+#' The function provides an interface from R to DRAC. An R-object or a
 #' CSV file is passed to the DRAC website and results are re-imported into R.
 #'
 #' @param file [character] (**required**):
@@ -30,7 +31,9 @@
 #' - `password` [character]: password for secured site, only works jointly with `user`
 #' - `verbose` [logical]: enable/disable output to the terminal
 #'
-#' @return Returns an [Luminescence::RLum.Results-class] object containing the following elements:
+#' @return
+#' Returns an [Luminescence::RLum.Results-class] object containing the
+#' following elements:
 #'
 #' \item{DRAC}{[list]: a named list containing the following elements in slot `@@data`:
 #'
@@ -51,8 +54,6 @@
 #'
 #' The output should be accessed using the function [Luminescence::get_RLum].
 #'
-#' @seealso [Luminescence::template_DRAC], [Luminescence::.as.latex.table]
-#'
 #' @section Function version: 0.18
 #'
 #' @author
@@ -60,12 +61,13 @@
 #' Michael Dietze, GFZ Potsdam (Germany)\cr
 #' Christoph Burow, University of Cologne (Germany)
 #'
+#' @seealso [Luminescence::template_DRAC], [Luminescence::.as.latex.table]
+#'
 #' @references
 #' Durcan, J.A., King, G.E., Duller, G.A.T., 2015. DRAC: Dose Rate and Age Calculator for trapped charge dating.
 #' Quaternary Geochronology 28, 54-61. \doi{10.1016/j.quageo.2015.03.012}
 #'
 #' @examples
-#'
 #' ## (1) Method using the DRAC spreadsheet
 #'
 #' file <-  "/PATH/TO/DRAC_Input_Template.csv"

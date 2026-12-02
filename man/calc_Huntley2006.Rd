@@ -245,8 +245,8 @@ to obtain at least a "minimum age" estimate of the sample. In the console
 output this value is denoted by \emph{"Age @2D0 (ka):"}.
 }
 \note{
-This function has BETA status, in particular for the GOK implementation. Please verify
-your results carefully.
+This function has BETA status, in particular for the GOK implementation.
+Please verify your results carefully.
 }
 \section{Function version}{
  0.4.10

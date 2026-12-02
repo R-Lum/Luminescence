@@ -45,7 +45,6 @@ the function has underwent only very rough tests using a few files.
 }
 
 \examples{
-
 \dontrun{
 file <- system.file("extdata/Daybreak_TestFile.txt", package = "Luminescence")
 temp <- read_Daybreak2R(file)

@@ -82,7 +82,7 @@ with all mandatory slots filled with sensible default values. Calling
 \code{set_RLum()} by hand is mainly useful for testing and for prototyping new
 records.
 }
-\section{Functions}{
+\section{Methods (by class)}{
 \itemize{
 \item \code{set_RLum(RLum.Analysis)}: Construction method for \link[=RLum.Analysis-class]{RLum.Analysis} objects.
 

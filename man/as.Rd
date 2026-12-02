@@ -87,8 +87,8 @@ Given that the \link{list} consists of \link[=RLum.Analysis-class]{RLum.Analysis
 Given that the \link{list} consists of \link[=RLum.Results-class]{RLum.Results} objects.
 }
 \note{
-Due to the complex structure of the \code{RLum} objects itself a coercing to standard
-R data structures will be always loosely!
+Due to the complex structure of \code{RLum} objects, coercing to standard R
+data structures will be always lossy.
 }
 \seealso{
 \link[methods:as]{methods::as}

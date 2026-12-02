@@ -84,7 +84,7 @@ stimulated luminescence dating of K-feldspar 27, 119–130. \doi{10.1016/j.quage
 \link[=RLum.Results-class]{RLum.Results}, \link{get_RLum}, \link{uniroot}, \link{calc_gSGC}
 }
 \author{
-Harrison Gray, USGS (United States),
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Harrison Gray, USGS (United States)\cr
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}

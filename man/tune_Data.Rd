@@ -31,7 +31,6 @@ You should not use this function to improve your poor data set!
 }
 
 \examples{
-
 ## load example data set
 data(ExampleData.DeValues, envir = environment())
 x <- ExampleData.DeValues$CA1

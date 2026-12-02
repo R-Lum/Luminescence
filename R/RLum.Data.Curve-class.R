@@ -40,7 +40,8 @@
 #'
 #' @section Class version: 0.5.2
 #'
-#' @author Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum-class], [Luminescence::RLum.Data-class],
 #' [Luminescence::plot_RLum], [Luminescence::merge_RLum]
@@ -48,7 +49,6 @@
 #' @keywords classes
 #'
 #' @examples
-#'
 #' showClass("RLum.Data.Curve")
 #'
 #' ##set empty curve object
@@ -91,11 +91,11 @@ setClass("RLum.Data.Curve",
 #' @param to [character] (**required**):
 #' class name to be coerced to
 #'
-#' @seealso [methods::as]
-#'
 #' @note
-#' Due to the complex structure of the `RLum` objects itself a coercing to standard
-#' R data structures will be always loosely!
+#' Due to the complex structure of `RLum` objects, coercing to standard R
+#' data structures will be always lossy.
+#'
+#' @seealso [methods::as]
 #'
 #' @name as
 #' @aliases coerce,list,RLum.Data.Curve-method

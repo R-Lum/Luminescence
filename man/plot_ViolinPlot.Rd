@@ -71,7 +71,6 @@ this kind of plot, namely \code{'vioplot'} (see references for details).
 }
 
 \examples{
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <- convert_Second2Gray(ExampleData.DeValues$BT998,

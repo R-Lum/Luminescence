@@ -30,7 +30,6 @@ The \link[=Risoe.BINfileData-class]{Risoe.BINfileData} can be used to write a Ri
 }
 
 \examples{
-
 # (1) load and plot example data set
 data("ExampleData.portableOSL", envir = environment())
 plot_RLum(ExampleData.portableOSL)
@@ -54,6 +53,6 @@ write_R2BIN(bin, "~/portableOSL.binx")
 \link[=Risoe.BINfileData-class]{Risoe.BINfileData}
 }
 \author{
-Christoph Burow, University of Cologne (Germany)
+Christoph Burow, University of Cologne (Germany)\cr
 }
 \keyword{IO}

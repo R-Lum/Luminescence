@@ -26,7 +26,8 @@
 #'
 #'@param plot [logical] (*with default*): enable/disable the plot output.
 #'
-#'@return Returns an S4 object of type [Luminescence::RLum.Results-class].
+#' @return
+#' Returns an S4 object of type [Luminescence::RLum.Results-class].
 #'
 #' **`@data`**\cr
 #' `$ df` ([data.frame]) \cr
@@ -41,8 +42,9 @@
 #'
 #' @section Function version: 0.1.3
 #'
-#' @author Harrison Gray, USGS (United States),
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Harrison Gray, USGS (United States)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #' @seealso [Luminescence::RLum.Results-class], [Luminescence::get_RLum], [uniroot], [Luminescence::calc_gSGC]
 #'

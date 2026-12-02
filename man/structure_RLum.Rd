@@ -49,7 +49,6 @@ object in the input list; elements that are not of class
 }
 
 \examples{
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 

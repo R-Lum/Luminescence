@@ -48,7 +48,6 @@
 #' @keywords IO
 #'
 #' @examples
-#'
 #' \dontrun{
 #' file <- system.file("extdata/Daybreak_TestFile.txt", package = "Luminescence")
 #' temp <- read_Daybreak2R(file)

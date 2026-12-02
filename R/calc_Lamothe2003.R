@@ -7,7 +7,6 @@
 #' [Luminescence::fit_DoseResponseCurve].
 #'
 #' @details
-#'
 #' **Format of `object` if `data.frame`**
 #'
 #' If `object` is a [data.frame], all input values must be of type [numeric].
@@ -102,8 +101,16 @@
 #'
 #' The original function call
 #'
-#' @references
+#' @section Function version: 0.1.1
 #'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
+#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)
+#'
+#' @seealso [Luminescence::fit_DoseResponseCurve], [Luminescence::plot_DoseResponseCurve],
+#' [Luminescence::calc_FadingCorr], [Luminescence::analyse_SAR.CWOSL], [Luminescence::analyse_pIRIRSequence]
+#'
+#' @references
 #' Huntley, D.J., Lamothe, M., 2001. Ubiquity of anomalous fading in K-feldspars and the measurement
 #' and correction for it in optical dating. Canadian Journal of Earth Sciences 38, 1093-1106.
 #'
@@ -114,22 +121,10 @@
 #' Towards a prediction of long-term anomalous fading of feldspar IRSL. Radiation Measurements 37,
 #' 493-498.
 #'
-#' @section Function version: 0.1.1
-#'
-#' @author
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
-#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)
-#'
 #' @keywords datagen
 #'
-#' @seealso [Luminescence::fit_DoseResponseCurve], [Luminescence::plot_DoseResponseCurve],
-#' [Luminescence::calc_FadingCorr], [Luminescence::analyse_SAR.CWOSL], [Luminescence::analyse_pIRIRSequence]
-#'
 #' @examples
-#'
 #'##load data
-#'##ExampleData.BINfileData contains two BINfileData objects
-#'##CWOSL.SAR.Data and TL.SAR.Data
 #'data(ExampleData.BINfileData, envir = environment())
 #'
 #'##transform the values from the first position in a RLum.Analysis object
@@ -153,7 +148,6 @@
 #'   g_value =  c(2.36, 0.6),
 #'   plot = TRUE,
 #'   fit.method = "SSE")
-#'
 #'
 #'@export
 calc_Lamothe2003 <- function(

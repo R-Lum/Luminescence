@@ -42,24 +42,24 @@
 #' [Luminescence::RLum.Data.Curve-class] objects for each curve. Results are
 #' returned as a list when multiple files are processed or `file` is a list.
 #'
-#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class],
-#' [Luminescence::RLum.Data.Curve-class]
-#'
-#' @author Christoph Burow, University of Cologne (Germany)\cr
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-#'
-#' @section Function version: 0.1.2
-#'
 #' @note
 #' Because this function relies heavily on regular expressions to parse
 #' PSL files it is currently only in beta status. If the routine fails to import
 #' a specific PSL file please report to `<christoph.burow@@gmx.net>` so the
 #' function can be updated.
 #'
+#' @section Function version: 0.1.2
+#'
+#' @author
+#' Christoph Burow, University of Cologne (Germany)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#'
+#' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::RLum.Data.Curve-class],
+#' [Luminescence::RLum.Data.Curve-class]
+#'
 #' @keywords IO
 #'
 #' @examples
-#'
 #' # (1) Import PSL file to R
 #'
 #' file <- system.file("extdata", "DorNie_0016.psl", package = "Luminescence")

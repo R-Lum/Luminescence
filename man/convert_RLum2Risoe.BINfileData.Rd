@@ -25,16 +25,15 @@ minimum of compatibility between both formats. The created
 function \link{write_R2BIN}.
 }
 \note{
-The conversion can be never perfect. The \code{RLum} objects may contain information which are
-not part of the \link[=Risoe.BINfileData-class]{Risoe.BINfileData} definition.
+The conversion can be never perfect. The \code{RLum} objects may contain
+information which are not part of the \link[=Risoe.BINfileData-class]{Risoe.BINfileData}
+definition.
 }
 \section{Function version}{
  0.1.4
 }
 
 \examples{
-
-##simple conversion using the example dataset
 data(ExampleData.RLum.Analysis, envir = environment())
 convert_RLum2Risoe.BINfileData(IRSAR.RF.Data)
 
@@ -43,6 +42,6 @@ convert_RLum2Risoe.BINfileData(IRSAR.RF.Data)
 \link[=RLum.Analysis-class]{RLum.Analysis}, \link[=RLum.Data.Curve-class]{RLum.Data.Curve}, \link{write_R2BIN}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{IO}

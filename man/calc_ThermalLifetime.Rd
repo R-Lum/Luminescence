@@ -117,7 +117,6 @@ distribution assumption might be, however, not valid for given E and s parameter
 }
 
 \examples{
-
 ##EXAMPLE 1
 ##calculation for two trap-depths with similar frequency factor for different temperatures
 E <- c(1.66, 1.70)

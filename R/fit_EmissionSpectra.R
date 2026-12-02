@@ -9,8 +9,7 @@
 #' temperature; no wavelength scale). If you are interested in such analysis,
 #' please check, e.g., package `'tgcd'`.
 #'
-#'@details
-#'
+#' @details
 #'**Used equation**
 #'
 #'The emission spectra (on an energy scale) can be best described as the sum of multiple
@@ -148,7 +147,6 @@
 #'@keywords datagen
 #'
 #'@examples
-#'
 #'##load example data
 #'data(ExampleData.XSYG, envir = environment())
 #'

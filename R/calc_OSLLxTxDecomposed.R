@@ -1,7 +1,8 @@
 #' @title Calculate Lx/Tx ratio for decomposed CW-OSL signal components
 #'
-#' @description Calculate `Lx/Tx` ratios from a given set of decomposed
-#' CW-OSL curves decomposed by `OSLdecomposition::RLum.OSL_decomposition`.
+#' @description
+#' Calculate `Lx/Tx` ratios from a given set of CW-OSL curves decomposed by
+#' `OSLdecomposition::RLum.OSL_decomposition`.
 #'
 #' @param OSL.component [integer] or [character] (*optional*):
 #' a single index or a name describing which OSL signal component shall be evaluated.
@@ -26,7 +27,8 @@
 #' @param digits [integer] (*with default*): round numbers to the specified digits.
 #' If digits is set to `NULL` nothing is rounded.
 #'
-#' @return Returns an S4 object of type [Luminescence::RLum.Results-class].
+#' @return
+#' Returns an S4 object of type [Luminescence::RLum.Results-class].
 #'
 #' Slot `data` contains a [list] with the following structure:
 #'
@@ -45,7 +47,8 @@
 #'
 #' @section Function version: 0.1.1
 #'
-#' @author Dirk Mittelstrass
+#' @author
+#' Dirk Mittelstrass
 #'
 #' @seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::fit_DoseResponseCurve],
 #' [Luminescence::analyse_SAR.CWOSL]

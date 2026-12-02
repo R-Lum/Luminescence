@@ -6,7 +6,6 @@
 #' extrapolation to calculate the equivalent dose.
 #'
 #' @details
-#'
 #' ## Implemented fitting methods
 #'
 #' For all options (except for the `LIN`, `QDR` and the `SSE OR LIN`),
@@ -281,6 +280,10 @@
 #' Michael Dietze, RWTH Aachen (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
+#' @seealso [Luminescence::plot_DoseResponseCurve], [nls],
+#' [Luminescence::RLum.Results-class], [Luminescence::get_RLum],
+#' [minpack.lm::nlsLM], [lm], [uniroot], [lamW::lambertW0]
+#'
 #' @references
 #' Berger, G.W., Huntley, D.J., 1989. Test data for exponential fits. Ancient TL 7, 43-46. \doi{10.26034/la.atl.1989.150}
 #'
@@ -292,10 +295,6 @@
 #'
 #' Pagonis, V., Kitis, G., Chen, R., 2020. A new analytical equation for the dose response of dosimetric materials,
 #' based on the Lambert W function. Journal of Luminescence 225, 117333. \doi{10.1016/j.jlumin.2020.117333}
-#'
-#' @seealso [Luminescence::plot_DoseResponseCurve], [nls],
-#' [Luminescence::RLum.Results-class], [Luminescence::get_RLum],
-#' [minpack.lm::nlsLM], [lm], [uniroot], [lamW::lambertW0]
 #'
 #' @examples
 #' ##(1) fit growth curve for a dummy data.set and show De value
@@ -1594,13 +1593,13 @@ fit_DoseResponseCurve <- function(
 #'@title Replace coefficients in formula
 #'
 #'@description
-#'
 #'Replace the parameters in a fitting function by the true, fitted values.
 #'This way the results can be easily used by the other functions
 #'
 #'@param f [nls] or [lm] (**required**): the output object of the fitting
 #'
-#'@returns Returns an [expression]
+#' @return
+#' Returns an [expression].
 #'
 #'@noRd
 .replace_coef <- function(f) {
@@ -1635,17 +1634,19 @@ fit_DoseResponseCurve <- function(
   parse(text = str)
 }
 
-#'@title Convert function to formula
+#' @title Convert function to formula
 #'
-#'@description The fitting functions are provided as functions, however, later is
-#'easer to work with them as expressions, this functions converts to formula
+#' @description
+#' The fitting functions are provided as functions. However, as it is easier
+#' to work with them as expressions, this functions converts them to formulas.
 #'
-#'@param f [function] (**required**): function to be converted
+#' @param f [function] (**required**):
+#' function to be converted.
 #'
-#'@param env [environment] (*with default*): environment for the formula
-#'creation. This argument is required otherwise it can cause all kind of
-#'very complicated to-track-down errors when R tries to access the function
-#'stack
+#' @param env [environment] (*with default*):
+#' environment for the formula creation. This argument is required otherwise
+#' it can cause all kind of very complicated to-track-down errors when R tries
+#' to access the function stack.
 #'
 #'@noRd
 .toFormula <- function(f, env) {
@@ -1661,38 +1662,40 @@ fit_DoseResponseCurve <- function(
   return(tmp_formula)
 }
 
-#'@title Convert n/N ratio to Dose
+#' @title Convert n/N ratio to Dose
 #'
-#'@description Helper function for OTORX model fit according to
-#'Lawless & Timar-Gabor (2024) Eq. 9
+#' @description
+#' Helper function for OTORX model fit according to Lawless & Timar-Gabor
+#' (2024) Eq. 9.
 #'
-#'@param nN [numeric] (**required**): n/N ratio value
+#' @param nN [numeric] (**required**):
+#' n/N ratio value.
 #'
-#'@param Q [numeric] (**required**): product of relative production rates and
-#'hole pairs (see Lawless & Timar-Gabor, 2024)
+#' @param Q [numeric] (**required**):
+#' product of relative production rates and hole pairs (see Lawless &
+#' Timar-Gabor, 2024).
 #'
-#'@param D63 [numeric] (**required**): characteristic dose
+#' @param D63 [numeric] (**required**):
+#' characteristic dose.
 #'
-#'@references https://github.com/jll2/LumDRC/blob/main/otorx.py
+#' @note
+#' Not used here, but part of the reference implementation.
 #'
-#'@note Not used here, however, part of the reference implementation.
+#' @references https://github.com/jll2/LumDRC/blob/main/otorx.py
 #'
 #'@noRd
 .nN2D <- function(nN, Q, D63) D63 * ((-log(1-nN) - Q*nN)/(1 - Q*(1-exp(-1)))) # nocov
 
-#'@title Convert Dose back to n/N ratio
+#' @title Convert Dose back to n/N ratio
 #'
-#'@description Return n/N for a given dose D and parameters Q & D63.
-#'see Lawless & Timar-Gabor (2024)
+#' @description
+#' Return n/N for a given dose D and parameters Q & D63, see Lawless &
+#' Timar-Gabor (2024).
 #'
-#'@param D [numeric] (**required**): dose
+#' @param D [numeric] (**required**):
+#' dose.
 #'
-#'@param Q [numeric] (**required**): product of relative production rates and
-#'hole pairs (see Lawless & Timar-Gabor, 2024)
-#'
-#'@param D63 [numeric] (**required**): characteristic dose
-#'
-#'@references https://github.com/jll2/LumDRC/blob/main/otorx.py
+#' @inheritParams .nN2D
 #'
 #'@noRd
 .D2nN <- function(D, Q, D63) {

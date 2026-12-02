@@ -1,8 +1,10 @@
 #' @title Function to create a Radial Plot
 #'
-#' @description A Galbraith's radial plot is produced on a logarithmic or a linear scale.
+#' @description
+#' A Galbraith's radial plot is produced on a logarithmic or a linear scale.
 #'
-#' @details Details and the theoretical background of the radial plot are given in the
+#' @details
+#' Details and the theoretical background of the radial plot are given in the
 #' cited literature. This function is based on an S script of Rex Galbraith. To
 #' reduce the manual adjustments, the function has been rewritten. Thanks to
 #' Rex Galbraith for useful comments on this function. \cr
@@ -123,7 +125,8 @@
 #' `fun`. `xlab` must be a vector of length 2, specifying the upper and lower
 #' x-axes labels.
 #'
-#' @return Returns a plot object.
+#' @return
+#' Returns a plot object.
 #'
 #' @section Function version: 0.5.14
 #'

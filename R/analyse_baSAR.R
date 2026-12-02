@@ -282,8 +282,8 @@
 #' (almost full support), [data.table::fread] (`skip`), [Luminescence::read_BIN2R] (`n.records`,
 #' `position`, `duplicated.rm`), see details.
 #'
-#'
-#' @return Function returns results numerically and graphically:
+#' @return
+#' The function returns results numerically and graphically:
 #'
 #' -----------------------------------\cr
 #' `[ NUMERICAL OUTPUT ]`\cr
@@ -325,6 +325,18 @@
 #'
 #' **Please note: If distribution was set to `log_normal` the central dose is given as geometric mean!**
 #'
+#' @note
+#' **If you provide more than one BIN-file**, it is **strongly** recommended
+#' to provide #' a `list` with the same number of elements for the following
+#' parameters:
+#'
+#' `source_doserate`, `signal_integral`, `signal_integral_Tx`, `background_integral`,
+#' `background_integral_Tx`, `sigmab`, `sig0`.
+#'
+#' Example for two BIN-files: `source_doserate = list(c(0.04, 0.006), c(0.05, 0.006))`
+#'
+#' The function is currently limited to work with **standard Risoe BIN-files**.
+#'
 #' @section Function version: 0.1.41
 #'
 #' @author
@@ -338,7 +350,6 @@
 #' [rjags::jags.model], [rjags::coda.samples], [boxplot.default]
 #'
 #' @references
-#'
 #' Combès, B., Philippe, A., Lanos, P., Mercier, N., Tribolo, C., Guérin, G., Guibert, P., Lahaye, C., 2015.
 #' A Bayesian central equivalent dose model for optically stimulated luminescence dating.
 #' Quaternary Geochronology 28, 62-70. \doi{10.1016/j.quageo.2015.04.001}
@@ -356,17 +367,6 @@
 #' regenerative-dose protocol. Radiation Measurements 32, 57-73. \doi{10.1016/S1350-4487(99)00253-X}
 #'
 #' Plummer, M., 2017. JAGS Version 4.3.0 user manual. `https://sourceforge.net/projects/mcmc-jags/files/Manuals/4.x/jags_user_manual.pdf/download`
-#'
-#' @note
-#' **If you provide more than one BIN-file**, it is **strongly** recommended to provide
-#' a `list` with the same number of elements for the following parameters:
-#'
-#' `source_doserate`, `signal_integral`, `signal_integral_Tx`, `background_integral`,
-#' `background_integral_Tx`, `sigmab`, `sig0`.
-#'
-#' Example for two BIN-files: `source_doserate = list(c(0.04, 0.006), c(0.05, 0.006))`
-#'
-#' **The function is currently limited to work with standard Risoe BIN-files only!**
 #'
 #' @keywords datagen
 #'

@@ -28,7 +28,6 @@ argument \code{path} (\link{write_RLum2CSV}) the input folder will become the ou
 }
 
 \examples{
-
 \dontrun{
 ##select your BIN-file
 file <- file.choose()
@@ -43,6 +42,6 @@ convert_Daybreak2CSV(file)
 \link[utils:write.table]{utils::write.table}, \link{write_RLum2CSV}, \link{read_Daybreak2R}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{IO}

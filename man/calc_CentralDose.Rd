@@ -29,7 +29,7 @@ enable/disable the plot output.}
 \item{...}{further arguments (\code{trace}, \code{verbose}).}
 }
 \value{
-Returns a plot (\emph{optional}) and terminal output. In addition an
+Returns a plot (\emph{optional}) and terminal output. In addition, an
 \link[=RLum.Results-class]{RLum.Results} object is returned containing the following elements:
 
 \item{.$summary}{\link{data.frame} summary of all relevant model results.}

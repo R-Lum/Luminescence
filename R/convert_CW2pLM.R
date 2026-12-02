@@ -1,6 +1,7 @@
 #' @title Transform a CW-OSL curve into a pLM-OSL curve
 #'
-#' @description Transforms a conventionally measured continuous-wave (CW) curve into a
+#' @description
+#' Transforms a conventionally measured continuous-wave (CW) curve into a
 #' pseudo linearly modulated (pLM) curve using the equations given in Bulur
 #' (2000).
 #'
@@ -48,7 +49,6 @@
 #' @keywords manip
 #'
 #' @examples
-#'
 #' ##read curve from CWOSL.SAR.Data transform curve and plot values
 #' data(ExampleData.BINfileData, envir = environment())
 #'

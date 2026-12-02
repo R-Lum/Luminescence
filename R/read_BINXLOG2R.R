@@ -1,14 +1,14 @@
-#'@title Import Risø BINX-data from the BINX Log File
+#' @title Import Risø BINX-data from the BINX Log File
 #'
-#'@description
+#' @description
 #' The function attempts to extract meaningful measurement data from the
 #' log file (`.txt`) stored along with a BINX file if this option was chosen.
 #' This is particularly helpful if the BINX file is broken and the data would
 #' be lost otherwise.
 #'
-#'@details
-#' This function is basically a hack trying to make the most out of a broken file in case
-#' at least the log file is salvageable. Please do not expect black magic; the extract is
+#' @details
+#' This function tries to make the most out of a broken file when at least the
+#' log file is salvageable. Please do not expect black magic; the extract is
 #' very basic, and the function was written to work for TL, OSL, IRSL curves only.
 #' If it breaks, it breaks.
 #'
@@ -27,26 +27,28 @@
 #' @param verbose [logical] (*with default*):
 #' enable/disable output to the terminal.
 #'
-#'@param ... further arguments that will be passed to the function (currently not used)
+#' @param ... currently not used.
 #'
-#'@seealso [Luminescence::read_BIN2R], [Luminescence::write_R2BIN], [Luminescence::Risoe.BINfileData-class],
-#' [base::readLines], [Luminescence::RLum.Analysis-class], [list.files]
-#'
-#'@return
+#' @return
 #' Returns an S4 [Luminescence::RLum.Analysis-class] object. Results are
 #' returned as a list when multiple files are processed or `file` is a list.
 #'
-#'@note
+#' @note
 #' This function tries to extract data from a log file produced for debugging
 #' purposes. There is no guarantee regarding the format stability, and the
 #' function is meant as a last resort if your BIN/BINX files are unusable.
 #'
 #' @section Function version: 0.1.1
 #'
-#'@author
+#' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
-#'@examples
+#' @seealso [Luminescence::read_BIN2R], [Luminescence::write_R2BIN], [Luminescence::Risoe.BINfileData-class],
+#' [base::readLines], [Luminescence::RLum.Analysis-class], [list.files]
+#'
+#' @keywords IO
+#'
+#' @examples
 #'## read log file (RLum.Analysis)
 #'file <-  system.file("extdata/BINX_IRSL_LOG.TXT", package = "Luminescence")
 #'object <-  read_BINXLOG2R(file = file)
@@ -59,8 +61,6 @@
 #'  write_R2BIN(t, file = tempfile(), version = "04")
 #'}
 #'
-#'@keywords IO
-#'@md
 #'@export
 read_BINXLOG2R <- function(
   file,

@@ -48,7 +48,6 @@ Objects can be created by calls of the form
 }
 
 \examples{
-
 showClass("RLum.Data.Curve")
 
 ##set empty curve object
@@ -60,6 +59,6 @@ set_RLum(class = "RLum.Data.Curve")
 \link{plot_RLum}, \link{merge_RLum}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{classes}

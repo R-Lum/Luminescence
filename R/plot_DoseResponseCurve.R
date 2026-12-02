@@ -42,18 +42,16 @@
 #' Michael Dietze, GFZ Potsdam (Germany) \cr
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
 #'
-#' @references
+#' @seealso [Luminescence::fit_DoseResponseCurve]
 #'
+#' @references
 #' Berger, G.W., Huntley, D.J., 1989. Test data for exponential fits. Ancient TL 7, 43-46.
 #'
 #' Guralnik, B., Li, B., Jain, M., Chen, R., Paris, R.B., Murray, A.S., Li, S.-H., Pagonis, P.,
 #' Herman, F., 2015. Radiation-induced growth and isothermal decay of infrared-stimulated luminescence
 #' from feldspar. Radiation Measurements 81, 224-231.
 #'
-#' @seealso [Luminescence::fit_DoseResponseCurve]
-#'
 #' @examples
-#'
 #' ##(1) plot dose-response curve for a dummy dataset
 #' data(ExampleData.LxTxData, envir = environment())
 #' fit <- fit_DoseResponseCurve(LxTxData)

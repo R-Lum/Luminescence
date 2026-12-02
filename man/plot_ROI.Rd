@@ -61,7 +61,6 @@ The plot dimensions mimic the original image dimensions.
 }
 
 \examples{
-
 ## simple example
 file <- system.file("extdata", "RF_file.rf", package = "Luminescence")
 temp <- read_RF2R(file)
@@ -78,7 +77,7 @@ plot_ROI(t, bg_image = m)
 \link{read_RF2R}, \link{extract_ROI}
 }
 \author{
-Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 }
 \keyword{datagen}
 \keyword{plot}

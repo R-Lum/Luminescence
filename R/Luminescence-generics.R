@@ -13,15 +13,18 @@
 #' @return
 #' An object of the same class as the input.
 #'
+#' @note
+#' Currently only objects of class [Luminescence::RLum.Data.Curve-class]
+#' and [Luminescence::RLum.Data.Spectrum-class] are supported.
+#'
 #' @section Function version: 0.3.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
-#' @note Currently only objects of class [Luminescence::RLum.Data.Curve-class]
-#' and [Luminescence::RLum.Data.Spectrum-class] are supported.
-#'
 #' @seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::RLum.Data.Spectrum-class]
+#'
+#' @keywords utilities
 #'
 #' @examples
 #' ## load example data
@@ -40,8 +43,6 @@
 #'
 #' ## spectrum binning
 #' plot_RLum(bin_RLum(TL.Spectrum, bin_size.col = 4), ylim = c(300, 450))
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("bin_RLum", function(object, ...)
@@ -75,7 +76,6 @@ setGeneric("bin_RLum", function(object, ...)
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## Example based using data and from the calc_CentralDose() function
 #'
 #' ## load example data
@@ -229,14 +229,13 @@ NULL
 #'
 #' @seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::RLum.Analysis-class]
 #'
-#' @examples
+#' @keywords utilities
 #'
+#' @examples
 #' ## load example data
 #' data(ExampleData.XSYG, envir = environment())
 #'
 #' melt_RLum(OSL.SARMeasurement[[2]][[1]])
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("melt_RLum", function(object, ...)
@@ -404,7 +403,6 @@ setMethod("melt_RLum", signature = "list",
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.XSYG, envir = environment())
 #' data(ExampleData.DeValues, envir = environment())
@@ -470,10 +468,10 @@ setGeneric("merge_RLum", function(object, ..., .class) {
 #' acceptable only for `replace_metadata`, in which case the elements named
 #' in `info_element` will be removed.
 #'
+#' @section Function version: 0.1.0
+#'
 #' @author
 #' Marco Colombo, Institute of Geography, Heidelberg University (Germany)
-#'
-#' @section Function version: 0.1.0
 #'
 #' @seealso [Luminescence::RLum.Data-class], [Luminescence::RLum.Analysis-class],
 #' [Luminescence::Risoe.BINfileData-class]
@@ -481,7 +479,6 @@ setGeneric("merge_RLum", function(object, ..., .class) {
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.BINfileData, envir = environment())
 #'
@@ -602,8 +599,9 @@ NULL
 #' @seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::RLum.Analysis-class],
 #' [Luminescence::RLum.Data.Spectrum-class],  [Luminescence::RLum.Data.Image-class]
 #'
-#' @examples
+#' @keywords utilities
 #'
+#' @examples
 #' ## load example data
 #' data(ExampleData.CW_OSL_Curve, envir = environment())
 #'
@@ -618,8 +616,6 @@ NULL
 #' ## plot data without and with normalisation
 #' plot_RLum(curve)
 #' plot_RLum(normalise_RLum(curve))
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("normalise_RLum", function(object, norm = TRUE, ...) {
@@ -799,6 +795,8 @@ setMethod("plot_RLum", "matrix", function(object, ...) {
 #'
 #' @seealso [Luminescence::RLum.Analysis-class]
 #'
+#' @keywords utilities
+#'
 #' @examples
 #' ## load example data
 #' data(ExampleData.XSYG, envir = environment())
@@ -807,8 +805,6 @@ setMethod("plot_RLum", "matrix", function(object, ...) {
 #' ## strip only OSL curves
 #' sar <- remove_RLum(sar, recordType = "OSL")
 #' sar
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("remove_RLum", function(object, ...)
@@ -863,7 +859,6 @@ setMethod("remove_RLum", signature = "list", function(object, ...) {
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.RLum.Analysis, envir = environment())
 #'
@@ -908,7 +903,6 @@ setGeneric("replicate_RLum", function(object, times = 1)
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## create an empty Risoe.BINfileData object
 #' set_Risoe.BINfileData()
 #'
@@ -1045,19 +1039,20 @@ NULL
 #' @return
 #' An object of the same type as the input object provided.
 #'
+#' @note
+#' Currently only [Luminescence::RLum.Data.Curve-class] and
+#' [Luminescence::RLum.Analysis-class] objects (with curve data) are supported.
+#'
 #' @section Function version: 0.1.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
 #'
-#' @note
-#' Currently only [Luminescence::RLum.Data.Curve-class] and
-#' [Luminescence::RLum.Analysis-class] objects (with curve data) are supported.
-#'
 #' @seealso [Luminescence::RLum.Data.Curve-class], [Luminescence::RLum.Analysis-class]
 #'
-#' @examples
+#' @keywords utilities
 #'
+#' @examples
 #' ## load example data
 #' data(ExampleData.CW_OSL_Curve, envir = environment())
 #'
@@ -1072,8 +1067,6 @@ NULL
 #' ## plot data without and with smoothing
 #' plot_RLum(curve)
 #' plot_RLum(smooth_RLum(curve))
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("smooth_RLum", function(object, ...)
@@ -1122,16 +1115,15 @@ setMethod("smooth_RLum", signature = "list",
 #'
 #' @seealso [Luminescence::RLum.Analysis-class], [Luminescence::Risoe.BINfileData-class]
 #'
-#' @examples
+#' @keywords utilities
 #'
+#' @examples
 #' ## load example data
 #' data(ExampleData.XSYG, envir = environment())
 #' obj <- OSL.SARMeasurement$Sequence.Object[1:9]
 #'
 #' sort_RLum(obj, slot = "recordType")
 #' sort_RLum(obj, info_element = "curveDescripter")
-#'
-#' @keywords utilities
 #'
 #' @export
 setGeneric("sort_RLum", function(object, ...)
@@ -1188,7 +1180,6 @@ setMethod("sort_RLum", signature = "list",
 #' @keywords utilities
 #'
 #' @examples
-#'
 #' ## load example data
 #' data(ExampleData.XSYG, envir = environment())
 #'

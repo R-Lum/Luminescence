@@ -79,7 +79,6 @@ The validity of the output objects is not further checked.
 }
 
 \examples{
-
 ##merge two objects
 data(ExampleData.BINfileData, envir = environment())
 

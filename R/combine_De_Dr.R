@@ -1,6 +1,7 @@
 #'@title Estimate Individual Age using Bayesian Inference
 #'
-#'@description A Bayesian robust estimation of central age from equivalent dose
+#' @description
+#' A Bayesian robust estimation of central age from equivalent dose
 #' measurements under the assumption that the dose rate is modelled by a
 #' finite Gaussian mixture model.
 #'
@@ -24,19 +25,22 @@
 #' @param verbose [logical] (*with default*): enable/disable output to the
 #' terminal.
 #'
-#'@return An [Luminescence::RLum.Results-class] object to be used in [Luminescence::combine_De_Dr]
+#' @return
+#' An [Luminescence::RLum.Results-class] object to be used in
+#' [Luminescence::combine_De_Dr].
 #'
-#'@section Function version: 0.1.0
+#' @note
+#' The function is intended to be called by [Luminescence::combine_De_Dr].
 #'
-#'@note The function is intended to be called by [Luminescence::combine_De_Dr], however, for
-#' reasons of transparency
+#' @section Function version: 0.1.0
 #'
-#'@author Anne Philippe, Université de Nantes (France),
-#' Jean-Michel Galharret, Université de Nantes (France),
-#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France),
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Anne Philippe, Université de Nantes (France)\cr
+#' Jean-Michel Galharret, Université de Nantes (France)\cr
+#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
-#'@examples
+#' @examples
 #' n <- 1000
 #' sdt <- 0.3
 #' Dr <- stats::rlnorm (n, 0, sdt)
@@ -183,7 +187,8 @@
 
 #'@title Central Bayesian Central Age Model
 #'
-#'@description A Bayesian estimation of central age from equivalent dose measurements
+#' @description
+#' A Bayesian estimation of central age from equivalent dose measurements
 #'under the assumption that the dose rate is modelled by finite Gaussian mixture model.
 #'MCMC outputs provide to JAGS program.
 #'
@@ -204,14 +209,16 @@
 #' @param verbose [logical] (*with default*): enable/disable output to the
 #' terminal.
 #'
-#'@return An [Luminescence::RLum.Results-class] object
+#' @return
+#' An [Luminescence::RLum.Results-class] object.
 #'
 #'@section Function version: 0.1.0
 #'
-#'@author Anne Philippe, Université de Nantes (France),
-#'Jean-Michel Galharret, Université de Nantes (France),
-#'Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France),
-#'Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
+#' @author
+#' Anne Philippe, Université de Nantes (France)\cr
+#' Jean-Michel Galharret, Université de Nantes (France)\cr
+#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 #'
 #'@noRd
 .calc_BayesianCentralAgeModel <- function(
@@ -331,12 +338,12 @@
 
 #'@title Combine Dose Rate and Equivalent Dose Distribution
 #'
-#'@description A Bayesian statistical analysis of OSL age requiring dose rate sample.
+#' @description
+#' A Bayesian statistical analysis of OSL age requiring dose rate sample.
 #'Estimation contains a preliminary step for detecting outliers in the equivalent
 #'dose sample.
 #'
 #'@details
-#'
 #'**Outlier detection**
 #'
 #'Two different outlier detection methods are implemented (full details are given
@@ -425,8 +432,9 @@
 #'@param ... a few further arguments to fine-tune the plot output such as
 #'`cdf_ADr_quantiles` (`TRUE`/`FALSE`), `legend.pos`, `legend` (`TRUE`/`FALSE`)
 #'
-#'@return The function returns a plot if `plot = TRUE` and an [Luminescence::RLum.Results-class]
-#'object with the following slots:
+#' @return
+#' The function produces a plot if `plot = TRUE`, and returns an
+#' [Luminescence::RLum.Results-class] object with the following slots:
 #'
 #' `@data`\cr
 #' `.. $Ages`: a [numeric] vector with the modelled ages to be further analysed or visualised\cr
@@ -444,8 +452,15 @@
 #' `.. $model_IAM`: the BUGS model used to derive the individual age\cr
 #' `.. $model_BCAM`: the BUGS model used to calculate the Bayesian Central Age\cr
 #'
-#' @references
+#' @section Function version: 0.1.0
 #'
+#' @author
+#' Anne Philippe, Université de Nantes (France)\cr
+#' Jean-Michel Galharret, Université de Nantes (France)\cr
+#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#'
+#' @references
 #' Mercier, N., Galharret, J.-M., Tribolo, C., Kreutzer, S., Philippe, A., (2022).
 #' Luminescence age calculation through Bayesian convolution of equivalent dose
 #' and dose-rate distributions: the De_Dr model. Geochronology 4, 297-310.
@@ -464,14 +479,7 @@
 #'Rousseeuw, P.J., Debruyne, M., Engelen, S., Hubert, M., 2006. Robustness and outlier detection in chemometrics.
 #'Critical Reviews in Analytical Chemistry 36, 221–242. \doi{10.1080/10408340600969403}
 #'
-#'@author Anne Philippe, Université de Nantes (France),
-#'Jean-Michel Galharret, Université de Nantes (France),
-#'Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France),
-#'Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
-#'
 #'@seealso [Luminescence::plot_OSLAgeSummary], [rjags::rjags], [mclust::mclust-package]
-#'
-#'@section Function version: 0.1.0
 #'
 #'@keywords dplot distribution datagen
 #'

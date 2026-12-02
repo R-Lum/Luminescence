@@ -4,7 +4,8 @@
 #' The function produces a graphical summary of the statistical inference of
 #' an OSL age.
 #'
-#' @details The function is called automatically by [Luminescence::combine_De_Dr].
+#' @details
+#' The function is called automatically by [Luminescence::combine_De_Dr].
 #'
 #' @param object [Luminescence::RLum.Results-class], [numeric] (**required**):
 #' an object produced by [Luminescence::combine_De_Dr]. Alternatively, a [numeric] vector of
@@ -23,16 +24,17 @@
 #' `xlab`, `ylab`, `main`, `lwd`, `lty`, `col`, `rug`, `polygon_col`,
 #' `polygon_density`.
 #'
-#'@return A posterior distribution plot and an [Luminescence::RLum.Results-class]
+#' @return
+#' A posterior distribution plot and an [Luminescence::RLum.Results-class]
 #' object with the credible interval.
+#'
+#' @section Function version: 0.1.0
 #'
 #' @author
 #' Anne Philippe, Université de Nantes (France)\cr
 #' Jean-Michel Galharret, Université de Nantes (France)\cr
 #' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-#'
-#'@section Function version: 0.1.0
 #'
 #'@seealso [Luminescence::combine_De_Dr], [plot.default], [rjags::rjags]
 #'

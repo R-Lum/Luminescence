@@ -1,6 +1,7 @@
 #' @title Analyse Thermochronometry Data
 #'
-#' @description Analyse thermochronometry data based on MatLab code written
+#' @description
+#' Analyse thermochronometry data based on MatLab code written
 #' by XXX and XXX and XXX
 #'
 #' @details ##TODO
@@ -19,14 +20,6 @@
 #' enable/disable output to the terminal.
 #'
 #' @param ... further parameters passed to [Luminescence::fit_IsothermalHolding]
-#'
-#' @section Function version: 0.1.0
-#'
-#' @author
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-#' Svenja Riedesel, DTU Risø (Denmark)\cr
-#'
-#' @keywords datagen
 #'
 #' @return
 #' An [Luminescence::RLum.Results-class] object is returned:
@@ -47,15 +40,22 @@
 #' `call` \tab `call` \tab the original function call\cr
 #' }
 #'
-#' @references
+#' @section Function version: 0.1.0
 #'
+#' @author
+#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
+#' Svenja Riedesel, DTU Risø (Denmark)\cr
+#'
+#' @seealso [Luminescence::analyse_FadingMeasurement], [Luminescence::fit_IsothermalHolding],
+#' [Luminescence::fit_DoseResponseCurve]
+#'
+#' @references
 #' Bouscary, C., King, G.E, Kranz-Bartz, M., Bernard, M., Biswas, R.H., Bossin,
 #' L., Duverger, A., Guralnik, B., Herman, F., Nanni, U., Stalder, N., Valla,
 #' P.G., Visnjevic, V., Wen, X., 2025.
 #' OSLThermo and ESRThermo: Libraries of code for trapped-charge thermochronometry.
 #'
-#' @seealso [Luminescence::analyse_FadingMeasurement], [Luminescence::fit_IsothermalHolding],
-#' [Luminescence::fit_DoseResponseCurve]
+#' @keywords datagen
 #'
 #' @examples
 #' # example code ##TODO

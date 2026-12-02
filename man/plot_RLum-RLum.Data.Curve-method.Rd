@@ -41,7 +41,7 @@ parameters set via \code{par()} are inherited.}
 to \link[graphics:plot.default]{graphics::plot.default} and \link[graphics:par]{graphics::par}.}
 }
 \value{
-Returns a plot.
+Produces a plot.
 }
 \description{
 The function provides a standardised plot output for curve data of an
@@ -49,7 +49,7 @@ The function provides a standardised plot output for curve data of an
 data can be plotted with this function.
 }
 \note{
-Not all arguments of \link{plot} will be passed!
+Not all arguments of \link{plot} will be passed.
 }
 \section{Function version}{
  0.5.0

@@ -139,7 +139,6 @@
 #' European Journal of Operational Research 210, 474-481.
 #'
 #' @examples
-#'
 #' ## Estimate the amount of grains on a small aliquot
 #' calc_AliquotSize(grain.size = c(100,150), sample.diameter = 1, MC.iter = 100)
 #'

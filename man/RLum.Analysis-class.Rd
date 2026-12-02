@@ -31,7 +31,6 @@ Objects can be created by calls of the form \code{set_RLum("RLum.Analysis", ...)
 }
 
 \examples{
-
 ## show method
 showClass("RLum.Analysis")
 

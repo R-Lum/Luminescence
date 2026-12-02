@@ -4,14 +4,15 @@
 #'
 #' @param ... you can pass an infinite number of further arguments
 #'
-#' @return Returns the right answer
+#' @return
+#' Returns the right answer.
+#'
+#' @note
+#' Inspired by R.G.
 #'
 #' @section Function version: 0.1.0
 #'
-#' @author inspired by R.G.
-#'
 #' @examples
-#'
 #' ## you really want to know?
 #' get_rightAnswer()
 #'

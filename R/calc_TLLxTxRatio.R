@@ -71,7 +71,6 @@
 #' @keywords datagen
 #'
 #' @examples
-#'
 #' ##load package example data
 #' data(ExampleData.BINfileData, envir = environment())
 #'

@@ -54,15 +54,6 @@
 #'
 #' @param ... currently not used.
 #'
-#'@references
-#'Riedesel, S., Autzen, M., 2020. Beta and gamma dose rate attenuation in rocks and sediment.
-#'Radiation Measurements 133, 106295.
-#'
-#' @section Function version: 0.1.1
-#'
-#'@author Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
-#'Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)
-#'
 #' @return
 #' The function returns an [Luminescence::RLum.Results-class] object for which
 #' the first element is a [matrix] (`DataIndividual`) that gives the dose rate
@@ -71,11 +62,21 @@
 #' [matrix] (`DataComponent`) that gives the total beta and gamma-dose rates
 #' for the cobble and the adjacent sediment for each slice of the cobble.
 #'
-#'@keywords datagen
+#' @section Function version: 0.1.1
 #'
-#'@seealso [Luminescence::convert_Concentration2DoseRate]
+#' @author
+#' Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
+#' Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 #'
-#'@examples
+#' @seealso [Luminescence::convert_Concentration2DoseRate]
+#'
+#' @references
+#' Riedesel, S., Autzen, M., 2020. Beta and gamma dose rate attenuation in rocks
+#' and sediment. Radiation Measurements 133, 106295.
+#'
+#' @keywords datagen
+#'
+#' @examples
 #'## load example data
 #'data("ExampleData.CobbleData", envir = environment())
 #'

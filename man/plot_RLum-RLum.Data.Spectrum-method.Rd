@@ -112,7 +112,7 @@ access to all plot parameters. If this is wanted, standard R plot
 functionality should be used instead.
 }
 \note{
-Not all additional arguments (\code{...}) will be passed similarly!
+Not all additional arguments (\code{...}) will be forwarded in the same way.
 }
 \section{Matrix structure}{
 

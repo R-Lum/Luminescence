@@ -27,7 +27,6 @@
 #' @keywords classes methods
 #'
 #' @examples
-#'
 #' showClass("RLum.Results")
 #'
 #' ##create an empty object from this class
