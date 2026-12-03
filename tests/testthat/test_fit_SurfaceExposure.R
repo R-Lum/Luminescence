@@ -65,6 +65,12 @@ test_that("snapshot tests", {
                                            plot = FALSE),
                        expect_snapshot_output = TRUE,
                        tolerance = snapshot.tolerance)
+
+  ## issue 1872
+  expect_snapshot_RLum(fit_SurfaceExposure(list(d1, d2), age = c(1e3, 1e4),
+                                           plot = FALSE),
+                       expect_snapshot_output = TRUE,
+                       tolerance = snapshot.tolerance)
 })
 
 test_that("check values from example 3", {
@@ -133,7 +139,7 @@ test_that("not enough parameters provided", {
   expect_message(res <- fit_SurfaceExposure(list(d1, d1), age = c(NA, 1e4),
                                             sigmaphi = NA, mu = NA,
                                             log = "y", plot = TRUE),
-                 "Original error from minpack.lm::nlsLM(): evaluation of fn",
+                 "Original error from minpack.lm::nlsLM(): Missing value or",
                  fixed = TRUE)
   expect_message(fit_SurfaceExposure(res),
                  "Original error from minpack.lm::nlsLM(): singular gradient",
