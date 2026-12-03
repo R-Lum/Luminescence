@@ -148,6 +148,12 @@ when `n.MC > 10000`. Now `n.MC` random points are drawn directly. Note that
 since the random number stream is used differently, results produced with a
 fixed seed will not be identical to those from earlier versions (#1840).
 
+### `fit_SurfaceExposure()`
+
+* The function handled incorrectly the optional error column when the input is
+provided as list (to activate the global fit), causing the model not to fit if
+a column of errors was provided in the input data frames (#1872).
+
 ### `get_RLum()`
 
 * When applied to a list with a `class` argument matching none of the list

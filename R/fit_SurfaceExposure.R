@@ -232,7 +232,6 @@ fit_SurfaceExposure <- function(
   settings <- modifyList(settings, list(...))
 
   ## Integrity checks -------------------------------------------------------
-
   .validate_not_empty(data)
   .validate_logical_scalar(weights)
   if (!is.null(mu))
@@ -339,11 +338,8 @@ fit_SurfaceExposure <- function(
 
   ## Data preprocessing ----
 
-  # set column names
-  if (!global_fit)
-    colnames(data) <- c("x", "y")
-  else
-    colnames(data) <- c("x", "y", "group")
+  ## set column names
+  colnames(data)[1:2] <- c("x", "y")
 
   ## FITTING ----
 
