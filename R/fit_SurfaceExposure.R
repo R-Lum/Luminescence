@@ -241,10 +241,7 @@ fit_SurfaceExposure <- function(
   if (inherits(data, "RLum.Results"))
     data <- get_RLum(data, "data")
 
-  if (inherits(data, "matrix"))
-    data <- as.data.frame(data)
-
-  if (inherits(data, "data.table"))
+  if (inherits(data, c("matrix", "data.table")))
     data <- as.data.frame(data)
 
   ## For global fitting of multiple data sets 'data' must be a list
