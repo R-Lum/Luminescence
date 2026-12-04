@@ -35,13 +35,15 @@ test_that("input validation", {
                "'object' cannot be an empty data.frame")
   expect_error(analyse_FadingMeasurement(object = iris[, 0]),
                "'object' cannot be an empty data.frame")
+  expect_error(analyse_FadingMeasurement(object = iris[, 4:5]),
+               "'object' should only contain numerical values")
   expect_warning(expect_error(
       analyse_FadingMeasurement(list(fading_data, "test")),
       "No valid records in 'object' left"),
       "2 unsupported records removed")
   expect_error(analyse_FadingMeasurement(cbind(fading_data, fading_data[, 1])),
                "When 'object' is a data.frame, the number of columns must be")
-  expect_error(analyse_FadingMeasurement(data.frame(NA, 1:5, 1:5)),
+  expect_error(analyse_FadingMeasurement(data.frame(NA_real_, 1:5, 1:5)),
                "After NA removal, nothing is left from the data set")
   expect_error(analyse_FadingMeasurement(data.frame(1:3, 1:3, -1:1 + 0.1)),
                "'object' cannot contain negative irradiation times")

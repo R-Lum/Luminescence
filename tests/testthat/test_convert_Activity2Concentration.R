@@ -18,11 +18,12 @@ test_that("input validation", {
     object = convert_Activity2Concentration(),
     "[convert_Activity2Concentration()] 'data' should be of class 'data.frame'",
     fixed = TRUE)
-
   expect_error(
     object = convert_Activity2Concentration(data = data_activity[,1:2]),
     "[convert_Activity2Concentration()] 'data' should have at least 3 columns",
     fixed = TRUE)
+  expect_error(convert_Activity2Concentration(iris[, 3:5]),
+               "'data' should only contain numerical values")
 
   expect_error(
     object = convert_Activity2Concentration(data = data_activity, input_unit = "stop"),

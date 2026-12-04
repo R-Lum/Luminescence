@@ -15,6 +15,8 @@ test_that("input validation", {
     data = data[,1:2],
     n.MC = NULL),
     "'data' is empty or has fewer than three columns")
+  expect_error(fit_ThermalQuenching(iris[, 3:5]),
+               "'data' should only contain numerical values")
   expect_error(fit_ThermalQuenching(data = data[1:3, ]),
                "Insufficient number of data points to fit the model")
   expect_warning(expect_error(fit_ThermalQuenching(data = data_NA[1:4, ]),

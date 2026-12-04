@@ -284,6 +284,7 @@ fit_SurfaceExposure <- function(
 
   # Exit if data type is invalid
   .validate_class(data, "data.frame")
+  .validate_numeric_columns(data[, !colnames(data) %in% "group", drop = FALSE])
   if (ncol(data) < 2) {
     .throw_error("'data' should have at least two columns")
   }

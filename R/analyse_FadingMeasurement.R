@@ -251,6 +251,7 @@ analyse_FadingMeasurement <- function(
 
   } else if(inherits(object,"data.frame")){
     .validate_not_empty(object)
+    .validate_numeric_columns(object)
     if (ncol(object) %% 3 != 0) {
       .throw_error("When 'object' is a data.frame, the number of columns ",
                    "must be a multiple of 3")

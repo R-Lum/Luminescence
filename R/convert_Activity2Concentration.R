@@ -108,6 +108,7 @@ convert_Activity2Concentration <- function(
 
   ## Integrity checks -------------------------------------------------------
   .validate_class(data, "data.frame")
+  .validate_numeric_columns(data[, -1, drop = FALSE])
   .validate_logical_scalar(verbose)
   .validate_class(input_unit, "character")
 

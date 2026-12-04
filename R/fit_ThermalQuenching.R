@@ -170,6 +170,7 @@ fit_ThermalQuenching <- function(
     if (nrow(data) == 0)
       .throw_error("After NA removal, nothing is left from the data set")
   }
+  .validate_numeric_columns(data)
   if (nrow(data) < 4) {
     .throw_error("Insufficient number of data points to fit the model")
   }

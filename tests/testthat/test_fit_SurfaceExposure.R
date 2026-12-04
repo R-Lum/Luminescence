@@ -14,8 +14,14 @@ test_that("input validation", {
                "'data' cannot be an empty list")
   expect_error(fit_SurfaceExposure(data.frame()),
                "'data' cannot be an empty data.frame")
-  expect_error(fit_SurfaceExposure(matrix()),
+  expect_error(fit_SurfaceExposure(matrix(0)),
                "'data' should have at least two columns")
+  expect_error(fit_SurfaceExposure(matrix()),
+               "'data' should only contain numerical values")
+  expect_error(fit_SurfaceExposure(iris[, 3:5]),
+               "'data' should only contain numerical values")
+  expect_error(fit_SurfaceExposure(data.frame(NA, 1:5)),
+               "'data' should only contain numerical values")
   expect_error(fit_SurfaceExposure(list(set_RLum("RLum.Data.Curve"))),
                "All elements of 'data' should be of class 'data.frame'")
   expect_error(fit_SurfaceExposure(d3),
@@ -30,7 +36,7 @@ test_that("input validation", {
                "'mu' must either be of the same length or of length 1")
   expect_error(fit_SurfaceExposure(d1, age = 1e4, plot = NA),
                "'plot' should be a single logical value")
-  expect_error(fit_SurfaceExposure(data.frame(NA, 1:5)),
+  expect_error(fit_SurfaceExposure(data.frame(NA_real_, 1:5)),
                "After NA removal, nothing is left from the data set")
   expect_error(expect_warning(fit_SurfaceExposure(data.frame(1:5, Inf)),
                               "Inf values found in 'data', replaced by NA"),
