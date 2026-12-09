@@ -56,6 +56,8 @@ test_that("input validation", {
                                          structure = c("Lx", "Tx")),
                "The number of Lx curves (3) differs from the number of Tx curves (2)",
                fixed = TRUE)
+  expect_error(analyse_FadingMeasurement(object, verbose = NA),
+               "'verbose' should be a single logical value")
 
   ## check various for t_star
   ## stop t_star

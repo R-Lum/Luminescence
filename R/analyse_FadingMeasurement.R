@@ -234,6 +234,7 @@ analyse_FadingMeasurement <- function(
   ## signal_integral and background_integral are validated in calc_OSLLxTxRatio()
   .validate_class(plot_singlePanels, c("logical", "integer", "numeric"))
   .validate_positive_scalar(n.MC, int = TRUE)
+  .validate_logical_scalar(verbose)
 
   if (inherits(object, "list")) {
     wrong.class <- !sapply(object, inherits, "RLum.Analysis")
