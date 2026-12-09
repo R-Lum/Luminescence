@@ -122,7 +122,6 @@
 #'
 #' You should be suspicious if D differs largely from 2.
 #'
-#'
 #' ------------------------\cr
 #' `[ PLOT OUTPUT ]`\cr
 #' ------------------------\cr
@@ -276,6 +275,7 @@ fit_OSLLifeTimes <- function(
     .throw_error("'object' should have at least two columns")
   }
   df <- object[, 1:2]
+  .validate_numeric_columns(df, name = "'object'")
 
   ##remove NA values, whatever it is worth for
   if (anyNA(df)) {

@@ -19,6 +19,8 @@ test_that("input validation", {
                "'object' cannot be an empty RLum.Data.Curve")
   expect_error(fit_OSLLifeTimes(matrix()),
                "'object' should have at least two columns")
+  expect_error(fit_OSLLifeTimes(matrix(letters, 13, 2)),
+               "'object' should only contain numerical values")
   expect_error(fit_OSLLifeTimes(ExampleData.TR_OSL, tp = numeric()),
                "'tp' should be a single non-negative value")
   expect_error(fit_OSLLifeTimes(ExampleData.TR_OSL, n.components = -1),
