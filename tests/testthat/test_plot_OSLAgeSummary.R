@@ -17,6 +17,8 @@ test_that("input validation", {
                "'object' was created by an unsupported function")
   expect_error(plot_OSLAgeSummary(object, level = 0),
                "'level' should be a single positive value")
+  expect_error(plot_OSLAgeSummary(object, level = 12),
+               "'level' should be a value between 0 and 1")
   expect_error(plot_OSLAgeSummary(object, digits = 1.2),
                "'digits' should be a single positive integer value")
   expect_error(plot_OSLAgeSummary(c(-1, 0, NaN, 10000)),

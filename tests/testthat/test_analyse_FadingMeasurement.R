@@ -56,6 +56,10 @@ test_that("input validation", {
                                          structure = c("Lx", "Tx")),
                "The number of Lx curves (3) differs from the number of Tx curves (2)",
                fixed = TRUE)
+  expect_error(analyse_FadingMeasurement(object, signal_integral = 1:2,
+                                         background_integral = 10:30,
+                                         structure = c("Lx", "Tx", "lx")),
+               "'structure' should be of class 'character' and have length 1 or 2")
   expect_error(analyse_FadingMeasurement(object, verbose = NA),
                "'verbose' should be a single logical value")
 
@@ -198,8 +202,16 @@ test_that("test BIN file while fading data", {
   expect_message(expect_null(
       analyse_FadingMeasurement(d2, signal_integral = 1:2,
                                 background_integral = 10:30,
-                                structure = c("Lx", "Tx", "Lx"))),
+                                structure = c("Lx", "error"))),
       "Error: 'structure' can only be 'Lx' or c('Lx', 'Tx'), NULL returned",
+      fixed = TRUE)
+  expect_message(expect_null(
+      analyse_FadingMeasurement(object, structure = NA_character_)),
+      "'structure' can only be 'Lx' or c('Lx', 'Tx'), NULL returned",
+      fixed = TRUE)
+  expect_message(expect_null(
+      analyse_FadingMeasurement(object, structure = rep(NA_character_, 2))),
+      "'structure' can only be 'Lx' or c('Lx', 'Tx'), NULL returned",
       fixed = TRUE)
 
   ## integral_input

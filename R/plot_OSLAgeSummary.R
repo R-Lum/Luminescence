@@ -12,7 +12,7 @@
 #' a parameter from an MCMC process.
 #'
 #' @param level [numeric] (*with default*):
-#' probability of shown credible interval.
+#' probability of shown credible interval, a value between 0 and 1.
 #'
 #' @param digits [integer] (*with default*):
 #' number of digits considered for the calculation.
@@ -28,7 +28,7 @@
 #' A posterior distribution plot and an [Luminescence::RLum.Results-class]
 #' object with the credible interval.
 #'
-#' @section Function version: 0.1.0
+#' @section Function version: 0.1.1
 #'
 #' @author
 #' Anne Philippe, Université de Nantes (France)\cr
@@ -60,6 +60,8 @@ plot_OSLAgeSummary <- function(
   ## Integrity checks -------------------------------------------------------
   .validate_class(object, c("RLum.Results", "numeric"))
   .validate_positive_scalar(level)
+  if (level > 1)
+    .throw_error("'level' should be a value between 0 and 1")
   .validate_positive_scalar(digits, int = TRUE)
   .validate_logical_scalar(verbose)
 

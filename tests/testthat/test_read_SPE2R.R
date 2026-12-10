@@ -20,6 +20,8 @@ test_that("input validation", {
                "'frame.range' should contain positive values")
   expect_error(read_SPE2R(local.file, frame.range = c(0, 3)),
                "'frame.range' should contain positive values")
+  expect_error(read_SPE2R(local.file, verbose = list()),
+               "'verbose' should be a single logical value")
   expect_message(expect_message(expect_null(read_SPE2R("http://httpbingo.org/status/404")),
                                 "Downloading"), "FAILED")
 

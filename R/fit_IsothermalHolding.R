@@ -88,6 +88,7 @@ fit_IsothermalHolding <- function(
   ## - the rhop value has uncertainties, which are not yet considered
 
   .validate_class(data, c("character", "RLum.Results", "data.frame"))
+  .validate_not_empty(data)
   .validate_class(rhop, c("numeric", "RLum.Results"))
   ITL_model <- .validate_args(ITL_model, c("GOK", "BTS"))
   .validate_logical_scalar(normalise_LxTx)

@@ -129,6 +129,8 @@ calc_EED_Model <- function(
   ## Integrity checks -------------------------------------------------------
 
   .validate_class(data, "data.frame")
+  if (ncol(data) < 2)
+    .throw_error("'data' should have 2 columns")
   .validate_positive_scalar(D0, int = TRUE)
   .validate_positive_scalar(expected_dose)
   .validate_positive_scalar(MinIndivDose, null.ok = TRUE)

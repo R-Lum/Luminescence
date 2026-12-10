@@ -119,6 +119,7 @@ read_SPE2R <- function(
   .validate_class(frame.range, c("integer", "numeric"), null.ok = TRUE)
   if (anyNA(frame.range) || any(frame.range <= 0))
     .throw_error("'frame.range' should contain positive values")
+  .validate_logical_scalar(verbose)
 
   if (!verbose)
     txtProgressBar <- FALSE

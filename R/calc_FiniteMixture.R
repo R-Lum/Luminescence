@@ -215,8 +215,8 @@ calc_FiniteMixture <- function(
     .throw_error("'data' must have only positive values in its De column")
   }
   .validate_positive_scalar(sigmab)
-  if (sigmab < 0 || sigmab > 1) {
-    .throw_error("'sigmab' must be a value between 0 and 1")
+  if (sigmab > 1) {
+    .throw_error("'sigmab' should be a value between 0 and 1")
   }
   .validate_class(n.components, c("integer", "numeric"))
   if (length(n.components) == 1 && n.components < 2) {

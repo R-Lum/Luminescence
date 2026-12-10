@@ -9,6 +9,8 @@ test_that("input validation", {
                "'data' should be of class 'data.frame'")
   expect_error(calc_EED_Model(1L),
                "'data' should be of class 'data.frame'")
+  expect_error(calc_EED_Model(data.frame(1:10)),
+               "'data' should have 2 columns")
 
   ## D0
   expect_error(calc_EED_Model(MortarData, NA),

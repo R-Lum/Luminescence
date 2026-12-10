@@ -22,6 +22,8 @@ test_that("input validation", {
                "'nrows' should be a single positive integer value")
   expect_error(plot_RLum(temp, ncols = -1),
                "'ncols' should be a single positive integer value")
+  expect_error(plot_RLum(temp, abline = iris),
+               "'abline' should be of class 'list' or NULL")
   expect_error(plot_RLum(temp, combine = -1),
                "'combine' should be a single logical value")
   expect_error(plot_RLum(temp, norm = -3),

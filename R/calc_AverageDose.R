@@ -286,6 +286,8 @@ calc_AverageDose <- function(
     sigma_d <- 0
 
   wu <- 1 / (sigma_d ^ 2 + su ^ 2)
+  if (any(wu == 0))
+    .throw_error("Not all weights are positive, check your data")
 
   delta <- mean(dat$cd)
   n <- length(yu)

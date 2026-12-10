@@ -12,7 +12,7 @@ an object produced by \link{combine_De_Dr}. Alternatively, a \link{numeric} vect
 a parameter from an MCMC process.}
 
 \item{level}{\link{numeric} (\emph{with default}):
-probability of shown credible interval.}
+probability of shown credible interval, a value between 0 and 1.}
 
 \item{digits}{\link{integer} (\emph{with default}):
 number of digits considered for the calculation.}
@@ -36,7 +36,7 @@ an OSL age.
 The function is called automatically by \link{combine_De_Dr}.
 }
 \section{Function version}{
- 0.1.0
+ 0.1.1
 }
 
 \examples{

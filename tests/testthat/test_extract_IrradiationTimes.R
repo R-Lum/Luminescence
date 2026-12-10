@@ -19,6 +19,8 @@ test_that("input validation", {
   expect_error(extract_IrradiationTimes(xsyg, return_same_as_input = "error"),
                "return_same_as_input' should be a single logical value")
   SW({
+  expect_error(extract_IrradiationTimes(xsyg, file.BINX = 1:2),
+               "'file.BINX' should be of class 'character' or NULL")
   expect_error(extract_IrradiationTimes(xsyg, file.BINX = "fail"),
                "File '.*fail' does not exist") # windows CI needs the regexp
   expect_error(extract_IrradiationTimes(xsyg, file.BINX = tempdir()),

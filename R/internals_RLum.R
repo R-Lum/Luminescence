@@ -1706,17 +1706,19 @@ SW <- function(expr) {
     return(lapply(integral, .validate_integral,
                   name = paste("All elements of", name)))
   }
-  orig.length <- length(integral)
   if (min > max)
     .throw_error(name, " is expected to be at least ", min,
                  ", but the maximum allowed is ", max)
+  if (is.infinite(min(integral)))
+    .throw_error(name, " contains only infinite values")
+  orig.length <- length(integral)
   integral <- integral[!is.na(integral) & between(integral, min, max)]
   if (length(integral) == 0)
     .throw_error(name, " contains no elements between ", min, " and ", max)
   else if (length(integral) != orig.length)
     .throw_warning(name, " contains out of bounds elements, reset to be between ",
                    min(integral), " and ", max(integral))
-  if (int && any(integral != as.integer(integral)))
+  if (int && any(integral != as.integer(integral), na.rm = TRUE))
     .throw_error(name, " should be a vector of integers")
   if (length(integral) == 2 && diff(integral) > 1 && int)
     .throw_warning(name, " was defined as c(", .format_range(integral, sep = ", "),

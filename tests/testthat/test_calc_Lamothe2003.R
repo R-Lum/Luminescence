@@ -22,6 +22,10 @@ test_that("input validation", {
 
   expect_error(calc_Lamothe2003(),
                "'object' should be of class 'data.frame' or 'RLum.Results'")
+  expect_error(calc_Lamothe2003(iris[0, ], c(1.6 , 0.2), c(0.2, 0.1), c(2.3, 0.6)),
+               "'object' cannot be an empty data.frame")
+  expect_error(calc_Lamothe2003(iris[, 1:2], c(1.6 , 0.2), c(0.2, 0.1), c(2.3, 0.6)),
+               "'object' should have 3 columns")
 
   ##dose_rate.envir
   expect_error(calc_Lamothe2003(df),

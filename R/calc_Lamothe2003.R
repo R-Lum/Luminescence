@@ -165,7 +165,6 @@ calc_Lamothe2003 <- function(
   on.exit(.unset_function_name(), add = TRUE)
 
   ## Input parameter test ---------------------------------------------------
-
   .validate_class(object, c("data.frame", "RLum.Results"))
 
   .validate_length_2_vector <- function(vec) {
@@ -192,6 +191,9 @@ calc_Lamothe2003 <- function(
   ## We allow input as data.frame() and RLum.Results objects ... the output from functions listed
   ## below .. if we allow a data.frame it should have at least Dose, Lx/Tx, Lx/Tx Error
   if(inherits(object, "data.frame")){
+    .validate_not_empty(object)
+    if (ncol(object) < 3)
+      .throw_error("'object' should have 3 columns")
     data <- object[,1:3]
 
     ##add signal information

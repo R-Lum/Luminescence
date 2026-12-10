@@ -209,6 +209,7 @@ plot_DRTResults <- function(
   .validate_class(given.dose, c("numeric", "integer"), null.ok = TRUE)
   if (anyNA(given.dose))
     .throw_error("'given.dose' cannot contain NA values")
+  .validate_nonnegative_scalar(error.range)
   .validate_class(preheat, c("numeric", "integer"), null.ok = TRUE)
   .validate_logical_scalar(boxplot)
   if (boxplot && is.null(preheat)) {

@@ -134,7 +134,7 @@
 #' If that information is missing, the x-values are presumed time values,
 #' which might still be wrong.
 #'
-#' @section Function version: 0.4.0
+#' @section Function version: 0.4.1
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -177,7 +177,7 @@
 #' @export
 extract_IrradiationTimes <- function(
   object,
-  file.BINX,
+  file.BINX = NULL,
   recordType = c("irradiation (NA)", "IRSL (UVVIS)", "OSL (UVVIS)", "TL (UVVIS)"),
   return_same_as_input = FALSE,
   compatibility.mode = TRUE,
@@ -188,8 +188,8 @@ extract_IrradiationTimes <- function(
 
   ## Self-call --------------------------------------------------------------
   if (inherits(object, "list")) {
-    if(!missing(file.BINX))
-      .throw_warning("argument 'file.BINX' is not supported in self-call mode.")
+    if (!is.null(file.BINX))
+      .throw_warning("'file.BINX' is not supported in self-call mode")
 
     ## expand input arguments
     recordType <- .listify(recordType, length(object))
@@ -213,6 +213,7 @@ extract_IrradiationTimes <- function(
   .validate_class(object, c("character", "RLum.Analysis"),
                   extra = "a 'list' of such objects")
   .validate_not_empty(object)
+  .validate_class(file.BINX, "character", null.ok = TRUE)
   .validate_logical_scalar(return_same_as_input)
 
   if (is.character(object[1])) {
@@ -227,7 +228,7 @@ extract_IrradiationTimes <- function(
       txtProgressBar = txtProgressBar,
       verbose = txtProgressBar)
 
-    if(!missing(file.BINX)){
+    if (!is.null(file.BINX)) {
       file.BINX <- .validate_file(file.BINX, ext = "binx", scan.dir = FALSE,
                                   verbose = txtProgressBar)
       temp.BINX <- read_BIN2R(
@@ -373,7 +374,7 @@ extract_IrradiationTimes <- function(
   results <- cbind(temp.results,IRR_TIME, TIMESINCEIRR,TIMESINCELAST.STEP)
 
   # Write BINX-file if wanted -------------------------------------------------------------------
-  if(!missing(file.BINX)){
+  if (!is.null(file.BINX)) {
     ##(1) remove all irradiation steps as there is no record in the BINX file and update information
     results.BINX <- results[results[, "STEP"] != "irradiation (NA)", ]
 

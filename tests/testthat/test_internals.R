@@ -693,7 +693,7 @@ test_that("Test internals", {
                NA)
   expect_equal(.validate_integral(c(0, 1.5), int = FALSE),
                c(0, 1.5))
-  expect_error(.validate_integral(integral <- 1:5 + 0.1, int = FALSE),
+  expect_equal(.validate_integral(integral <- 1:5 + 0.1, int = FALSE),
                integral)
   expect_warning(expect_equal(.validate_integral(integral <- c(5:1, -3:3)),
                               1:5),
@@ -716,6 +716,8 @@ test_that("Test internals", {
                "'integral' contains no elements between 50 and 100")
   expect_error(.validate_integral(integral <- 1:10, min = 150, max = 100),
                "is expected to be at least 150, but the maximum allowed is 100")
+  expect_error(.validate_integral(integral <- Inf),
+               "'integral' contains only infinite values")
   expect_error(.validate_integral(integral <- 1:5 + 0.1),
                "'integral' should be a vector of integers")
   expect_warning(expect_error(.validate_integral(integral <- c(0, 1.5)),
@@ -727,6 +729,9 @@ test_that("Test internals", {
                "All elements of 'list.integral' should be of class 'integer' or")
   expect_equal(.validate_integral(list.integral <- list(5:1), list.ok = TRUE),
                list(1:5))
+  expect_warning(expect_equal(.validate_integral(c(Inf, 123)),
+                              c(123, Inf)),
+                 "NAs introduced by coercion to integer range")
   expect_warning(.validate_integral(integral <- c(1, 3)),
                  "'integral' was defined as c(1, 3) but in general we would",
                  fixed = TRUE)

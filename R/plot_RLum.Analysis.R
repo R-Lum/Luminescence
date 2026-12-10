@@ -149,6 +149,7 @@ setMethod("plot_RLum", signature = "RLum.Analysis", function(
 
   .validate_positive_scalar(nrows, int = TRUE, null.ok = TRUE)
   .validate_positive_scalar(ncols, int = TRUE, null.ok = TRUE)
+  .validate_class(abline, "list", null.ok = TRUE)
 
   ## Deal with additional arguments -----------------------------------------
   extraArgs <- list(...)

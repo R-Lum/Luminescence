@@ -154,14 +154,15 @@ calc_ThermalLifetime <- function(
   on.exit(.unset_function_name(), add = TRUE)
 
   ## Integrity checks -------------------------------------------------------
-
   .validate_class(E, "numeric")
   .validate_not_empty(E)
   .validate_class(s, "numeric")
   .validate_not_empty(s)
   .validate_class(T, c("numeric", "integer"))
   .validate_not_empty(T)
+  .validate_class(output_unit, "character", length = 1)
   .validate_logical_scalar(profiling)
+  .validate_class(profiling_config, "list")
   .validate_logical_scalar(verbose)
   .validate_logical_scalar(plot)
 

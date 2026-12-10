@@ -17,7 +17,7 @@ test_that("input validation", {
   expect_error(calc_FiniteMixture(ExampleData.DeValues$CA1),
                "'sigmab' should be a single positive value")
   expect_error(calc_FiniteMixture(ExampleData.DeValues$CA1, sigmab = 2),
-               "'sigmab' must be a value between 0 and 1")
+               "'sigmab' should be a value between 0 and 1")
   expect_error(calc_FiniteMixture(ExampleData.DeValues$CA1, sigmab = 0.2),
                "'n.components' should be of class 'integer' or 'numeric'")
   expect_error(calc_FiniteMixture(ExampleData.DeValues$CA1, sigmab = 0.2,

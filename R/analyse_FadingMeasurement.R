@@ -230,7 +230,7 @@ analyse_FadingMeasurement <- function(
 
   ## Integrity checks -------------------------------------------------------
   .validate_class(object, c("RLum.Analysis", "data.frame", "list"))
-  .validate_class(structure, "character")
+  .validate_class(structure, "character", length = 1:2)
   ## signal_integral and background_integral are validated in calc_OSLLxTxRatio()
   .validate_class(plot_singlePanels, c("logical", "integer", "numeric"))
   .validate_positive_scalar(n.MC, int = TRUE)
@@ -282,8 +282,7 @@ analyse_FadingMeasurement <- function(
 
   # Prepare data --------------------------------------------------------------------------------
   if(!is.null(object)){
-    if (!(length(structure) == 1 && structure == "Lx" ||
-          length(structure) == 2 && all(structure == c("Lx", "Tx")))) {
+    if (!(identical(structure, "Lx") || identical(structure, c("Lx", "Tx")))) {
       .throw_message("'structure' can only be 'Lx' or c('Lx', 'Tx'), ",
                      "NULL returned")
       return(NULL)

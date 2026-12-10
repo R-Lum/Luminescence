@@ -13,8 +13,12 @@ test_that("input validation", {
                "'T' should be of class 'numeric' or 'integer'")
   expect_error(calc_ThermalLifetime(E = 1.4, s = 2, T = numeric()),
                "'T' cannot be an empty numeric")
+  expect_error(calc_ThermalLifetime(E = 1.4, s = 2, output_unit = iris),
+               "'output_unit' should be of class 'character' and have length 1")
 
   ##profiling settings
+  expect_error(calc_ThermalLifetime(E = 1.4, s = 2, profiling_config = 1:4),
+               "'profiling_config' should be of class 'list'")
   SW({
   expect_warning(
     calc_ThermalLifetime(E = 1.4, s = 1e05, profiling_config = list(n = 10)),

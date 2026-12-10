@@ -6,7 +6,7 @@
 \usage{
 extract_IrradiationTimes(
   object,
-  file.BINX,
+  file.BINX = NULL,
   recordType = c("irradiation (NA)", "IRSL (UVVIS)", "OSL (UVVIS)", "TL (UVVIS)"),
   return_same_as_input = FALSE,
   compatibility.mode = TRUE,
@@ -146,7 +146,7 @@ If that information is missing, the x-values are presumed time values,
 which might still be wrong.
 }
 \section{Function version}{
- 0.4.0
+ 0.4.1
 }
 
 \examples{

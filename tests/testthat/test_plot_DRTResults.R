@@ -25,6 +25,8 @@ test_that("input validation", {
                "'given.dose' cannot contain NA values")
   expect_error(plot_DRTResults(df, given.dose = c(2800, 3000)),
                "'given.dose' should have length equal to the number of input")
+  expect_error(plot_DRTResults(df, error.range = iris),
+               "'error.range' should be a single non-negative value")
   expect_error(plot_DRTResults(df, preheat = iris),
                "'preheat' should be of class 'numeric', 'integer' or NULL")
   expect_warning(plot_DRTResults(df, boxplot = TRUE),
@@ -113,6 +115,10 @@ test_that("graphical snapshot tests", {
   SW({
   vdiffr::expect_doppelganger("defaults",
                               plot_DRTResults(df))
+  vdiffr::expect_doppelganger("given.dose",
+                              plot_DRTResults(df, given.dose = 2800))
+  vdiffr::expect_doppelganger("error.range",
+                              plot_DRTResults(df, given.dose = 2800, error.range = 10))
   vdiffr::expect_doppelganger("cex col",
                               plot_DRTResults(df, cex = 2, col = 1:5))
   vdiffr::expect_doppelganger("summary sub",
