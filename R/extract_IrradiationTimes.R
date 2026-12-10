@@ -35,12 +35,13 @@
 #' alternatively, a `list` of [Luminescence::RLum.Analysis-class] can be provided.
 #'
 #' **Note:** If an [Luminescence::RLum.Analysis-class] is used, any input for
-#' the arguments `file.BINX` and `recordType` will be ignored!
+#' the arguments `file.BINX` and `recordType` will be ignored.
 #'
 #' @param file.BINX [character] (*optional*):
 #' path and file name of an existing BINX-file. If a file name is provided the
 #' file will be updated with the information from the XSYG file in the same
-#' folder as the original BINX-file.
+#' folder as the original BINX-file. It is ignored if `object is an
+#' [Luminescence::RLum.Analysis-class].
 #'
 #' **Note:** The XSYG and the BINX-file must originate from the
 #' same measurement!
@@ -134,7 +135,7 @@
 #' If that information is missing, the x-values are presumed time values,
 #' which might still be wrong.
 #'
-#' @section Function version: 0.4.1
+#' @section Function version: 0.4.2
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -165,7 +166,7 @@
 #' file.XSYG <- file.choose()
 #' file.BINX <- file.choose()
 #'
-#' extract_IrradiationTimes(file.XSYG = file.XSYG, file.BINX = file.BINX)
+#' extract_IrradiationTimes(object = file.XSYG, file.BINX = file.BINX)
 #'
 #' # export results additionally to a CSV-file in the same directory as the XSYG-file
 #' write.table(x = get_RLum(output),
@@ -260,6 +261,7 @@ extract_IrradiationTimes <- function(
     ##record selection was made!
     temp.sequence.list <- list(object)
     file.XSYG <- NA
+    file.BINX <- NULL
   }
 
   ## merge objects and restore originator
