@@ -24,7 +24,9 @@ test_that("input validation", {
   expect_error(combine_De_Dr(De, s, Dr, int_OD = 0.1, outlier_threshold = NA),
                "'outlier_threshold' should be a single positive value")
   expect_error(combine_De_Dr(De, s, Dr, int_OD = 0.1, outlier_method = NA),
-               "'outlier_method' should be of class 'character' and have length 1")
+               "'outlier_method' should be one of 'default' or")
+  expect_error(combine_De_Dr(De, s, Dr, int_OD = 0.1, method_control= NA),
+               "'method_control' should be of class 'list'")
   SW({
   expect_error(combine_De_Dr(De, s, Dr, int_OD = 0.1,
                              method_control = list(n.chains = 1, diag = TRUE,
@@ -139,15 +141,17 @@ test_that("graphical snapshot tests", {
   testthat::skip_if_not_installed("vdiffr")
 
   set.seed(1)
+  control <- list(n.iter = 100, n.chains = 1,
+                  inits = list(list(.RNG.name = "base::Wichmann-Hill",
+                                    .RNG.seed = 1)))
 
   SW({
   vdiffr::expect_doppelganger("defaults",
                               combine_De_Dr(De, s, Dr, int_OD = 0.1,
-                                            method_control =
-                                              list(n.iter = 100,
-                                                   n.chains = 1,
-                                                   inits = list(
-                                                       list(.RNG.name = "base::Wichmann-Hill",
-                                                            .RNG.seed = 1)))))
+                                            method_control = control))
+  vdiffr::expect_doppelganger("cdf_ADr_quantiles",
+                              combine_De_Dr(De, s, Dr, int_OD = 0.2,
+                                            cdf_ADr_quantiles = TRUE,
+                                            method_control = control))
   })
 })

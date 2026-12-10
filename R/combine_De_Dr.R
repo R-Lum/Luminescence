@@ -32,7 +32,7 @@
 #' @note
 #' The function is intended to be called by [Luminescence::combine_De_Dr].
 #'
-#' @section Function version: 0.1.0
+#' @section Function version: 0.1.1
 #'
 #' @author
 #' Anne Philippe, Université de Nantes (France)\cr
@@ -70,7 +70,6 @@
   method_control = list(),
   verbose = TRUE
 ){
-
   # Set parameters and models -----------------------------------------------
   nobs <- length(De)
   event1 <- "model{
@@ -102,7 +101,7 @@
             A ~ dunif(Amin, Amax)
           }"
 
-  data1 <- list(
+  data <- list(
     theta = theta,
     mu = mu,
     sigma = sigma,
@@ -114,58 +113,20 @@
     Amax = Age_range[2])
 
   # Run Bayesian model ------------------------------------------------------
-  method_control <- modifyList(
-    x = list(
-      variable.names = c('A', 'a', 'sig_a'),
-      n.chains = 4,
-      n.adapt = 1000,
-      n.iter = 5000,
-      thin = 1,
-      progress.bar = if(verbose) "text" else "none",
-      quiet = !verbose,
-      diag = verbose,
-      return_mcmc = FALSE
-    ),
-    val = method_control)
-
-  on.exit(close(model), add = TRUE)
-  ## select model
-  if(length(theta) == 1) {
-    data1$theta <- NULL
-    model <- textConnection(event1)
-  } else {
-    model <- textConnection(event2)
-  }
+  method_control <- modifyList(.default_method_control(verbose),
+                               val = method_control)
 
   ## run model
   if(verbose) cat("(1) Running Bayesian modelling 'Individual Age Model' ... ")
 
-  jags <- rjags::jags.model(
-    file = model,
-    data = data1,
-    inits = method_control$inits,
-    n.chains = method_control$n.chains,
-    n.adapt = method_control$n.adapt,
-    quiet = method_control$quiet
-  )
+  model <- if (length(theta) == 1) event1 else event2
+  method_control$variable.names <- method_control$variable.names_IAM
+  res <- .run_jags(model = model,
+                   data = data,
+                   method_control = method_control)
+  samp <- res$samples
 
-  stats::update(
-    jags,
-    n.iter = method_control$n.iter,
-    progress.bar = method_control$progress.bar,
-    quiet = method_control$quiet
-  )
-
-  samp <-
-    rjags::coda.samples(
-      model = jags,
-      variable.names = method_control$variable.names,
-      n.iter = method_control$n.iter,
-      thin = method_control$thin,
-      progress.bar = method_control$progress.bar
-    )
-
-  if(verbose & method_control$quiet) cat("DONE")
+  if (verbose && method_control$quiet) cat("DONE")
   if(method_control$diag) {
     cat("\n[.calc_IndividualAgeModel()]\n")
     print(coda::gelman.diag(samp))
@@ -178,12 +139,11 @@
       A = unlist(samp[, "A"]),
       a = do.call(rbind, samp[, 2:(nobs + 1)]),
       sig_a = do.call(rbind, samp[, (2 + nobs):(2 * nobs + 1)]),
-      model = paste(jags$model(), ""),
+      model = paste(res$jags$model(), ""),
       mcmc_IAM = if(method_control$return_mcmc) samp else NULL),
     info = list(call = sys.call())
   ))
 }
-
 
 #' @title Central Bayesian Central Age Model
 #' @inheritParams .calc_IndividualAgeModel
@@ -198,7 +158,6 @@
   method_control = list(),
   verbose = TRUE
 ){
-
   # Set models --------------------------------------------------------------
   central_age_model1 <- "
     model{
@@ -224,22 +183,6 @@
         A ~ dunif(Amin,Amax)
     }"
 
-  # Run Bayesian modelling --------------------------------------------------
-  method_control <- modifyList(
-    x = list(
-      variable.names = c('A', 'D_e'),
-      n.chains = 4,
-      n.adapt = 1000,
-      n.iter = 5000,
-      thin = 1,
-      progress.bar = if(verbose) "text" else "none",
-      quiet = !verbose,
-      diag = verbose,
-      return_mcmc = FALSE
-    ),
-    val = method_control)
-
-  on.exit(close(model), add = TRUE)
   data <- list(theta = theta,
                mu = mu,
                sigma = sigma,
@@ -249,56 +192,34 @@
                Amin = Age_range[1],
                Amax = Age_range[2])
 
-  ## select model
-  if(length(theta) == 1) {
-    data$theta <- NULL
-    model <- textConnection(central_age_model1)
-  } else {
-    model <- textConnection(central_age_model2)
-  }
+  # Run Bayesian model ------------------------------------------------------
+  method_control <- modifyList(.default_method_control(verbose),
+                               val = method_control)
 
   ## run modelling
   if(verbose) cat("\n(2) Running Bayesian modelling 'Bayesian Central Age Model' ... ")
 
-  jags2 <- rjags::jags.model(
-    file = model,
-    data = data,
-    inits = method_control$inits,
-    n.chains = method_control$n.chains,
-    n.adapt = method_control$n.adapt,
-    quiet = method_control$quiet
-  )
+  model <- if (length(theta) == 1) central_age_model1 else central_age_model2
+  method_control$variable.names <- method_control$variable.names_BCAM
+  res <- .run_jags(model = model,
+                   data = data,
+                   method_control = method_control)
+  samp <- res$samples
 
-  stats::update(
-    object = jags2,
-    n.iter = method_control$n.iter,
-    progress.bar = method_control$progress.bar,
-    quiet = method_control$quiet
-  )
-
-  samp2 <- rjags::coda.samples(
-    model = jags2,
-    variable.names = method_control$variable.names,
-    n.iter = method_control$n.iter,
-    thin = method_control$thin,
-    progress.bar = method_control$progress.bar
-  )
-
-  if(verbose & method_control$quiet) cat("DONE\n")
-
+  if (verbose && method_control$quiet) cat("DONE\n")
   if(method_control$diag) {
     cat("\n[.calc_BayesianCentralAgeModel()]\n")
-    print(coda::gelman.diag(samp2))
+    print(coda::gelman.diag(samp))
   }
 
   # Return ------------------------------------------------------------------
   return(set_RLum(
     "RLum.Results",
     data = list(
-      A = unlist(samp2[, "A"]),
-      D_e = do.call(rbind, samp2[, -1]),
-      model = paste(jags2$model(), ""),
-      mcmc_BCAM = if(method_control$return_mcmc) samp2 else NULL),
+      A = unlist(samp[, "A"]),
+      D_e = do.call(rbind, samp[, -1]),
+      model = paste(res$jags$model(), ""),
+      mcmc_BCAM = if (method_control$return_mcmc) samp else NULL),
     info = list(call = sys.call())
   ))
 }
@@ -484,7 +405,7 @@ combine_De_Dr <- function(
   int_OD,
   Age_range = c(1,300),
   outlier_threshold = 0.05,
-  outlier_method = "default",
+  outlier_method = c("default", "RousseeuwCroux1993"),
   outlier_analysis_plot = FALSE,
   method_control = list(),
   verbose = TRUE,
@@ -509,9 +430,10 @@ combine_De_Dr <- function(
   .validate_class(Age_range, "numeric", length = 2)
   if (anyNA(Age_range))
     .throw_error("'Age_range' cannot contain missing values")
-  .validate_positive_scalar(outlier_threshold)
-  .validate_class(outlier_method, "character", length = 1)
+  alpha <- .validate_positive_scalar(outlier_threshold)
+  outlier_method <- .validate_args(outlier_method, c("default", "RousseeuwCroux1993"))
   .validate_logical_scalar(outlier_analysis_plot)
+  .validate_class(method_control, "list")
   .validate_logical_scalar(verbose)
   .validate_logical_scalar(plot)
 
@@ -535,49 +457,24 @@ combine_De_Dr <- function(
   sig0 <- sqrt(1 / mean(1 / sig_a2))
 
 # Set parameters ----------------------------------------------------------
-  method_control <- modifyList(
-    x = list(
-      variable.names_IAM = c('A', 'a', 'sig_a'),
-      variable.names_BCAM = c('A', 'D_e'),
-      n.chains = 4,
-      n.adapt = 1000,
-      n.iter = 5000,
-      thin = 1,
-      progress.bar = "none",
-      quiet = TRUE,
-      diag = FALSE,
-      return_mcmc = FALSE
-    ),
-    val = method_control)
+  method_control <- modifyList(.default_method_control(FALSE),
+                               val = method_control)
 
 # Bayesian Modelling IAM --------------------------------------------------
 if(verbose)  cat("\n[combine_De_Dr()]\n")
 
-fit_IAM <- .calc_IndividualAgeModel(
+  fit_IAM <- .calc_IndividualAgeModel(
       theta = theta,
       mu = mu,
       sigma = sigma,
       De = De,
       s = s,
       sig0 = sig0,
-      Age_range = Age_range[1:2],
+      Age_range = Age_range,
       verbose = verbose,
-      method_control = list(
-          variable.names = method_control$variable.names_IAM,
-          n.chains = method_control$n.chains,
-          n.adapt = method_control$n.adapt,
-          n.iter = method_control$n.iter,
-          inits = method_control$inits,
-          thin = method_control$thin,
-          progress.bar = method_control$progress.bar,
-          quiet = method_control$quiet,
-          diag = method_control$diag,
-          return_mcmc = method_control$return_mcmc)
-      )
+      method_control = method_control)
 
 # Outlier detection -------------------------------------------------------
-  ## set threshold for outliers
-  alpha <- outlier_threshold[1]
 
   ## apply method ... default is method develop by Jean-Michel and Anne
   if(outlier_method == "RousseeuwCroux1993") {
@@ -585,16 +482,13 @@ fit_IAM <- .calc_IndividualAgeModel(
     xj <- log(matrixStats::colMedians(fit_IAM$sig_a))
     MAD <- 1.483 * median(abs(xj - median(xj)))
     test <- (xj - median(xj)) / MAD
-    out <- sort(which(test > alpha))
-
   } else {
     sig_max <- sig0 * ((1 - alpha) / alpha) ^ 0.5
     test <- vapply(1:length(De), function(j){
       mean(fit_IAM$sig_a[, j] >= sig_max)
     }, numeric(1))
-
-    out <- sort(which(test > alpha))
   }
+  out <- sort(which(test > alpha))
 
   ##some terminal output
   if (verbose && length(out) > 0) {
@@ -611,7 +505,7 @@ fit_IAM <- .calc_IndividualAgeModel(
       s1 <- s[-out]
    }
 
-# Bayesian modelling BCAM -------------------------------------------------
+  ## Bayesian modelling BCAM ------------------------------------------------
   fit_BCAM <- .calc_BayesianCentralAgeModel(
       theta,
       mu,
@@ -620,18 +514,7 @@ fit_IAM <- .calc_IndividualAgeModel(
       s = s1,
       Age_range = Age_range,
       verbose = verbose,
-      method_control = list(
-        variable.names = method_control$variable.names_BCAM,
-        n.chains = method_control$n.chains,
-        n.adapt = method_control$n.adapt,
-        n.iter = method_control$n.iter,
-        inits = method_control$inits,
-        thin = method_control$thin,
-        progress.bar = method_control$progress.bar,
-        quiet = method_control$quiet,
-        diag = method_control$diag,
-        return_mcmc = method_control$return_mcmc)
-    )
+      method_control = method_control)
 
 # Calculate EDFC -------------------------------------------------
   ## calculate various parameters
@@ -750,7 +633,7 @@ if(plot){
     main= "ECDF")
 
   ## add quantile range (only for A * Dr)
-  if(plot_settings$cdf_ADr_quantiles){
+  if (isTRUE(plot_settings$cdf_ADr_quantiles)) {
     polygon(
      x = c(t, rev(t)),
      y = c(cdf_ADr_quantiles[,1], rev(cdf_ADr_quantiles[,2])),
@@ -800,4 +683,44 @@ if(plot){
       model_IAM = fit_IAM$model,
       model_BCAM = fit_BCAM$model)
   )
+}
+
+## helper to define the default settings for method_control
+.default_method_control <- function(verbose) {
+  list(variable.names_IAM = c('A', 'a', 'sig_a'),
+       variable.names_BCAM = c('A', 'D_e'),
+       n.chains = 4,
+       n.adapt = 1000,
+       n.iter = 5000,
+       thin = 1,
+       progress.bar = if (verbose) "text" else "none",
+       quiet = !verbose,
+       diag = verbose,
+       return_mcmc = FALSE)
+}
+
+## run a given jags model and return the posterior samples
+.run_jags <- function(model, data, method_control) {
+  jags <- rjags::jags.model(
+    file = textConnection(model),
+    data = data,
+    inits = method_control$inits,
+    n.chains = method_control$n.chains,
+    n.adapt = method_control$n.adapt,
+    quiet = method_control$quiet)
+
+  stats::update(
+    jags,
+    n.iter = method_control$n.iter,
+    progress.bar = method_control$progress.bar,
+    quiet = method_control$quiet)
+
+  samples <- rjags::coda.samples(
+    model = jags,
+    variable.names = method_control$variable.names,
+    n.iter = method_control$n.iter,
+    thin = method_control$thin,
+    progress.bar = method_control$progress.bar)
+
+  list(jags = jags, samples = samples)
 }

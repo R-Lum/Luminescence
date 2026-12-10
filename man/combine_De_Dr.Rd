@@ -11,7 +11,7 @@ combine_De_Dr(
   int_OD,
   Age_range = c(1, 300),
   outlier_threshold = 0.05,
-  outlier_method = "default",
+  outlier_method = c("default", "RousseeuwCroux1993"),
   outlier_analysis_plot = FALSE,
   method_control = list(),
   verbose = TRUE,
