@@ -128,15 +128,7 @@ calc_AverageDose <- function(
   # Define internal functions ------------------------------------------------------------------
 
   # function which compute mle's for data (yu,su)
-  .mle <- function(yu , su, wu.start, sigma_d.start, delta.start){
-
-    ##set start parameters, otherwise the function will try to get them
-    ##from the parent environment, which is not wanted ...
-
-    sigma_d <- sigma_d.start
-    delta <- delta.start
-    wu <- wu.start
-
+  .mle <- function(yu , su, wu, sigma_d, delta) {
     j <- 0
     iteration_limit <- 10000
 
@@ -154,12 +146,7 @@ calc_AverageDose <- function(
         .throw_warning("Inf/NaN values produced by .mle(), NA returned")
         return(c(NA,NA))
 
-      }else if (
-        ##compare values ... if they are equal we have convergence
-        all(
-          c(round(c(delta, sigma_d), 4)) == c(round(c(delta.temp, sigma_d.temp), 4))
-        )
-      ) {
+      } else if (max(abs(c(delta, sigma_d) - c(delta.temp, sigma_d.temp))) < 1e-5) {
         break
       }
 
@@ -274,7 +261,6 @@ calc_AverageDose <- function(
 
   ##calculate  yu = log(CD) and su = se(logCD)
   yu <- log(dat$cd)
-
   su <- sqrt((dat$se / dat$cd) ^ 2 + sigma_m ^ 2)
 
   # calculate starting values and weights
@@ -304,7 +290,7 @@ calc_AverageDose <- function(
 
 
   # mle's computation
-  dhat <- .mle(yu, su, wu.start = wu, sigma_d.start = sigma_d, delta.start = delta)
+  dhat <- .mle(yu, su, wu = wu, sigma_d = sigma_d, delta = delta)
   delta <- dhat[1]
   sigma_d <- dhat[2]
   wu <- 1 / (sigma_d ^ 2 + su ^ 2)
@@ -333,7 +319,7 @@ calc_AverageDose <- function(
   dstar <- t(vapply(
     X = 1:Nb_BE,
     FUN = function(x) {
-      .mle(yu[I[, x]], su[I[, x]], sigma_d.start = sigma_d, delta.start = delta, wu.start = wu)
+      .mle(yu[I[, x]], su[I[, x]], wu = wu, sigma_d = sigma_d, delta = delta)
     },
     FUN.VALUE = numeric(2)))
 

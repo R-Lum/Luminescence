@@ -78,7 +78,7 @@ test_that("check class and length of output", {
   ## iteration limit reached
   SW({
   set.seed(1)
-  expect_warning(calc_AverageDose(ExampleData.DeValues$CA1 * c(1e-2, 1e2),
+  expect_warning(calc_AverageDose(ExampleData.DeValues$CA1 * c(6e-3, 1e2),
                                   sigma_m = 0.9),
                  "No convergence reached by .mle() after 10000 iterations",
                  fixed = TRUE)
