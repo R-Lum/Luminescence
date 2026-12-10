@@ -185,42 +185,9 @@
 }
 
 
-#'@title Central Bayesian Central Age Model
-#'
-#' @description
-#' A Bayesian estimation of central age from equivalent dose measurements
-#'under the assumption that the dose rate is modelled by finite Gaussian mixture model.
-#'MCMC outputs provide to JAGS program.
-#'
-#'@param theta [numeric] (**required**): the weight vector of the Gaussian mixture
-#'
-#'@param mu [numeric] (**required**): is the mean vector of the Gaussian mixture
-#'
-#'@param sigma [numeric] (**required**): is the standard deviation vector of the Gaussian mixture
-#'
-#'@param De [numeric] (**required**): the equivalent dose sample
-#'
-#'@param s [numeric] (**required**): the vector of measurement errors on De.
-#'
-#'@param Age_range [numeric] (*with default*): the age range to investigate
-#'
-#'@param method_control [list] (*with default*): parameters passed down to the jags process
-#'
-#' @param verbose [logical] (*with default*): enable/disable output to the
-#' terminal.
-#'
-#' @return
-#' An [Luminescence::RLum.Results-class] object.
-#'
-#'@section Function version: 0.1.0
-#'
-#' @author
-#' Anne Philippe, Université de Nantes (France)\cr
-#' Jean-Michel Galharret, Université de Nantes (France)\cr
-#' Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)\cr
-#' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-#'
-#'@noRd
+#' @title Central Bayesian Central Age Model
+#' @inheritParams .calc_IndividualAgeModel
+#' @noRd
 .calc_BayesianCentralAgeModel <- function(
   theta,
   mu,
@@ -336,69 +303,73 @@
   ))
 }
 
-#'@title Combine Dose Rate and Equivalent Dose Distribution
+#' @title Combine Dose Rate and Equivalent Dose Distribution
 #'
 #' @description
 #' A Bayesian statistical analysis of OSL age requiring dose rate sample.
-#'Estimation contains a preliminary step for detecting outliers in the equivalent
-#'dose sample.
+#' Estimation contains a preliminary step for detecting outliers in the
+#' equivalent dose sample.
 #'
-#'@details
-#'**Outlier detection**
+#' @details
+#' **Outlier detection**
 #'
-#'Two different outlier detection methods are implemented (full details are given
-#'in the cited literature).
+#' Two different outlier detection methods are implemented (full details are
+#' given in the cited literature).
 #'
-#'1. The *default* and recommend method, uses quantiles to compare prior and
-#'posterior distributions of the individual variances of the equivalent doses.
-#'If the corresponding quantile in the corresponding posterior distribution is larger
-#'than the quantile in the prior distribution, the value is marked
-#'as outlier (cf. Galharret et al., preprint)
+#' 1. The *default* and recommend method, uses quantiles to compare prior and
+#' posterior distributions of the individual variances of the equivalent doses.
+#' If the corresponding quantile in the corresponding posterior distribution
+#' is larger than the quantile in the prior distribution, the value is marked
+#' as outlier (cf. Galharret et al., 2021).
 #'
-#'2. The alternative method employs the method suggested by Rousseeuw and Croux (1993)
-#'using the absolute median distance.
+#' 2. The alternative method employs the method suggested by Rousseeuw and
+#' Croux (1993) using the absolute median distance.
 #'
-#'**Parameters available for `method_control`**
+#' **Parameters available for `method_control`**
 #'
-#'The parameters listed below are used to granular control Bayesian modelling using
-#'[rjags::rjags]. Internally the functions `.calc_IndividualAgeModel()` and
-#'`.calc_BayesianCentraAgelModel()`. The parameter settings affect both models.
-#'Note: `method_control` expects a **named** list of parameters
+#' The parameters listed below are used to granular control Bayesian modelling
+#' using [rjags::rjags] in the nternal functions `.calc_IndividualAgeModel()`
+#' and `.calc_BayesianCentraAgelModel()`. The parameter settings affect both
+#' models. Note: `method_control` expects a **named** list of parameters.
 #'
-#'\tabular{llll}{
+#' \tabular{llll}{
 #' **PARAMETER** \tab **TYPE** \tab **DEFAULT** \tab **REMARKS** \cr
-#' `variable.names_IAM` \tab [character] \tab `c('A', 'a', 'sig_a')` \tab variables names to be monitored in the modelling process using the internal function `.calc_IndividualAgeModel()`\cr
-#' `variable.names_BCAM` \tab [character] \tab `c('A', 'D_e')` \tab variables names to be monitored in the modelling process using the internal function `.calc_BayesianCentraAgelModel()`\cr
+#' `variable.names_IAM` \tab [character] \tab `c('A', 'a', 'sig_a')` \tab variables names to monitor in the Individual Age model\cr
+#' `variable.names_BCAM` \tab [character] \tab `c('A', 'D_e')` \tab variables names to monitor in the Bayesian Centra Agel model\cr
 #' `n.chains` \tab [integer] \tab `4` \tab number of MCMC chains\cr
 #' `n.adapt` \tab [integer] \tab `1000` \tab number of iterations for the adaptation\cr
 #' `n.iter` \tab [integer] \tab `5000` \tab number of iterations to monitor cf. [rjags::coda.samples]\cr
 #' `thin` \tab [numeric] \tab `1` \tab thinning interval for the monitoring cf. [rjags::coda.samples]\cr
 #' `diag` \tab [logical] \tab `FALSE` \tab additional terminal convergence diagnostic.
 #' `FALSE` if `verbose = FALSE`\cr
-#' `progress.bar` \tab [logical] \tab `FALSE` \tab enable/disable progress bar. `FALSE` if `verbose = FALSE`\cr
-#' `quiet` \tab [logical] \tab `TRUE` \tab silence terminal output. Set to `TRUE` if `verbose = FALSE`\cr
+#' `progress.bar` \tab [character] \tab `'none'` \tab either `'text'` or `'none'` to enable/disable progress bar\cr
+#' `quiet` \tab [logical] \tab `TRUE` \tab silence output to the terminal\cr
 #' `return_mcmc`\tab [logical] \tab `FALSE` \tab return additional MCMC diagnostic information\cr
-#'}
+#' }
 #'
 #' @param De [numeric] (**required**):
 #' an equivalent dose sample.
 #'
-#'@param s [numeric] (**required**): a vector of measurement errors on the equivalent dose
+#' @param s [numeric] (**required**):
+#' a vector of measurement errors on the equivalent dose.
 #'
-#'@param Dr [numeric] (**required**): a dose rate sample
+#' @param Dr [numeric] (**required**):
+#' a dose rate sample.
 #'
-#'@param int_OD [numeric] (**required**): the intrinsic overdispersion, typically the standard deviation
-#'characterizing a dose-recovery test distribution
+#' @param int_OD [numeric] (**required**):
+#' the intrinsic overdispersion, typically the standard deviation
+#' characterizing a dose-recovery test distribution.
 #'
 #' @param Age_range [numeric] (*with default*):
 #' age range to be investigated by the algorithm. The larger the value, the
 #' more iterations are needed and the longer it takes. It should not be set
 #' too narrow to cut the algorithm some slack.
 #'
-#'@param outlier_threshold [numeric] (*with default*): the required significance level used
-#'for the outlier detection. If set to `1`, no outliers are removed. If
-#'`outlier_method = "RousseeuwCroux1993"`, the median distance is used as outlier threshold.
-#'Please see details for further information.
+#' @param outlier_threshold [numeric] (*with default*):
+#' the required significance level used for the outlier detection. If set to
+#' 1, no outliers are removed. If `outlier_method = "RousseeuwCroux1993"`,
+#' the median distance is used as outlier threshold. See details for further
+#' information.
 #'
 #' @param outlier_method [character] (*with default*):
 #' outlier detection method, either `"default"` or `"RousseeuwCroux1993"`.
@@ -409,8 +380,8 @@
 #' of the plot output.
 #'
 #' @param method_control [list] (*with default*):
-#' named [list] of parameters to control [rjags::jags.model]. This can be
-#' used to set the random seed for the MCMC chains (four by default):
+#' named [list] of parameters to control [rjags::jags.model] (see details).
+#' This can be used to set the random seed for the MCMC chains (four by default):
 #' ```
 #' method_control = list(inits = list(
 #'   list(.RNG.name = "base::Wichmann-Hill", .RNG.seed = 1),
@@ -420,17 +391,14 @@
 #' )
 #' ```
 #'
-#'@param par_local [logical] (*with default*): if set to `TRUE` the function uses its
-#'own [graphics::par] settings (which will end in two plots next to each other)
-#'
 #' @param verbose [logical] (*with default*):
 #' enable/disable output to the terminal.
 #'
 #' @param plot [logical] (*with default*):
 #' enable/disable the plot output.
 #'
-#'@param ... a few further arguments to fine-tune the plot output such as
-#'`cdf_ADr_quantiles` (`TRUE`/`FALSE`), `legend.pos`, `legend` (`TRUE`/`FALSE`)
+#' @param ... further arguments to fine-tune the plot output such as
+#' `cdf_ADr_quantiles` (`TRUE`/`FALSE`), `legend.pos`, `legend` (`TRUE`/`FALSE`).
 #'
 #' @return
 #' The function produces a plot if `plot = TRUE`, and returns an
@@ -440,19 +408,19 @@
 #' `.. $Ages`: a [numeric] vector with the modelled ages to be further analysed or visualised\cr
 #' `.. $Ages_stats`: a [data.frame] with sum HPD, CI 68% and CI 95% for the ages \cr
 #' `.. $outliers_index`: the index with the detected outliers\cr
-#' `.. $cdf_ADr_mean` : empirical cumulative density distribution A * Dr (mean)\cr
-#' `.. $cdf_ADr_quantiles` : empirical cumulative density distribution A * Dr (quantiles .025,.975)\cr
-#' `.. $cdf_De_no_outlier` : empirical cumulative density distribution of the De with no outliers\cr
-#' `.. $cdf_De_initial` : empirical cumulative density distribution of the initial De\cr
-#' `.. $mcmc_IAM` : the MCMC list of the Individual Age Model, only of `method_control = list(return_mcmc = TRUE)` otherwise `NULL`\cr
-#' `.. $mcmc_BCAM` : the MCMC list of the Bayesian Central Age Model, only of `method_control = list(return_mcmc = TRUE)` otherwise `NULL`\cr
+#' `.. $cdf_ADr_mean`: empirical cumulative density distribution A * Dr (mean)\cr
+#' `.. $cdf_ADr_quantiles`: empirical cumulative density distribution A * Dr (quantiles .025,.975)\cr
+#' `.. $cdf_De_no_outlier`: empirical cumulative density distribution of the De with no outliers\cr
+#' `.. $cdf_De_initial`: empirical cumulative density distribution of the initial De\cr
+#' `.. $mcmc_IAM`: the MCMC list of the Individual Age Model, only if `method_control = list(return_mcmc = TRUE)` otherwise `NULL`\cr
+#' `.. $mcmc_BCAM`: the MCMC list of the Bayesian Central Age Model, only if `method_control = list(return_mcmc = TRUE)` otherwise `NULL`\cr
 #'
 #' `@info`\cr
 #' `.. $call`: the original function call\cr
-#' `.. $model_IAM`: the BUGS model used to derive the individual age\cr
-#' `.. $model_BCAM`: the BUGS model used to calculate the Bayesian Central Age\cr
+#' `.. $model_IAM`: the JAGS model used to derive the individual age\cr
+#' `.. $model_BCAM`: the JAGS model used to calculate the bayesian central age\cr
 #'
-#' @section Function version: 0.1.0
+#' @section Function version: 0.1.1
 #'
 #' @author
 #' Anne Philippe, Université de Nantes (France)\cr
@@ -471,41 +439,42 @@
 #' luminescence dating method. Electronic Journal of Applied Statistics 14 (2),
 #' 318-338. \doi{10.1285/i20705948v14n2p318}
 #'
-#'**Further reading**
+#' **Further reading**
 #'
-#'Rousseeuw, P.J., Croux, C., 1993. Alternatives to the median absolute deviation.
-#'Journal of the American Statistical Association 88, 1273–1283. \doi{10.2307/2291267}
+#' Rousseeuw, P.J., Croux, C., 1993. Alternatives to the median absolute deviation.
+#' Journal of the American Statistical Association 88, 1273–1283. \doi{10.2307/2291267}
 #'
-#'Rousseeuw, P.J., Debruyne, M., Engelen, S., Hubert, M., 2006. Robustness and outlier detection in chemometrics.
-#'Critical Reviews in Analytical Chemistry 36, 221–242. \doi{10.1080/10408340600969403}
+#' Rousseeuw, P.J., Debruyne, M., Engelen, S., Hubert, M., 2006. Robustness
+#' and outlier detection in chemometrics. Critical Reviews in Analytical
+#' Chemistry 36, 221–242. \doi{10.1080/10408340600969403}
 #'
-#'@seealso [Luminescence::plot_OSLAgeSummary], [rjags::rjags], [mclust::mclust-package]
+#' @seealso [Luminescence::plot_OSLAgeSummary], [rjags::rjags], [mclust::mclust-package]
 #'
-#'@keywords dplot distribution datagen
+#' @keywords dplot distribution datagen
 #'
-#'@examples
-#'## set parameters
+#' @examples
+#' ## set parameters
 #' Dr <- stats::rlnorm (1000, 0, 0.3)
 #' De <- 50*sample(Dr, 50, replace = TRUE)
 #' s <- stats::rnorm(50, 10, 2)
 #'
-#'## run modelling
-#'## note: modify parameters for more realistic results
-#'\dontrun{
-#'results <- combine_De_Dr(
-#'  Dr = Dr,
-#'  int_OD = 0.1,
-#'  De,
-#'  s,
-#'  Age_range = c(0,100),
-#'  method_control = list(
-#'   n.iter = 100,
-#'   n.chains = 1))
+#' ## run modelling
+#' ## note: modify parameters for more realistic results
+#' \dontrun{
+#' results <- combine_De_Dr(
+#'   Dr = Dr,
+#'   int_OD = 0.1,
+#'   De,
+#'   s,
+#'   Age_range = c(0,100),
+#'   method_control = list(
+#'     n.iter = 100,
+#'     n.chains = 1))
 #'
-#'## show models used
-#'writeLines(results@info$model_IAM)
-#'writeLines(results@info$model_BCAM)
-#'}
+#' ## show models used
+#' writeLines(results@info$model_IAM)
+#' writeLines(results@info$model_BCAM)
+#' }
 #'
 #'@export
 combine_De_Dr <- function(
@@ -518,7 +487,6 @@ combine_De_Dr <- function(
   outlier_method = "default",
   outlier_analysis_plot = FALSE,
   method_control = list(),
-  par_local = TRUE,
   verbose = TRUE,
   plot = TRUE,
   ...

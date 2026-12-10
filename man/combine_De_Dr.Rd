@@ -14,7 +14,6 @@ combine_De_Dr(
   outlier_method = "default",
   outlier_analysis_plot = FALSE,
   method_control = list(),
-  par_local = TRUE,
   verbose = TRUE,
   plot = TRUE,
   ...
@@ -24,22 +23,26 @@ combine_De_Dr(
 \item{De}{\link{numeric} (\strong{required}):
 an equivalent dose sample.}
 
-\item{s}{\link{numeric} (\strong{required}): a vector of measurement errors on the equivalent dose}
+\item{s}{\link{numeric} (\strong{required}):
+a vector of measurement errors on the equivalent dose.}
 
-\item{Dr}{\link{numeric} (\strong{required}): a dose rate sample}
+\item{Dr}{\link{numeric} (\strong{required}):
+a dose rate sample.}
 
-\item{int_OD}{\link{numeric} (\strong{required}): the intrinsic overdispersion, typically the standard deviation
-characterizing a dose-recovery test distribution}
+\item{int_OD}{\link{numeric} (\strong{required}):
+the intrinsic overdispersion, typically the standard deviation
+characterizing a dose-recovery test distribution.}
 
 \item{Age_range}{\link{numeric} (\emph{with default}):
 age range to be investigated by the algorithm. The larger the value, the
 more iterations are needed and the longer it takes. It should not be set
 too narrow to cut the algorithm some slack.}
 
-\item{outlier_threshold}{\link{numeric} (\emph{with default}): the required significance level used
-for the outlier detection. If set to \code{1}, no outliers are removed. If
-\code{outlier_method = "RousseeuwCroux1993"}, the median distance is used as outlier threshold.
-Please see details for further information.}
+\item{outlier_threshold}{\link{numeric} (\emph{with default}):
+the required significance level used for the outlier detection. If set to
+1, no outliers are removed. If \code{outlier_method = "RousseeuwCroux1993"},
+the median distance is used as outlier threshold. See details for further
+information.}
 
 \item{outlier_method}{\link{character} (\emph{with default}):
 outlier detection method, either \code{"default"} or \code{"RousseeuwCroux1993"}.
@@ -50,8 +53,8 @@ outlier analysis plot. Note: the outlier analysis will happen independently
 of the plot output.}
 
 \item{method_control}{\link{list} (\emph{with default}):
-named \link{list} of parameters to control \link[rjags:jags.model]{rjags::jags.model}. This can be
-used to set the random seed for the MCMC chains (four by default):
+named \link{list} of parameters to control \link[rjags:jags.model]{rjags::jags.model} (see details).
+This can be used to set the random seed for the MCMC chains (four by default):
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{method_control = list(inits = list(
   list(.RNG.name = "base::Wichmann-Hill", .RNG.seed = 1),
@@ -61,17 +64,14 @@ used to set the random seed for the MCMC chains (four by default):
 )
 }\if{html}{\out{</div>}}}
 
-\item{par_local}{\link{logical} (\emph{with default}): if set to \code{TRUE} the function uses its
-own \link[graphics:par]{graphics::par} settings (which will end in two plots next to each other)}
-
 \item{verbose}{\link{logical} (\emph{with default}):
 enable/disable output to the terminal.}
 
 \item{plot}{\link{logical} (\emph{with default}):
 enable/disable the plot output.}
 
-\item{...}{a few further arguments to fine-tune the plot output such as
-\code{cdf_ADr_quantiles} (\code{TRUE}/\code{FALSE}), \code{legend.pos}, \code{legend} (\code{TRUE}/\code{FALSE})}
+\item{...}{further arguments to fine-tune the plot output such as
+\code{cdf_ADr_quantiles} (\code{TRUE}/\code{FALSE}), \code{legend.pos}, \code{legend} (\code{TRUE}/\code{FALSE}).}
 }
 \value{
 The function produces a plot if \code{plot = TRUE}, and returns an
@@ -81,62 +81,62 @@ The function produces a plot if \code{plot = TRUE}, and returns an
 \code{.. $Ages}: a \link{numeric} vector with the modelled ages to be further analysed or visualised\cr
 \code{.. $Ages_stats}: a \link{data.frame} with sum HPD, CI 68\% and CI 95\% for the ages \cr
 \code{.. $outliers_index}: the index with the detected outliers\cr
-\code{.. $cdf_ADr_mean} : empirical cumulative density distribution A * Dr (mean)\cr
-\code{.. $cdf_ADr_quantiles} : empirical cumulative density distribution A * Dr (quantiles .025,.975)\cr
-\code{.. $cdf_De_no_outlier} : empirical cumulative density distribution of the De with no outliers\cr
-\code{.. $cdf_De_initial} : empirical cumulative density distribution of the initial De\cr
-\code{.. $mcmc_IAM} : the MCMC list of the Individual Age Model, only of \code{method_control = list(return_mcmc = TRUE)} otherwise \code{NULL}\cr
-\code{.. $mcmc_BCAM} : the MCMC list of the Bayesian Central Age Model, only of \code{method_control = list(return_mcmc = TRUE)} otherwise \code{NULL}\cr
+\code{.. $cdf_ADr_mean}: empirical cumulative density distribution A * Dr (mean)\cr
+\code{.. $cdf_ADr_quantiles}: empirical cumulative density distribution A * Dr (quantiles .025,.975)\cr
+\code{.. $cdf_De_no_outlier}: empirical cumulative density distribution of the De with no outliers\cr
+\code{.. $cdf_De_initial}: empirical cumulative density distribution of the initial De\cr
+\code{.. $mcmc_IAM}: the MCMC list of the Individual Age Model, only if \code{method_control = list(return_mcmc = TRUE)} otherwise \code{NULL}\cr
+\code{.. $mcmc_BCAM}: the MCMC list of the Bayesian Central Age Model, only if \code{method_control = list(return_mcmc = TRUE)} otherwise \code{NULL}\cr
 
 \verb{@info}\cr
 \code{.. $call}: the original function call\cr
-\code{.. $model_IAM}: the BUGS model used to derive the individual age\cr
-\code{.. $model_BCAM}: the BUGS model used to calculate the Bayesian Central Age\cr
+\code{.. $model_IAM}: the JAGS model used to derive the individual age\cr
+\code{.. $model_BCAM}: the JAGS model used to calculate the bayesian central age\cr
 }
 \description{
 A Bayesian statistical analysis of OSL age requiring dose rate sample.
-Estimation contains a preliminary step for detecting outliers in the equivalent
-dose sample.
+Estimation contains a preliminary step for detecting outliers in the
+equivalent dose sample.
 }
 \details{
 \strong{Outlier detection}
 
-Two different outlier detection methods are implemented (full details are given
-in the cited literature).
+Two different outlier detection methods are implemented (full details are
+given in the cited literature).
 \enumerate{
 \item The \emph{default} and recommend method, uses quantiles to compare prior and
 posterior distributions of the individual variances of the equivalent doses.
-If the corresponding quantile in the corresponding posterior distribution is larger
-than the quantile in the prior distribution, the value is marked
-as outlier (cf. Galharret et al., preprint)
-\item The alternative method employs the method suggested by Rousseeuw and Croux (1993)
-using the absolute median distance.
+If the corresponding quantile in the corresponding posterior distribution
+is larger than the quantile in the prior distribution, the value is marked
+as outlier (cf. Galharret et al., 2021).
+\item The alternative method employs the method suggested by Rousseeuw and
+Croux (1993) using the absolute median distance.
 }
 
 \strong{Parameters available for \code{method_control}}
 
-The parameters listed below are used to granular control Bayesian modelling using
-\link[rjags:rjags]{rjags::rjags}. Internally the functions \code{.calc_IndividualAgeModel()} and
-\code{.calc_BayesianCentraAgelModel()}. The parameter settings affect both models.
-Note: \code{method_control} expects a \strong{named} list of parameters
+The parameters listed below are used to granular control Bayesian modelling
+using \link[rjags:rjags]{rjags::rjags} in the nternal functions \code{.calc_IndividualAgeModel()}
+and \code{.calc_BayesianCentraAgelModel()}. The parameter settings affect both
+models. Note: \code{method_control} expects a \strong{named} list of parameters.
 
 \tabular{llll}{
 \strong{PARAMETER} \tab \strong{TYPE} \tab \strong{DEFAULT} \tab \strong{REMARKS} \cr
-\code{variable.names_IAM} \tab \link{character} \tab \code{c('A', 'a', 'sig_a')} \tab variables names to be monitored in the modelling process using the internal function \code{.calc_IndividualAgeModel()}\cr
-\code{variable.names_BCAM} \tab \link{character} \tab \code{c('A', 'D_e')} \tab variables names to be monitored in the modelling process using the internal function \code{.calc_BayesianCentraAgelModel()}\cr
+\code{variable.names_IAM} \tab \link{character} \tab \code{c('A', 'a', 'sig_a')} \tab variables names to monitor in the Individual Age model\cr
+\code{variable.names_BCAM} \tab \link{character} \tab \code{c('A', 'D_e')} \tab variables names to monitor in the Bayesian Centra Agel model\cr
 \code{n.chains} \tab \link{integer} \tab \code{4} \tab number of MCMC chains\cr
 \code{n.adapt} \tab \link{integer} \tab \code{1000} \tab number of iterations for the adaptation\cr
 \code{n.iter} \tab \link{integer} \tab \code{5000} \tab number of iterations to monitor cf. \link[rjags:coda.samples]{rjags::coda.samples}\cr
 \code{thin} \tab \link{numeric} \tab \code{1} \tab thinning interval for the monitoring cf. \link[rjags:coda.samples]{rjags::coda.samples}\cr
 \code{diag} \tab \link{logical} \tab \code{FALSE} \tab additional terminal convergence diagnostic.
 \code{FALSE} if \code{verbose = FALSE}\cr
-\code{progress.bar} \tab \link{logical} \tab \code{FALSE} \tab enable/disable progress bar. \code{FALSE} if \code{verbose = FALSE}\cr
-\code{quiet} \tab \link{logical} \tab \code{TRUE} \tab silence terminal output. Set to \code{TRUE} if \code{verbose = FALSE}\cr
+\code{progress.bar} \tab \link{character} \tab \code{'none'} \tab either \code{'text'} or \code{'none'} to enable/disable progress bar\cr
+\code{quiet} \tab \link{logical} \tab \code{TRUE} \tab silence output to the terminal\cr
 \code{return_mcmc}\tab \link{logical} \tab \code{FALSE} \tab return additional MCMC diagnostic information\cr
 }
 }
 \section{Function version}{
- 0.1.0
+ 0.1.1
 }
 
 \examples{
@@ -149,14 +149,14 @@ s <- stats::rnorm(50, 10, 2)
 ## note: modify parameters for more realistic results
 \dontrun{
 results <- combine_De_Dr(
- Dr = Dr,
- int_OD = 0.1,
- De,
- s,
- Age_range = c(0,100),
- method_control = list(
-  n.iter = 100,
-  n.chains = 1))
+  Dr = Dr,
+  int_OD = 0.1,
+  De,
+  s,
+  Age_range = c(0,100),
+  method_control = list(
+    n.iter = 100,
+    n.chains = 1))
 
 ## show models used
 writeLines(results@info$model_IAM)
@@ -180,8 +180,9 @@ luminescence dating method. Electronic Journal of Applied Statistics 14 (2),
 Rousseeuw, P.J., Croux, C., 1993. Alternatives to the median absolute deviation.
 Journal of the American Statistical Association 88, 1273–1283. \doi{10.2307/2291267}
 
-Rousseeuw, P.J., Debruyne, M., Engelen, S., Hubert, M., 2006. Robustness and outlier detection in chemometrics.
-Critical Reviews in Analytical Chemistry 36, 221–242. \doi{10.1080/10408340600969403}
+Rousseeuw, P.J., Debruyne, M., Engelen, S., Hubert, M., 2006. Robustness
+and outlier detection in chemometrics. Critical Reviews in Analytical
+Chemistry 36, 221–242. \doi{10.1080/10408340600969403}
 }
 \seealso{
 \link{plot_OSLAgeSummary}, \link[rjags:rjags]{rjags::rjags}, \link[mclust:mclust-package]{mclust::mclust-package}
