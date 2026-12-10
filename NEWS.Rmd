@@ -126,6 +126,11 @@ in the default case (#1841).
 * The function no longer crashes when `fit_DoseResponseCurve()` fails with
 an error (#1848).
 
+### `extract_IrradiationTimes()`
+
+* The function correctly ignores the `file.BINX` argument instead of crashing
+when the input is an `RLum.Analysis` object (#1874).
+
 ### `fit_DoseResponseCurve()`
 
 * The new `fit.IndexRegPoints` replaces both `fit.NumberRegPoints` and

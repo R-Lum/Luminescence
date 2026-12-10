@@ -116,4 +116,9 @@ test_that("regression tests", {
   expect_s4_class(extract_IrradiationTimes(xsyg, txtProgressBar = FALSE,
                                            return_same_as_input = TRUE),
                   "RLum.Analysis")
+
+  ## issue 1874
+  rlum <- read_XSYG2R(xsyg, verbose = FALSE)[[1]]
+  expect_s4_class(extract_IrradiationTimes(rlum, file.BINX = binx),
+                  "RLum.Results")
 })
