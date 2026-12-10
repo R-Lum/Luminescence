@@ -76,8 +76,8 @@ setMethod("names",
 #' @param data [matrix] or [array] (*with default*):
 #' raw data to be stored in the object. If `data` is an `RLum.Data` object of
 #' the requested class, the new object is re-constructed from it. All slots
-#' are copied excep `.uid`, `.pid` and `originator`. Any other argument
-#' supllied explicitly overrides the copied value.
+#' are copied except `.uid`, `.pid` and `originator`. Any other argument
+#' supplied explicitly overrides the copied value.
 #'
 #' @param info [list] (*optional*):
 #' a list containing additional info data for the object.

@@ -70,8 +70,8 @@ curve type (e.g., "predefined" or "measured").}
 \item{data}{\link{matrix} or \link{array} (\emph{with default}):
 raw data to be stored in the object. If \code{data} is an \code{RLum.Data} object of
 the requested class, the new object is re-constructed from it. All slots
-are copied excep \code{.uid}, \code{.pid} and \code{originator}. Any other argument
-supllied explicitly overrides the copied value.}
+are copied except \code{.uid}, \code{.pid} and \code{originator}. Any other argument
+supplied explicitly overrides the copied value.}
 }
 \value{
 An object of the specified \link[=RLum-class]{RLum} class.
