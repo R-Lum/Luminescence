@@ -130,6 +130,11 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - The function no longer crashes when `fit_DoseResponseCurve()` fails
   with an error (#1848).
 
+### `calc_OSLLxTxRatio()`
+
+- The `@info` slot is now populated correctly also in alternate mode,
+  instead of being appended to the `@data` slot (#1878).
+
 ### `extract_IrradiationTimes()`
 
 - The function correctly ignores the `file.BINX` argument instead of
