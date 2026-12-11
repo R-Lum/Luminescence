@@ -50,6 +50,11 @@ test_that("plot output", {
                                          box = FALSE), "RLum.Results")
   expect_message(plot_DoseResponseCurve(fit.extra.gok, log = "x"),
                  "Logarithmic transformation not allowed on an object fitted with")
+
+  pdf.out <- tempfile(fileext = ".pdf")
+  pdf(pdf.out, width = 6, height = 8)
+  expect_message(plot_DoseResponseCurve(fit, cex = 20),
+                 "Figure margins too large, nothing plotted")
 })
 
 test_that("graphical snapshot tests", {

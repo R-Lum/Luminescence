@@ -151,12 +151,9 @@ plot_DoseResponseCurve <- function(
   idx.0 <- which(xy[, 1] == 0)[1]
 
   ## Graphical arguments ----------------------------------------------------
+  ymin <- ifelse(extrapolation || fit.args$fit.force_through_origin, -max(y.Error), 0)
   ymax <- max(xy$y) + if (max(xy$y) * 0.1 > 1.5) 1.5 else max(xy$y) * 0.2
-  ylim <- if (extrapolation || fit.args$fit.force_through_origin) {
-            c(0 - max(y.Error), ymax)
-          } else {
-            c(0, ymax)
-          }
+  ylim <- c(ymin, ymax)
 
   xmin <- if (!is.na(De)) min(De * 2, 0) else -min(xy$x) * 2
   xmax <- max(xy$x) + if (max(xy$x) * 0.4 > 50) 50 else max(xy$x) * 0.4
@@ -560,14 +557,10 @@ plot_DoseResponseCurve <- function(
         }
       }
     }
-  }
-
-  ##reset graphic device if the plotting failed!
-  if (inherits(plot_check, "try-error")) {
-    # nocov start
+  } else {
+    ## reset graphic device if the plotting failed
     .throw_message("Figure margins too large, nothing plotted")
     grDevices::dev.off()
-    # nocov end
   }
 
   ## return
