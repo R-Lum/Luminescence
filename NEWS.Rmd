@@ -75,6 +75,11 @@ list (#1796).
 depending on whether the plot was generated or not. Now it is consistently set
 to "FAILED" in such cases (#1802).
 
+### `analyse_pIRIRSequence()`
+
+* The recuperation rate points were incorrectly drawn in the "Rejection
+criteria" panel (#1876).
+
 ### `analyse_SAR.CWOSL()`
 
 * The `plot_onePage` argument now defaults to `TRUE` as this turned out to be
