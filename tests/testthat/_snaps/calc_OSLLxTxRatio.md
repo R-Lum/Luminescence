@@ -1709,7 +1709,7 @@
             "names": {
               "type": "character",
               "attributes": {},
-              "value": ["LxTx.table", "calc.parameters", "info"]
+              "value": ["LxTx.table", "calc.parameters"]
             }
           },
           "value": [
@@ -1797,17 +1797,6 @@
             },
             {
               "type": "NULL"
-            },
-            {
-              "type": "list",
-              "attributes": {
-                "names": {
-                  "type": "character",
-                  "attributes": {},
-                  "value": []
-                }
-              },
-              "value": []
             }
           ]
         },
@@ -1818,7 +1807,13 @@
         },
         "info": {
           "type": "list",
-          "attributes": {},
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": []
+            }
+          },
           "value": []
         },
         ".uid": {

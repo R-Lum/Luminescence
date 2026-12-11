@@ -375,9 +375,9 @@ calc_OSLLxTxRatio <- function(
       class = "RLum.Results",
       data = list(
         LxTx.table = LnLxTnTx,
-        calc.parameters = NULL,
+        calc.parameters = NULL),
       info = list(call = sys.call())
-    )))
+    ))
   }
 
   # Continue checks ---------------------------------------------------------
