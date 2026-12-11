@@ -631,18 +631,6 @@ analyse_pIRIRSequence <- function(
     ## ----------------------------------------------------------------------
     ## Rejection criteria
 
-   temp.rejection.criteria <- get_RLum(temp.results.final,
-                                               data.object = "rejection.criteria")
-
-   temp.rc.reycling.ratio <- temp.rejection.criteria[
-     grep("Recycling ratio",temp.rejection.criteria[,"Criteria"]),]
-
-   temp.rc.recuperation.rate <- temp.rejection.criteria[
-     grep("Recuperation rate",temp.rejection.criteria[,"Criteria"]),]
-
-   temp.rc.palaedose.error <- temp.rejection.criteria[
-     grep("Palaeodose error",temp.rejection.criteria[,"Criteria"]),]
-
     plot(NA, NA,
         xlim = c(-0.5,0.5),
         ylim = c(0,30),
@@ -653,84 +641,24 @@ analyse_pIRIRSequence <- function(
     axis(side = 1, at = c(-0.2, -0.1, 0, 0.1, 0.2),
          labels = c("- 0.2", "- 0.1", "0/1", "+ 0.1", "+ 0.2"))
 
-   ##+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++##
-   ##polygon for recycling ratio
-   text(x = -0.3, y = 25, "Recycling ratio", pos = 2, offset = 0.5, xpd = TRUE)
-   thres_range <- as.numeric(as.character(temp.rc.reycling.ratio$Threshold))[1] - 1
-   polygon(
-     x = c(-thres_range, -thres_range, thres_range, thres_range),
-     y = c(21, 29, 29, 21),
-     col = "gray",
-     border = NA)
-    polygon(x = c(-0.3,-0.3,0.3,0.3) , y = c(21,29,29,21))
+    ## extract the values for the rejection criteria
+    rej.criteria <- get_RLum(temp.results.final,
+                             data.object = "rejection.criteria")
 
-   ##consider possibility of multiple pIRIR signals and multiple recycling ratios
-   col.id  <- 1
+    ## recycling ratio: we plot the symmetric distance from 1
+    idx <- grep("Recycling ratio", rej.criteria$Criteria)
+    rej.criteria$Value[idx] <- rej.criteria$Value[idx] - 1
+    rej.criteria$Threshold[idx] <- rej.criteria$Threshold[idx] - 1
+    .plot_rc_panel(rej.criteria, "Recycling ratio", y = 25,
+                   centred = TRUE)
 
-   ##the conditional case might valid if no rejection criteria could be calculated
-   if(nrow(temp.rc.recuperation.rate)>0){
+    ## recuperation rate
+    .plot_rc_panel(rej.criteria, "Recuperation rate", y = 15,
+                   centred = FALSE)
 
-   for(i in seq(1,nrow(temp.rc.recuperation.rate),
-                  length(unique(temp.rc.recuperation.rate[,"Criteria"])))){
-
-        for(j in 0:length(unique(temp.rc.recuperation.rate[,"Criteria"]))){
-         points(temp.rc.reycling.ratio[i+j, "Value"]-1,
-               y = 25,
-               pch = col.id,
-               col = col.id)
-        }
-        col.id <- col.id + 1
-   }
-   }#endif
-
-    rm(col.id)
-
-   ##+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++##
-   ##polygon for recuperation rate
-   text(x = -0.3, y = 15, "Recuperation rate", pos = 2, offset = 0.5, xpd = TRUE)
-
-   if(length(as.character(temp.rc.recuperation.rate$Threshold))>0){
-   polygon(x = c(0,
-                0,
-                as.numeric(as.character(temp.rc.recuperation.rate$Threshold))[1],
-                as.numeric(as.character(temp.rc.recuperation.rate$Threshold))[1]),
-          y = c(11,19,19,11), col = "gray", border = NA)
-
-   polygon(x = c(-0.3,-0.3,0.3,0.3) , y = c(11,19,19,11))
-   polygon(x = c(-0.3,-0.3,0,0) , y = c(11,19,19,11), border = NA, density = 10, angle = 45)
-
-  for(i in 1:nrow(temp.rc.recuperation.rate)){
-
-    points(temp.rc.palaedose.error[i, "Value"],
-           y = 15,
-           pch = i,
-           col = i)
-  }
-  }#endif
-
-   ##+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++##
-   ##polygon for palaeodose error
-   text(x = -0.3, y = 5, "Palaeodose error", pos = 2, offset = 0.5, xpd = TRUE)
-   polygon(x = c(0,
-                0,
-                as.numeric(as.character(temp.rc.palaedose.error$Threshold))[1],
-                as.numeric(as.character(temp.rc.palaedose.error$Threshold))[1]),
-          y = c(1,9,9,1), col = "gray", border = NA)
-   polygon(x = c(-0.3,-0.3,0.3,0.3) , y = c(1,9,9,1))
-   polygon(x = c(-0.3,-0.3,0,0) , y = c(1,9,9,1), border = NA, density = 10, angle = 45)
-
-   for(i in 1:nrow(temp.rc.palaedose.error)){
-     if(length(temp.rc.palaedose.error[i, "Value"]) > 0 && !is.na(temp.rc.palaedose.error[i, "Value"]))
-       points(temp.rc.palaedose.error[i, "Value"],
-              y = 5,
-              pch = i,
-              col = i)
-   }
-
-   ##add 0 value
-   lines(x = c(0, 0), y = c(21, 29), lwd = 2)
-   lines(x = c(0, 0), y = c(11, 19), lwd = 2)
-   lines(x = c(0, 0), y = c(1, 9), lwd = 2)
+    ## palaeodose error
+    .plot_rc_panel(rej.criteria, "Palaeodose error", y = 5,
+                   centred = FALSE)
 
   ##plot legend
   legend(0.3, 15,
@@ -744,4 +672,32 @@ analyse_pIRIRSequence <- function(
 
   ## return
   temp.results.final
+}
+
+## helper to draw the panel for a specific rejection criterion
+.plot_rc_panel <- function(rej.criteria, label, y, centred) {
+  rc <- rej.criteria[grep(label, rej.criteria$Criteria), ]
+  poly.y <- c(y - 4, y + 4, y + 4, y - 4)
+  text(x = -0.3, y = y, label, pos = 2, offset = 0.5, xpd = TRUE)
+
+  ## shade the area within the threshold
+  thres <- rc$Threshold[1]
+  if (length(thres) == 1 && is.finite(thres)) {
+    x0 <- if (centred) -thres else 0
+    polygon(x = c(x0, x0, thres, thres), y = poly.y, col = "gray", border = NA)
+  }
+  polygon(x = c(-0.3, -0.3, 0.3, 0.3), y = poly.y)
+  lines(x = c(0, 0), y = poly.y[1:2], lwd = 2)
+
+  ## add hashes for the invalid area
+  if (!centred)
+    polygon(x = c(-0.3, -0.3, 0, 0), y = poly.y,
+            border = NA, density = 10, angle = 45)
+
+  ## draw points
+  vals <- rc$Value
+  for (i in seq_along(vals)) {
+    points(vals[i], y = y, pch = i, col = i)
+  }
+
 }

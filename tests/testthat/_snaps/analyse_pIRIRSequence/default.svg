@@ -1436,7 +1436,7 @@
 <g clip-path='url(#cpNDE0LjI0fDcwOS45Mnw0NjkuMTB8NTM1LjY4)'>
 <polygon points='534.70,490.06 534.70,473.62 589.46,473.62 589.46,490.06 ' style='stroke-width: 0.75; stroke: none; fill: #BEBEBE;' />
 <polygon points='479.95,490.06 479.95,473.62 644.21,473.62 644.21,490.06 ' style='stroke-width: 0.75; fill: none;' />
-<circle cx='575.80' cy='481.84' r='1.89' style='stroke-width: 0.75;' />
+<polyline points='562.08,490.06 562.08,473.62 ' style='stroke-width: 1.50;' />
 <circle cx='575.80' cy='481.84' r='1.89' style='stroke-width: 0.75;' />
 <polygon points='575.80,478.90 578.34,483.31 573.25,483.31 ' style='stroke-width: 0.75; stroke: #DF536B; fill: none;' />
 </g>
@@ -1446,6 +1446,7 @@
 <g clip-path='url(#cpNDE0LjI0fDcwOS45Mnw0NjkuMTB8NTM1LjY4)'>
 <polygon points='562.08,510.61 562.08,494.17 589.46,494.17 589.46,510.61 ' style='stroke-width: 0.75; stroke: none; fill: #BEBEBE;' />
 <polygon points='479.95,510.61 479.95,494.17 644.21,494.17 644.21,510.61 ' style='stroke-width: 0.75; fill: none;' />
+<polyline points='562.08,510.61 562.08,494.17 ' style='stroke-width: 1.50;' />
 <line x1='479.95' y1='503.34' x2='489.12' y2='494.17' style='stroke-width: 0.75;' />
 <line x1='482.86' y1='510.61' x2='499.30' y2='494.17' style='stroke-width: 0.75;' />
 <line x1='493.04' y1='510.61' x2='509.48' y2='494.17' style='stroke-width: 0.75;' />
@@ -1456,8 +1457,8 @@
 <line x1='543.96' y1='510.61' x2='560.40' y2='494.17' style='stroke-width: 0.75;' />
 <line x1='554.14' y1='510.61' x2='562.08' y2='502.67' style='stroke-width: 0.75;' />
 <polygon points='479.95,510.61 479.95,494.17 562.08,494.17 562.08,510.61 ' style='stroke-width: 0.75; stroke: none; fill: none;' />
-<circle cx='570.82' cy='502.39' r='1.89' style='stroke-width: 0.75;' />
-<polygon points='570.18,499.45 572.72,503.86 567.63,503.86 ' style='stroke-width: 0.75; stroke: #DF536B; fill: none;' />
+<circle cx='563.11' cy='502.39' r='1.89' style='stroke-width: 0.75;' />
+<polygon points='563.11,499.45 565.66,503.86 560.57,503.86 ' style='stroke-width: 0.75; stroke: #DF536B; fill: none;' />
 </g>
 <g clip-path='url(#cpMzg0LjAwfDcyMC4wMHw0MzguODZ8NTc2LjAw)'>
 <text x='474.91' y='524.87' text-anchor='end' style='font-size: 8.40px; font-family: sans;' textLength='64.45px' lengthAdjust='spacingAndGlyphs'>Palaeodose error</text>
@@ -1465,6 +1466,7 @@
 <g clip-path='url(#cpNDE0LjI0fDcwOS45Mnw0NjkuMTB8NTM1LjY4)'>
 <polygon points='562.08,531.16 562.08,514.72 589.46,514.72 589.46,531.16 ' style='stroke-width: 0.75; stroke: none; fill: #BEBEBE;' />
 <polygon points='479.95,531.16 479.95,514.72 644.21,514.72 644.21,531.16 ' style='stroke-width: 0.75; fill: none;' />
+<polyline points='562.08,531.16 562.08,514.72 ' style='stroke-width: 1.50;' />
 <line x1='479.95' y1='523.71' x2='488.93' y2='514.72' style='stroke-width: 0.75;' />
 <line x1='482.68' y1='531.16' x2='499.12' y2='514.72' style='stroke-width: 0.75;' />
 <line x1='492.86' y1='531.16' x2='509.30' y2='514.72' style='stroke-width: 0.75;' />
@@ -1477,9 +1479,6 @@
 <polygon points='479.95,531.16 479.95,514.72 562.08,514.72 562.08,531.16 ' style='stroke-width: 0.75; stroke: none; fill: none;' />
 <circle cx='570.82' cy='522.94' r='1.89' style='stroke-width: 0.75;' />
 <polygon points='570.18,520.00 572.72,524.41 567.63,524.41 ' style='stroke-width: 0.75; stroke: #DF536B; fill: none;' />
-<polyline points='562.08,490.06 562.08,473.62 ' style='stroke-width: 1.50;' />
-<polyline points='562.08,510.61 562.08,494.17 ' style='stroke-width: 1.50;' />
-<polyline points='562.08,531.16 562.08,514.72 ' style='stroke-width: 1.50;' />
 </g>
 <g clip-path='url(#cpMzg0LjAwfDcyMC4wMHw0MzguODZ8NTc2LjAw)'>
 <circle cx='651.77' cy='497.35' r='1.89' style='stroke-width: 0.75;' />
