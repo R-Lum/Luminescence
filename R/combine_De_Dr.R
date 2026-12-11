@@ -249,14 +249,14 @@
 #' **Parameters available for `method_control`**
 #'
 #' The parameters listed below are used to granular control Bayesian modelling
-#' using [rjags::rjags] in the nternal functions `.calc_IndividualAgeModel()`
-#' and `.calc_BayesianCentraAgelModel()`. The parameter settings affect both
+#' using [rjags::rjags] in the internal functions `.calc_IndividualAgeModel()`
+#' and `.calc_BayesianCentralAgeModel()`. The parameter settings affect both
 #' models. Note: `method_control` expects a **named** list of parameters.
 #'
 #' \tabular{llll}{
 #' **PARAMETER** \tab **TYPE** \tab **DEFAULT** \tab **REMARKS** \cr
 #' `variable.names_IAM` \tab [character] \tab `c('A', 'a', 'sig_a')` \tab variables names to monitor in the Individual Age model\cr
-#' `variable.names_BCAM` \tab [character] \tab `c('A', 'D_e')` \tab variables names to monitor in the Bayesian Centra Agel model\cr
+#' `variable.names_BCAM` \tab [character] \tab `c('A', 'D_e')` \tab variables names to monitor in the Bayesian Central Age model\cr
 #' `n.chains` \tab [integer] \tab `4` \tab number of MCMC chains\cr
 #' `n.adapt` \tab [integer] \tab `1000` \tab number of iterations for the adaptation\cr
 #' `n.iter` \tab [integer] \tab `5000` \tab number of iterations to monitor cf. [rjags::coda.samples]\cr

@@ -116,14 +116,14 @@ Croux (1993) using the absolute median distance.
 \strong{Parameters available for \code{method_control}}
 
 The parameters listed below are used to granular control Bayesian modelling
-using \link[rjags:rjags]{rjags::rjags} in the nternal functions \code{.calc_IndividualAgeModel()}
-and \code{.calc_BayesianCentraAgelModel()}. The parameter settings affect both
+using \link[rjags:rjags]{rjags::rjags} in the internal functions \code{.calc_IndividualAgeModel()}
+and \code{.calc_BayesianCentralAgeModel()}. The parameter settings affect both
 models. Note: \code{method_control} expects a \strong{named} list of parameters.
 
 \tabular{llll}{
 \strong{PARAMETER} \tab \strong{TYPE} \tab \strong{DEFAULT} \tab \strong{REMARKS} \cr
 \code{variable.names_IAM} \tab \link{character} \tab \code{c('A', 'a', 'sig_a')} \tab variables names to monitor in the Individual Age model\cr
-\code{variable.names_BCAM} \tab \link{character} \tab \code{c('A', 'D_e')} \tab variables names to monitor in the Bayesian Centra Agel model\cr
+\code{variable.names_BCAM} \tab \link{character} \tab \code{c('A', 'D_e')} \tab variables names to monitor in the Bayesian Central Age model\cr
 \code{n.chains} \tab \link{integer} \tab \code{4} \tab number of MCMC chains\cr
 \code{n.adapt} \tab \link{integer} \tab \code{1000} \tab number of iterations for the adaptation\cr
 \code{n.iter} \tab \link{integer} \tab \code{5000} \tab number of iterations to monitor cf. \link[rjags:coda.samples]{rjags::coda.samples}\cr
