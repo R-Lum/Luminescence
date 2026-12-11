@@ -495,30 +495,20 @@ analyse_pIRIRSequence <- function(
       }
 
       ##add signal information to the protocol step
-      temp.results.pIRIR.De <- as.data.frame(c(
-        get_RLum(temp.results, "data"),
-        data.frame(Signal = pIRIR.curve.names[i])))
+      signal.name <- pIRIR.curve.names[i]
+      .append_signal_col <- function(data.object) {
+        cbind(get_RLum(temp.results, data.object),
+              data.frame(Signal = signal.name))
+      }
 
-      temp.results.pIRIR.LnLxTnTx <- as.data.frame(c(
-        get_RLum(temp.results, "LnLxTnTx.table"),
-        data.frame(Signal = pIRIR.curve.names[i])))
-
-      temp.results.pIRIR.rejection.criteria <- as.data.frame(c(
-        get_RLum(temp.results, "rejection.criteria"),
-        data.frame(Signal = pIRIR.curve.names[i])))
-
-      temp.results.pIRIR.formula <- list(get_RLum(temp.results,
-                                                  "Formula"))
-      names(temp.results.pIRIR.formula)  <- pIRIR.curve.names[i]
-
-      ##create now object
       temp.results  <- set_RLum(
         class = "RLum.Results",
         data = list(
-          data = temp.results.pIRIR.De,
-          LnLxTnTx.table = temp.results.pIRIR.LnLxTnTx,
-          rejection.criteria = temp.results.pIRIR.rejection.criteria,
-          Formula = temp.results.pIRIR.formula
+          data = .append_signal_col("data"),
+          LnLxTnTx.table = .append_signal_col("LnLxTnTx.table"),
+          rejection.criteria = .append_signal_col("rejection.criteria"),
+          Formula = stats::setNames(list(get_RLum(temp.results, "Formula")),
+                                    signal.name)
         ),
         info = list(
           call = sys.call()
@@ -536,7 +526,7 @@ analyse_pIRIRSequence <- function(
 ##============================================================================##
 # Plotting additional --------------------------------------------------------
 ##============================================================================##
-if(plot){
+  if (plot) {
   ##extract LnLnxTnTx.table
   LnLxTnTx.table <- get_RLum(temp.results.final, "LnLxTnTx.table")
 
@@ -638,7 +628,9 @@ if(plot){
          bty = "n",
          pch = 1:length(pIRIR.curve.names))
 
-   ##Rejection criteria
+    ## ----------------------------------------------------------------------
+    ## Rejection criteria
+
    temp.rejection.criteria <- get_RLum(temp.results.final,
                                                data.object = "rejection.criteria")
 
@@ -651,15 +643,16 @@ if(plot){
    temp.rc.palaedose.error <- temp.rejection.criteria[
      grep("Palaeodose error",temp.rejection.criteria[,"Criteria"]),]
 
-   plot(NA,NA,
+    plot(NA, NA,
         xlim = c(-0.5,0.5),
         ylim = c(0,30),
         yaxt = "n", ylab = "",
         xaxt = "n", xlab = "",
         bty = "n",
         main = "Rejection criteria")
+    axis(side = 1, at = c(-0.2, -0.1, 0, 0.1, 0.2),
+         labels = c("- 0.2", "- 0.1", "0/1", "+ 0.1", "+ 0.2"))
 
-   axis(side = 1, at = c(-0.2,-0.1,0,0.1,0.2), labels = c("- 0.2", "- 0.1","0/1","+ 0.1", "+ 0.2"))
    ##+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++##
    ##polygon for recycling ratio
    text(x = -0.3, y = 25, "Recycling ratio", pos = 2, offset = 0.5, xpd = TRUE)
@@ -747,12 +740,8 @@ if(plot){
          yjust = 0.5,
          bty = "n",
          xpd = TRUE)
-}##end plot == TRUE
+  } ## end plot == TRUE
 
-
-##============================================================================##
-# Return Values -----------------------------------------------------------
-##============================================================================##
-
+  ## return
   temp.results.final
 }
