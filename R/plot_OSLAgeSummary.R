@@ -89,14 +89,14 @@ plot_OSLAgeSummary <- function(
                  error = function(e) {
                    .throw_error(gsub("'x'", "'object'", e$message))
                  })
-  Bayes_est_mean <- round(mean(A), digits = digits)
-  Bayes_est_sd <- round(sd(A), digits = digits)
+  Bayes_mean <- round(mean(A), digits = digits)
+  Bayes_sd <- round(sd(A), digits = digits)
 
 # Terminal output ---------------------------------------------------------
   if(verbose){
-    cat("\n[plot_OSLAgeSummary()]\n")
-    cat(paste0(" Credible Interval (", level * 100 ),"%): ",paste(CI[1,], collapse = " : "), "\n")
-    cat(paste0(" Bayes estimate (posterior mean \u00b1 sd): ", Bayes_est_mean[1], " \u00b1 ", Bayes_est_sd[1]),"\n")
+    cat("\n[plot_OSLAgeSummary()]")
+    cat("\n Credible Interval (", level * 100, " %): ", paste(CI[1, ], collapse = " : "), sep = "")
+    cat("\n Bayes estimate (posterior mean \u00b1 sd):", Bayes_mean[1], "\u00b1", Bayes_sd[1], "\n")
   }
 
 # Plot output -------------------------------------------------------------
@@ -172,7 +172,7 @@ plot_OSLAgeSummary <- function(
 # Return ------------------------------------------------------------------
   set_RLum("RLum.Results",
     data = list(
-      Estimate = Bayes_est_mean,
+      Estimate = Bayes_mean,
       Credible_Interval = CI,
       level = level),
     info = list(call = sys.call()))
