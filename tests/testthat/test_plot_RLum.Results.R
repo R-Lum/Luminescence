@@ -19,6 +19,8 @@ test_that("check functionality", {
   expect_silent(plot_RLum(d1, main = "Title"))
   expect_silent(plot_RLum(d1, single = FALSE, log = "", lty = 1,
                                   type = "l", col = 2))
+  d1@data$args$log.output <- TRUE
+  expect_silent(plot_RLum(d1, single = TRUE))
   SW({
   ## issue 1545
   out <- capture_output(calc_MinDose(ExampleData.DeValues$CA1 / 100, sigmab = 0.1,
