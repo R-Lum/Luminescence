@@ -237,8 +237,8 @@ test_that("graphical snapshot tests", {
 
   set.seed(1)
   SW({
-    vdiffr::expect_doppelganger("default",
-                                analyse_pIRIRSequence(
+  vdiffr::expect_doppelganger("default",
+                              analyse_pIRIRSequence(
                                   object,
                                   signal_integral = 1:2,
                                   background_integral = 900:1000,
@@ -248,8 +248,8 @@ test_that("graphical snapshot tests", {
                                   plot = TRUE,
                                   plot_singlePanels = FALSE,
                                   verbose = FALSE))
-    vdiffr::expect_doppelganger("different limits",
-                                analyse_pIRIRSequence(
+  vdiffr::expect_doppelganger("different limits",
+                              analyse_pIRIRSequence(
                                     object,
                                     signal_integral = list(1:2, 2:3),
                                     background_integral = list(900:1000, 800:1000),
@@ -258,13 +258,27 @@ test_that("graphical snapshot tests", {
                                     plot = TRUE,
                                     plot_singlePanels = FALSE,
                                     verbose = FALSE))
-    vdiffr::expect_doppelganger("plot_onePage",
-                                analyse_pIRIRSequence(
+  vdiffr::expect_doppelganger("plot_onePage",
+                              analyse_pIRIRSequence(
                                     object,
                                     signal_integral = 1:2,
                                     background_integral = 900:1000,
                                     plot_singlePanels = FALSE,
                                     plot_onePage = FALSE,
                                     verbose = FALSE))
+  vdiffr::expect_doppelganger("rejection criteria",
+                              analyse_pIRIRSequence(
+                                    object,
+                                    signal_integral = 1:2,
+                                    background_integral = 900:1000,
+                                    fit.method = "SSE",
+                                    sequence.structure = c("TL", "pseudoIRSL1", "pseudoIRSL2"),
+                                    plot = TRUE,
+                                    plot_singlePanels = FALSE,
+                                    verbose = FALSE,
+                                    rejection.criteria = list(
+                                      recycling.ratio = NA,
+                                      recuperation.rate = NA,
+                                      palaeodose.error = NA)))
   })
 })
