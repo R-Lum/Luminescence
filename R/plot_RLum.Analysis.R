@@ -102,6 +102,7 @@
 #'   abline = list(v = 110)
 #' )
 #'
+#' @aliases plot_RLum.Analysis
 setMethod("plot_RLum", signature = "RLum.Analysis", function(
   object,
   nrows = NULL,

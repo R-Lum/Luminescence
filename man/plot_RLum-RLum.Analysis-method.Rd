@@ -2,6 +2,7 @@
 % Please edit documentation in R/plot_RLum.Analysis.R
 \name{plot_RLum,RLum.Analysis-method}
 \alias{plot_RLum,RLum.Analysis-method}
+\alias{plot_RLum.Analysis}
 \title{Plot function for an \code{RLum.Analysis} S4 class object}
 \usage{
 \S4method{plot_RLum}{RLum.Analysis}(
