@@ -82,6 +82,10 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - The `plot_onePage` argument now defaults to `TRUE` as this turned out
   to be a more meaningful default value than `FALSE`.
 
+- Setting any of the rejection criteria to `NULL` no longer causes a
+  crash, but is equivalent to setting them to `NA`, that is they are
+  calculated but not considered in the rejection status (#1883).
+
 ### `as.data.frame()`
 
 - The function no longer crashes when called on an empty
