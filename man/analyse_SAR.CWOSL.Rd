@@ -95,7 +95,7 @@ dose as reference)
 
 Example: \code{rejection.criteria = list(recycling.ratio = 10)}.
 
-All numerical criteria can be set to \code{NA}, in which case values are
+All numerical criteria can be set to \code{NA} or \code{NULL}, in which case values are
 calculated, but they are not considered, and their corresponding RC.Status
 is always \code{"OK"}. In the "Checks" plot, they are shown with a grey circle
 and only their value is reported (without showing \verb{<= NA} or \verb{>= NA}).
@@ -284,7 +284,7 @@ function does \strong{not} overwrite values preset in \code{IRR_TIME}.
 }
 }
 \section{Function version}{
- 1.0.2
+ 1.0.3
 }
 
 \examples{

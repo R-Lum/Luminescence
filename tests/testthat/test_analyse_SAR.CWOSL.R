@@ -981,6 +981,13 @@ test_that("regression tests", {
                                    background_integral = 150:250,
                                    verbose = FALSE, plot = FALSE),
                  "Error: All points have the same dose, NULL returned")
+
+  ## issue 1883
+  expect_s4_class(analyse_SAR.CWOSL(object, signal_integral = 1:2,
+                                    background_integral = 900:1000,
+                                    verbose = FALSE,
+                                    rejection.criteria = list(testdose.error = NULL)),
+                  "RLum.Results")
 })
 
 test_that("deprecated arguments", {

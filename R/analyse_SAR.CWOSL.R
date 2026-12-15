@@ -167,7 +167,7 @@
 #'
 #' Example: `rejection.criteria = list(recycling.ratio = 10)`.
 #'
-#' All numerical criteria can be set to `NA`, in which case values are
+#' All numerical criteria can be set to `NA` or `NULL`, in which case values are
 #' calculated, but they are not considered, and their corresponding RC.Status
 #' is always `"OK"`. In the "Checks" plot, they are shown with a grey circle
 #' and only their value is reported (without showing `<= NA` or `>= NA`).
@@ -255,7 +255,7 @@
 #'
 #' **The function currently supports only 'OSL', 'IRSL' and 'POSL' data!**
 #'
-#' @section Function version: 1.0.2
+#' @section Function version: 1.0.3
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany) \cr
@@ -632,8 +632,8 @@ analyse_SAR.CWOSL<- function(
       sn_reference = "Natural",
       recuperation_reference = "Natural"
     ),
-    val = rejection.criteria %||% list(),
-    keep.null = TRUE)
+    ## don't allow a value set to NULL to remove a criterion (#1883)
+    lapply(rejection.criteria, function(x) x %||% NA))
 
   consider.uncertainties <- rejection.criteria$consider.uncertainties
   .validate_logical_scalar(consider.uncertainties,
