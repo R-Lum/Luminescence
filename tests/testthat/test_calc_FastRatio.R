@@ -114,14 +114,14 @@ test_that("check functionality", {
   SW({
   ## NA values
   expect_warning(calc_FastRatio(data.frame(1:4, c(1:3, NA))),
-                 "L3 contains more counts (3) than L2 (3)", # TODO(mcol)
+                 "L3 counts (3) should be less than L2 counts (3), check your",
                  fixed = TRUE)
 
   ## RLum.Analysis object
   calc_FastRatio(sar)
 
   expect_warning(calc_FastRatio(get_RLum(TL.Spectrum)),
-                 "L3 contains more counts (566) than L2 (562)",
+                 "L3 counts (565.9) should be less than L2 counts (562.5)",
                  fixed = TRUE)
 
   ## RLum.Results object
@@ -182,6 +182,6 @@ test_that("regression tests", {
 
   ## issue 1808
   expect_warning(calc_FastRatio(iris, verbose = FALSE),
-                 "L3 contains more counts (4) than L2 (3)",
+                 "L3 counts (3.8) should be less than L2 counts (3)",
                  fixed = TRUE)
 })
