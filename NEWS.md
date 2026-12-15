@@ -107,6 +107,9 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - The function no longer crashes when a data frame with more than two
   columns is provided as input object and `plot = TRUE` (#1808).
 
+- The function now emits a clearer warning message when the counts are
+  not decreasing (#1885).
+
 ### `calc_gSGC()`
 
 - The `gSGC.parameters` argument is validated to check that all expected

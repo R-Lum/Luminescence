@@ -316,8 +316,8 @@ calc_FastRatio <- function(object,
 
     # Warn if counts are not in decreasing order
     if (Cts_L3 >= Cts_L2)
-      .throw_warning(sprintf("L3 contains more counts (%.f) than L2 (%.f)",
-                             Cts_L3, Cts_L2))
+      .throw_warning("L3 counts (", round(Cts_L3, 1), ") should be less than ",
+                     "L2 counts (", round(Cts_L2, 1), "), check your data")
 
     ## Fast Ratio
     FR <- (Cts_L1 - Cts_L3) / (Cts_L2 - Cts_L3)
