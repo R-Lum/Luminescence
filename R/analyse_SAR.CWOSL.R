@@ -1157,42 +1157,31 @@ analyse_SAR.CWOSL<- function(
       plot.single.sel <- plot_singlePanels
     }
 
-      ## (1) Plotting TL Curves previous LnLx ----------------------------------------
-      if (1 %in% plot.single.sel) {
+      ## (1-4) Plot the TL and OSL/IRSL curves --------------------------------------
+      curve.panels <- list(
+        list(id = 1, is.TL = TRUE, curve_ids = TL.Curves.ID$Lx, is.Lx = TRUE),
+        list(id = 2, is.TL = FALSE, curve_ids = OSL.Curves.ID$Lx, is.Lx = TRUE),
+        list(id = 3, is.TL = TRUE, curve_ids = TL.Curves.ID$Tx, is.Lx = FALSE),
+        list(id = 4, is.TL = FALSE, curve_ids = OSL.Curves.ID$Tx, is.Lx = FALSE))
+
+      for (panel in curve.panels) {
+        if (!(panel$id %in% plot.single.sel))
+          next
+
         do.call(.plot_Curves,
-                c(curve_args, list(is.TL = TRUE,
-                                   curve_ids = TL.Curves.ID$Lx, is.Lx = TRUE)))
+                c(curve_args, panel[c("is.TL", "curve_ids", "is.Lx")]))
+
+        ## mtext, implemented here, as a plot window has to be called first
+        if (panel$id == 2) {
+          mtext(
+            mtext.outer,
+            side = 4,
+            outer = TRUE,
+            line = -1.7,
+            cex = curve_args$cex,
+            col = "blue")
+        }
       }
-
-      ## (2) Plotting LnLx Curves ----------------------------------------------------
-      if (2 %in% plot.single.sel) {
-        do.call(.plot_Curves,
-                c(curve_args, list(is.TL = FALSE,
-                                   curve_ids = OSL.Curves.ID$Lx, is.Lx = TRUE)))
-
-        ##mtext, implemented here, as a plot window has to be called first
-        mtext(
-          mtext.outer,
-          side = 4,
-          outer = TRUE,
-          line = -1.7,
-          cex = curve_args$cex,
-          col = "blue")
-      }# plot.single.sel
-
-      ## (3) Plotting TL Curves previous TnTx ----------------------------------------
-      if (3 %in% plot.single.sel) {
-        do.call(.plot_Curves,
-                c(curve_args, list(is.TL = TRUE,
-                                   curve_ids = TL.Curves.ID$Tx, is.Lx = FALSE)))
-      }
-
-      ## (4) Plotting TnTx Curves ----------------------------------------------------
-      if (4 %in% plot.single.sel) {
-        do.call(.plot_Curves,
-                c(curve_args, list(is.TL = FALSE,
-                                   curve_ids = OSL.Curves.ID$Tx, is.Lx = FALSE)))
-      }# plot.single.sel
 
       ## (5) Plotting Legend ----------------------------------------
       if (5 %in% plot.single.sel) {
