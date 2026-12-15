@@ -405,14 +405,15 @@ calc_OSLLxTxRatio <- function(
                  "and 'background_integral_Tx' must be provided, or neither")
   }
 
-  any_given <- !is.null(signal_integral_Tx) || !is.null(background_integral_Tx)
-  if (!anyNA(Tx.data) && use_previousBG && any_given) {
+  tx_integrals_given <- !anyNA(Tx.data) && (!is.null(signal_integral_Tx) ||
+                                            !is.null(background_integral_Tx))
+
+  if (tx_integrals_given && use_previousBG) {
     .throw_warning("When 'use_previousBG = TRUE', independent Tx integral ",
                    "limits are not allowed, Lx limits will be used for Tx")
   }
 
-  both_given <- !is.null(signal_integral_Tx) && !is.null(background_integral_Tx)
-  if (!anyNA(Tx.data) && !use_previousBG && both_given) {
+  if (tx_integrals_given && !use_previousBG) {
       signal_integral_Tx <- .validate_integral(signal_integral_Tx, max = len.Tx,
                                                null.ok = TRUE)
       background_integral_Tx <- .validate_integral(background_integral_Tx, na.ok = TRUE,
