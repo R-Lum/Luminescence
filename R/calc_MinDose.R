@@ -432,20 +432,17 @@ calc_MinDose <- function(
   }
 
   ## check if this function is called by calc_MaxDose()
-  if ("invert" %in% names(extraArgs)) {
-    invert <- .validate_logical_scalar(extraArgs$invert, name = "'invert'")
-    if (invert && !log) {
+  invert <- .validate_logical_scalar(extraArgs$invert %||% FALSE,
+                                     name = "'invert'")
+  if (invert && !log) {
       log <- TRUE # overwrite user choice as max dose model currently only supports the logged version
       .throw_warning("The maximum dose model only supports the logged version, ",
                      "'log' reset to TRUE\n")
-    }
-  } else {
-    invert <- FALSE
   }
 
   ## console output
-  verbose <- extraArgs$verbose %||% TRUE
-  .validate_logical_scalar(verbose)
+  verbose <- .validate_logical_scalar(extraArgs$verbose %||% TRUE,
+                                      name = "'verbose'")
 
   ## bootstrap replications
   # first level bootstrap
@@ -468,25 +465,15 @@ calc_MinDose <- function(
   }
 
   # KDE bandwith
-  if ("bs.h" %in% names(extraArgs)) {
-    h <- .validate_positive_scalar(extraArgs$bs.h, name = "'bs.h'")
-  } else {
-    h <- sd(data[, 1]) / sqrt(nrow(data)) * 2
-  }
+  h <- .validate_positive_scalar(extraArgs$bs.h %||% (2 * sd(data[, 1]) / sqrt(nrow(data))),
+                                 name = "'bs.h'")
 
   # standard deviation of sigmab
-  if ("sigmab.sd" %in% names(extraArgs)) {
-    sigmab.sd <- .validate_positive_scalar(extraArgs$sigmab.sd,
+  sigmab.sd <- .validate_positive_scalar(extraArgs$sigmab.sd %||% 0.04,
                                            name = "'sigmab.sd'")
-  } else {
-    sigmab.sd <- 0.04
-  }
 
-  if ("debug" %in% names(extraArgs)) {
-    debug <- .validate_logical_scalar(extraArgs$debug, name = "'debug'")
-  } else {
-    debug <- FALSE
-  }
+  debug <- .validate_logical_scalar(extraArgs$debug %||% FALSE,
+                                    name = "'debug'")
 
   if (cores > 1 && verbose)
     .throw_message("Logical CPU cores detected: ", cores, error = FALSE)
@@ -496,7 +483,7 @@ calc_MinDose <- function(
     nonpos <- data[, 1] <= 0
     if (sum(nonpos) > 0) {
       .throw_warning("De values must be positive with 'log = TRUE', ",
-                     sum(nonpos), " values set to NA")
+                     sum(nonpos), " non-positive values set to NA")
       data[nonpos, 1] <- NA
     }
   }
@@ -724,7 +711,7 @@ calc_MinDose <- function(
     .throw_error("Couldn't find a converging fit for the profile log-likelihood")
 
   ## delete rows where z = -Inf/Inf or NaN
-  for (p in c("gamma", "sigma", "p0", if (par == 4) "mu")) {
+  for (p in which) {
     prof@profile[[p]] <- prof@profile[[p]][is.finite(prof@profile[[p]]$z), ]
   }
 
@@ -829,7 +816,7 @@ calc_MinDose <- function(
     sigmab.bs <- stats::rnorm(N + M, sigmab, sigmab.sd)
 
     ## Draw N+M random indices of size n
-    n <- length(data[, 1])
+    n <- nrow(data)
     indices <- matrix(sample(n, size = n * (N + M), replace = TRUE),
                       nrow = N + M, ncol = n, byrow = TRUE)
 
@@ -955,11 +942,10 @@ calc_MinDose <- function(
                init.values = start, log.output = log.output,
                bs.M = M, bs.N = N, bs.h = h, sigmab.sd = sigmab.sd)
 
-  if (!is.na(summary$mu) && !is.na(summary$de) &&
+  if (isTRUE(summary$de > exp(summary$mu))) {
     ## equivalent to log(summary$de) > summary$mu, but also valid if de < 0
-    summary$de > exp(summary$mu)) {
-      .throw_warning("Gamma is larger than mu, consider running the model ",
-                     "with new boundary values (see details '?calc_MinDose')")
+    .throw_warning("Gamma is larger than mu, consider running the model ",
+                   "with new boundary values (see details '?calc_MinDose')")
   }
 
   ##============================================================================##
@@ -967,34 +953,15 @@ calc_MinDose <- function(
   ##============================================================================##
 
   if (verbose) {
-    cat("\n----------- Meta data -----------\n")
-    print(data.frame(n = length(data[, 1]),
-                       par=par,
-                       sigmab=sigmab,
-                       logged=log,
-                       Lmax = Lmax,
-                       BIC=BIC,
-                       row.names = ""))
-
-    cat(sprintf("\n--- Final parameter estimates%s ---\n",
-                ifelse(bootstrap, " (bootstrap)", "")))
+    conf_print <- round(conf, 2)
     if (log && log.output) {
       res$`log(gamma)` <- log(res$gamma)
       res$`log(sigma)` <- log(res$sigma)
       res$`log(mu)` <- log(res$mu)
-    }
-    print(round(res[, 1:par], 2))
 
-    cat(sprintf("\n------ Confidence intervals%s -----\n",
-                ifelse(bootstrap, " (bootstrap)", "")))
-    conf_print <- conf
-    conf_print <- round(conf_print, 2)
-
-    if (log && log.output) {
       logged.rows <- row.names(conf) != "p0"
       conf_log <- conf
       conf_log[logged.rows, ] <- log(conf_log[logged.rows, ])
-
       conf_log <- round(conf_log, 2)
       conf_log[which(rownames(conf_log) == "p0"), ] <- "-"
       conf_print <- cbind(conf_print, conf_log)
@@ -1006,17 +973,29 @@ calc_MinDose <- function(
                           conf_print)
     }
 
+    cat("\n----------- Meta data -----------\n")
+    print(data.frame(n = nrow(data),
+                     par = par,
+                     sigmab = sigmab,
+                     logged = log,
+                     Lmax = Lmax,
+                     BIC = BIC,
+                     row.names = ""))
+
+    suffix <- ifelse(bootstrap, " (bootstrap)", "")
+    cat(sprintf("\n--- Final parameter estimates%s ---\n", suffix))
+    print(round(res[, 1:par], 2))
+
+    cat(sprintf("\n------ Confidence intervals%s -----\n", suffix))
     print(conf_print)
 
-    cat(sprintf("\n------ De (asymmetric error)%s -----\n",
-                ifelse(bootstrap, " (bootstrap)", "")))
+    cat(sprintf("\n------ De (asymmetric error)%s -----\n", suffix))
     print(round(data.frame(De = summary$de,
                            lower = conf["gamma", 1],
                            upper = conf["gamma", 2],
                            row.names = ""), 2))
 
-    cat(sprintf("\n------ De (symmetric error)%s -----\n",
-                ifelse(bootstrap, " (bootstrap)", "")))
+    cat(sprintf("\n------ De (symmetric error)%s -----\n", suffix))
     print(round(data.frame(De = summary$de,
                            error = gamma_err,
                            row.names = ""), 2))

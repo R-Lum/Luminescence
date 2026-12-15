@@ -55,6 +55,6 @@ test_that("regression tests", {
                                                 De_Err = rnorm(5) + 1),
                               sigmab = 1, log = TRUE, bootstrap = TRUE,
                               bs.M = 10, bs.N = 5, bs.h = 2, plot = FALSE),
-                 "De values must be positive with 'log = TRUE', 1 values set to NA")
+                 "De values must be positive with 'log = TRUE', 1 non-positive values set to NA")
   })
 })
