@@ -30,8 +30,10 @@ parameters set via \code{par()} are inherited.}
 \item{...}{further arguments and graphical parameters that will be passed
 to the specific plot functions. Standard supported parameters are \code{xlim},
 \code{ylim}, \code{zlim}, \code{xlab}, \code{ylab}, \code{main}, \code{mtext}, \code{legend} (\code{TRUE} or \code{FALSE}),
-\code{col}, \code{cex}, \code{axes} (\code{TRUE} or \code{FALSE}), \code{zlim_image} (adjust the z-scale
-over different images), \code{stretch}, \code{digits}, scientific (\code{TRUE} or \code{FALSE}).}
+\code{col}, \code{cex}, \code{axes} (\code{TRUE} or \code{FALSE}), \code{zlim_image} (a vector of length
+2 to set the range of the z-scale over different images), \code{stretch} (\code{"hist"},
+\code{"lin"} or \code{NULL}), \code{digits}, scientific (\code{TRUE} or \code{FALSE}), \code{useRaster}
+(\code{TRUE} or \code{FALSE}).}
 }
 \value{
 Produces a plot.
@@ -54,17 +56,17 @@ a series of images.
 \strong{\code{plot.type = "plot.raster"}}
 
 Uses the standard plot function of R \link[graphics:image]{graphics::image}. If wanted, the image
-is enhanced using the argument \code{stretch}. Possible values are \code{hist}, \code{lin}, and
-\code{NULL}. The latter does nothing. The argument \code{useRaster = TRUE} is used by default, but
-can be set to \code{FALSE}.
+is enhanced using the argument \code{stretch} (possible values are \code{"hist"} and
+\code{"lin"}, or \code{NULL} to do nothing). The argument \code{useRaster = TRUE} is used
+by default, but can be set to \code{FALSE}.
 
 \strong{\code{plot.type = "contour"}}
 
-This uses the function \link[graphics:contour]{graphics::contour}
+This uses the function \link[graphics:contour]{graphics::contour}.
 }
 
 \section{Function version}{
- 0.3.0
+ 0.3.1
 }
 
 \examples{

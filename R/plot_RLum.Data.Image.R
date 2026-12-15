@@ -10,13 +10,13 @@
 #' **`plot.type = "plot.raster"`**
 #'
 #' Uses the standard plot function of R [graphics::image]. If wanted, the image
-#' is enhanced using the argument `stretch`. Possible values are `hist`, `lin`, and
-#' `NULL`. The latter does nothing. The argument `useRaster = TRUE` is used by default, but
-#' can be set to `FALSE`.
+#' is enhanced using the argument `stretch` (possible values are `"hist"` and
+#' `"lin"`, or `NULL` to do nothing). The argument `useRaster = TRUE` is used
+#' by default, but can be set to `FALSE`.
 #'
 #' **`plot.type = "contour"`**
 #'
-#' This uses the function [graphics::contour]
+#' This uses the function [graphics::contour].
 #'
 #' @param object [Luminescence::RLum.Data.Image-class] (**required**):
 #' S4 object of class [Luminescence::RLum.Data.Image-class].
@@ -35,8 +35,10 @@
 #' @param ... further arguments and graphical parameters that will be passed
 #' to the specific plot functions. Standard supported parameters are `xlim`,
 #' `ylim`, `zlim`, `xlab`, `ylab`, `main`, `mtext`, `legend` (`TRUE` or `FALSE`),
-#' `col`, `cex`, `axes` (`TRUE` or `FALSE`), `zlim_image` (adjust the z-scale
-#' over different images), `stretch`, `digits`, scientific (`TRUE` or `FALSE`).
+#' `col`, `cex`, `axes` (`TRUE` or `FALSE`), `zlim_image` (a vector of length
+#' 2 to set the range of the z-scale over different images), `stretch` (`"hist"`,
+#' `"lin"` or `NULL`), `digits`, scientific (`TRUE` or `FALSE`), `useRaster`
+#' (`TRUE` or `FALSE`).
 #'
 #' @return
 #' Produces a plot.
@@ -48,7 +50,7 @@
 #' always desirable; use `zlim_image` to maintain a particular value range over
 #' a series of images.
 #'
-#' @section Function version: 0.3.0
+#' @section Function version: 0.3.1
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -143,6 +145,10 @@ plot_settings <- modifyList(x = list(
     digits = 1,
     scientific = TRUE
   ), val = list(...), keep.null = TRUE)
+  .validate_class(plot_settings$zlim_image, c("numeric", "integer"),
+                  length = 2, null.ok = TRUE, name = "'zlim_image'")
+  .validate_args(plot_settings$stretch, c("hist", "lin"), null.ok = TRUE,
+                 name = "'stretch'")
 
   ## set frames
   if(!is.null(frames)) {

@@ -9,6 +9,10 @@ test_that("input validation", {
   expect_error(plot_RLum(image, plot.type = "error"),
                "[plot_RLum.Data.Image()] 'plot.type' should be one of 'plot.raster'",
                fixed = TRUE)
+  expect_error(plot_RLum(image, zlim_image = 1:20),
+               "'zlim_image' should be of class 'numeric', 'integer' or NULL and have length 2")
+  expect_error(plot_RLum(image, stretch = NA),
+               "'stretch' should be one of 'hist', 'lin' or NULL")
 })
 
 test_that("test functionality", {
