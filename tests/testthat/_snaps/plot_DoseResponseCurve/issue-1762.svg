@@ -25,9 +25,9 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpNDMuMjB8NzA1LjYwfDQzLjIwfDUxOC40MA==)'>
-<circle cx='359.80' cy='291.28' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
-<circle cx='213.77' cy='396.04' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
-<circle cx='505.83' cy='186.51' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
+<circle cx='359.80' cy='286.17' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
+<circle cx='213.77' cy='393.48' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
+<circle cx='505.83' cy='178.85' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
 <line x1='67.73' y1='518.40' x2='651.86' y2='518.40' style='stroke-width: 0.75;' />
@@ -41,29 +41,29 @@
 <text x='359.80' y='540.00' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>2</text>
 <text x='505.83' y='540.00' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>3</text>
 <text x='651.86' y='540.00' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>4</text>
-<line x1='43.20' y1='500.80' x2='43.20' y2='81.75' style='stroke-width: 0.75;' />
+<line x1='43.20' y1='500.80' x2='43.20' y2='71.53' style='stroke-width: 0.75;' />
 <line x1='43.20' y1='500.80' x2='37.44' y2='500.80' style='stroke-width: 0.75;' />
-<line x1='43.20' y1='396.04' x2='37.44' y2='396.04' style='stroke-width: 0.75;' />
-<line x1='43.20' y1='291.28' x2='37.44' y2='291.28' style='stroke-width: 0.75;' />
-<line x1='43.20' y1='186.51' x2='37.44' y2='186.51' style='stroke-width: 0.75;' />
-<line x1='43.20' y1='81.75' x2='37.44' y2='81.75' style='stroke-width: 0.75;' />
+<line x1='43.20' y1='393.48' x2='37.44' y2='393.48' style='stroke-width: 0.75;' />
+<line x1='43.20' y1='286.17' x2='37.44' y2='286.17' style='stroke-width: 0.75;' />
+<line x1='43.20' y1='178.85' x2='37.44' y2='178.85' style='stroke-width: 0.75;' />
+<line x1='43.20' y1='71.53' x2='37.44' y2='71.53' style='stroke-width: 0.75;' />
 <text transform='translate(30.24,500.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text transform='translate(30.24,396.04) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text transform='translate(30.24,291.28) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text transform='translate(30.24,186.51) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>3</text>
-<text transform='translate(30.24,81.75) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text transform='translate(30.24,393.48) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text transform='translate(30.24,286.17) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text transform='translate(30.24,178.85) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text transform='translate(30.24,71.53) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>4</text>
 <polygon points='43.20,518.40 705.60,518.40 705.60,43.20 43.20,43.20 ' style='stroke-width: 0.75; fill: none;' />
 <text x='374.40' y='558.72' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='44.03px' lengthAdjust='spacingAndGlyphs'>Dose [s]</text>
 <text transform='translate(11.52,280.80) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: sans;' textLength='107.42px' lengthAdjust='spacingAndGlyphs'>Luminescence [a.u.]</text>
 <text x='374.40' y='26.56' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: sans;' textLength='136.90px' lengthAdjust='spacingAndGlyphs'>Dose-response curve</text>
 </g>
 <g clip-path='url(#cpNDMuMjB8NzA1LjYwfDQzLjIwfDUxOC40MA==)'>
-<polyline points='43.20,518.40 49.89,513.60 56.58,508.80 63.27,504.00 67.73,500.80 69.96,499.20 76.65,494.40 83.35,489.60 90.04,484.80 96.73,480.00 103.42,475.20 110.11,470.40 116.80,465.60 123.49,460.80 130.18,456.00 136.87,451.20 143.56,446.40 150.25,441.60 156.95,436.80 163.64,432.00 170.33,427.20 177.02,422.40 183.71,417.60 190.40,412.80 197.09,408.00 203.78,403.20 210.47,398.40 217.16,393.60 223.85,388.80 230.55,384.00 237.24,379.20 243.93,374.40 250.62,369.60 257.31,364.80 264.00,360.00 270.69,355.20 277.38,350.40 284.07,345.60 290.76,340.80 297.45,336.00 304.15,331.20 310.84,326.40 317.53,321.60 324.22,316.80 330.91,312.00 337.60,307.20 344.29,302.40 350.98,297.60 357.67,292.80 364.36,288.00 371.05,283.20 377.75,278.40 384.44,273.60 391.13,268.80 397.82,264.00 404.51,259.20 411.20,254.40 417.89,249.60 424.58,244.80 431.27,240.00 437.96,235.20 444.65,230.40 451.35,225.60 458.04,220.80 464.73,216.00 471.42,211.20 478.11,206.40 484.80,201.60 491.49,196.80 498.18,192.00 504.87,187.20 511.56,182.40 518.25,177.60 524.95,172.80 531.64,168.00 538.33,163.20 545.02,158.40 551.71,153.60 558.40,148.80 565.09,144.00 571.78,139.20 578.47,134.40 585.16,129.60 591.85,124.80 598.55,120.00 605.24,115.20 611.93,110.40 618.62,105.60 625.31,100.80 632.00,96.00 638.69,91.20 645.38,86.40 652.07,81.60 658.76,76.80 665.45,72.00 672.15,67.20 678.84,62.40 685.53,57.60 692.22,52.80 698.91,48.00 705.60,43.20 ' style='stroke-width: 0.75;' />
-<line x1='67.73' y1='616.04' x2='67.73' y2='385.56' style='stroke-width: 0.75;' />
-<line x1='67.73' y1='595.09' x2='67.73' y2='406.51' style='stroke-width: 0.75;' />
-<line x1='359.80' y1='396.04' x2='359.80' y2='186.51' style='stroke-width: 0.75;' />
-<line x1='213.77' y1='511.28' x2='213.77' y2='280.80' style='stroke-width: 0.75;' />
-<line x1='505.83' y1='312.23' x2='505.83' y2='60.80' style='stroke-width: 0.75;' />
+<polyline points='43.20,518.83 49.89,513.91 56.58,509.00 63.27,504.08 67.73,500.80 69.96,499.16 76.65,494.24 83.35,489.33 90.04,484.41 96.73,479.49 103.42,474.58 110.11,469.66 116.80,464.74 123.49,459.82 130.18,454.91 136.87,449.99 143.56,445.07 150.25,440.16 156.95,435.24 163.64,430.32 170.33,425.40 177.02,420.49 183.71,415.57 190.40,410.65 197.09,405.74 203.78,400.82 210.47,395.90 217.16,390.99 223.85,386.07 230.55,381.15 237.24,376.23 243.93,371.32 250.62,366.40 257.31,361.48 264.00,356.57 270.69,351.65 277.38,346.73 284.07,341.81 290.76,336.90 297.45,331.98 304.15,327.06 310.84,322.15 317.53,317.23 324.22,312.31 330.91,307.40 337.60,302.48 344.29,297.56 350.98,292.64 357.67,287.73 364.36,282.81 371.05,277.89 377.75,272.98 384.44,268.06 391.13,263.14 397.82,258.22 404.51,253.31 411.20,248.39 417.89,243.47 424.58,238.56 431.27,233.64 437.96,228.72 444.65,223.80 451.35,218.89 458.04,213.97 464.73,209.05 471.42,204.14 478.11,199.22 484.80,194.30 491.49,189.39 498.18,184.47 504.87,179.55 511.56,174.63 518.25,169.72 524.95,164.80 531.64,159.88 538.33,154.97 545.02,150.05 551.71,145.13 558.40,140.21 565.09,135.30 571.78,130.38 578.47,125.46 585.16,120.55 591.85,115.63 598.55,110.71 605.24,105.80 611.93,100.88 618.62,95.96 625.31,91.04 632.00,86.13 638.69,81.21 645.38,76.29 652.07,71.38 658.76,66.46 665.45,61.54 672.15,56.62 678.84,51.71 685.53,46.79 692.22,41.87 698.91,36.96 705.60,32.04 ' style='stroke-width: 0.75;' />
+<line x1='67.73' y1='618.85' x2='67.73' y2='382.75' style='stroke-width: 0.75;' />
+<line x1='67.73' y1='597.39' x2='67.73' y2='404.21' style='stroke-width: 0.75;' />
+<line x1='359.80' y1='393.48' x2='359.80' y2='178.85' style='stroke-width: 0.75;' />
+<line x1='213.77' y1='511.53' x2='213.77' y2='275.43' style='stroke-width: 0.75;' />
+<line x1='505.83' y1='307.63' x2='505.83' y2='50.07' style='stroke-width: 0.75;' />
 <polygon points='67.73,495.76 72.10,503.32 63.37,503.32 ' style='stroke-width: 0.75; fill: none;' />
 <circle cx='67.73' cy='500.80' r='2.70' style='stroke-width: 0.75; fill: #000000;' />
 </g>
