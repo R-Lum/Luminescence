@@ -104,7 +104,7 @@ test_that("graphical snapshot tests", {
                                                         fit.method = "LIN"),
                                   plot_extended = FALSE))
 
-  ## natural much larger than highest dose
+  ## computed De much larger than largest regenerated dose
   df <- data.frame(Dose = seq(0, 90, by = 10),
                    LxTx = c(6.6, 1.5, 2, 3, 3.5, 4, 4.6, 5, 5.2, 5.5),
                    LxTx.Err = rep(0.01, 10))
