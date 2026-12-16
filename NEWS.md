@@ -239,6 +239,9 @@ can be accessed via the new `bin_RLum()` generic (#1782):
   so it will no longer be clipped when the De greatly exceeds the
   largest regenerated dose (#1887).
 
+- The computation of the y-axis limit now tries harder not to clip the
+  error bars (#1890).
+
 ### `plot_DRTResults()`
 
 - When `preheat` values were provided in combination with
