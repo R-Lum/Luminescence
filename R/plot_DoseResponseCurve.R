@@ -153,7 +153,7 @@ plot_DoseResponseCurve <- function(
   ## Graphical arguments ----------------------------------------------------
   ymin <- ifelse(extrapolation || fit.args$fit.force_through_origin, -max(y.Error), 0)
   ymax <- max(xy$y + min(max(xy$y) * 0.2, 1.5),
-              xy$y + sort(y.Error, decreasing = TRUE)[2])
+              xy$y + sort(y.Error, decreasing = TRUE)[2]) # issue 1890
   ylim <- c(ymin, ymax)
 
   dose.max <- max(c(xy$x, De), na.rm = TRUE)
