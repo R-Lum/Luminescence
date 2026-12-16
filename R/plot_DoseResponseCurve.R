@@ -193,6 +193,7 @@ plot_DoseResponseCurve <- function(
   )
   .validate_class(plot_settings$log, "character", length = 1, name = "'log'")
   plot_settings$log <- gsub("[^xy]", "", plot_settings$log)
+  density_polygon <- isTRUE(plot_settings$density_polygon[1])
 
   if (plot_settings$log != "") {
     if (extrapolation) {
@@ -285,7 +286,7 @@ plot_DoseResponseCurve <- function(
 
     ## natural value
     if (interpolation) {
-      if(!plot_settings$density_polygon[1]) {
+      if (!density_polygon) {
         points(
           x = sample[1, 1:2],
           col = 2,
@@ -336,8 +337,7 @@ plot_DoseResponseCurve <- function(
           bg = col[2],
           cex = plot_settings$pt.cex * 1.1)
       }, silent = TRUE)
-      if (plot_settings$density_polygon[1] & length(x.natural) > 1 &&
-          !all(is.na(x.natural))) {
+      if (density_polygon && length(x.natural) > 1) {
           ##calculate density De.MC
           density_De <- stats::density(x.natural, na.rm = TRUE)
 
@@ -452,7 +452,7 @@ plot_DoseResponseCurve <- function(
             freq = FALSE,
             border = "white",
             axes = FALSE,
-            sub = paste0("valid fits = ", length(stats::na.exclude(x.natural)),
+            sub = paste0("valid fits = ", length(x.natural),
                          "/", fit.args$n.MC),
             cex.sub = 0.8,
             cex.lab = 0.8,
