@@ -35,7 +35,7 @@
 #' exactly once according to its type (dose point, dose point 0 or dose point
 #' repeated).
 #'
-#' @section Function version: 1.0.13
+#' @section Function version: 1.0.14
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
@@ -155,8 +155,9 @@ plot_DoseResponseCurve <- function(
   ymax <- max(xy$y) + if (max(xy$y) * 0.1 > 1.5) 1.5 else max(xy$y) * 0.2
   ylim <- c(ymin, ymax)
 
+  dose.max <- max(c(xy$x, De), na.rm = TRUE)
   xmin <- if (!is.na(De)) min(De * 2, 0) else -min(xy$x) * 2
-  xmax <- max(xy$x) + if (max(xy$x) * 0.4 > 50) 50 else max(xy$x) * 0.4
+  xmax <- dose.max + min(dose.max * 0.4, 50)
   xlim <- c(ifelse(extrapolation, xmin, 0), xmax)
 
   ## set plot settings

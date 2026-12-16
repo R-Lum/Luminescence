@@ -228,6 +228,10 @@ regenerated dose points (#1766).
 * The function better validates the `log` argument, and silently ignores any
 values other that `"x"` and `"y"` (#1844).
 
+* The computation of the x-axis limits now includes the calculated De, so it
+will no longer be clipped when the De greatly exceeds the largest regenerated
+dose (#1887).
+
 ### `plot_DRTResults()`
 
 * When `preheat` values were provided in combination with `boxplot = TRUE`,
