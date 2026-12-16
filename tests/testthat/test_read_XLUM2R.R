@@ -123,7 +123,6 @@ test_that("snapshot tests", {
   expect_snapshot_RLum(read_XLUM2R(test_path("_data/xlum-tests/image_2.xlum"),
                                    verbose = FALSE))
   expect_snapshot_RLum(read_XLUM2R(test_path("_data/xlum-tests/spectrum_1.xlum"),
-                                   verify = FALSE, # TODO(mcol): https://github.com/R-Lum/xlum_specification/issues/10
                                    verbose = FALSE))
   expect_snapshot_RLum(read_XLUM2R(test_path("_data/xlum-tests/risoe_1.xlum"),
                                    verbose = FALSE))
