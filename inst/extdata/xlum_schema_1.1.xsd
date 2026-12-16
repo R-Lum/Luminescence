@@ -3,6 +3,7 @@
   xmlns:xlum="http://xlum.r-luminescence.org"
   attributeFormDefault="unqualified"
   elementFormDefault="qualified"
+  version="1.1"
   xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:element name="curve">
     <xs:complexType>
@@ -24,7 +25,7 @@
             <xs:simpleType>
               <xs:list>
                 <xs:simpleType>
-                  <xs:restriction base="xs:unsignedInt">
+                  <xs:restriction base="xs:double">
                     <xs:minInclusive value="0"/>
                   </xs:restriction>
                 </xs:simpleType>
@@ -35,7 +36,7 @@
             <xs:simpleType>
               <xs:list>
                 <xs:simpleType>
-                  <xs:restriction base="xs:unsignedInt">
+                  <xs:restriction base="xs:double">
                     <xs:minInclusive value="0"/>
                   </xs:restriction>
                 </xs:simpleType>
@@ -64,8 +65,9 @@
           <xs:attribute type="xs:string" name="detectionWindow" use="optional"/>
           <xs:attribute type="xs:string" name="filter" use="optional"/>
           <xs:attribute type="xs:string" name="comment" use="optional"/>
-          <xs:attribute type="xs:string" name="state" use="required"/>
-          <xs:attribute type="xs:token" name="parentID" use="required"/>
+          <xs:attribute type="xs:string" name="state" use="optional"/>
+          <xs:attribute type="xs:token" name="parentID" use="optional"/>
+          <xs:attribute type="xs:unsignedInt" name="pulseID" use="optional"/>
         </xs:extension>
       </xs:simpleContent>
     </xs:complexType>
@@ -82,8 +84,6 @@
             <xs:enumeration value="irradiation"/>
             <xs:enumeration value="atmosphereExchange"/>
             <xs:enumeration value="heating"/>
-            <xs:enumeration value="spectrometer"/>
-            <xs:enumeration value="camera"/>
             <xs:enumeration value="TL"/>
             <xs:enumeration value="ITL"/>
             <xs:enumeration value="IRSL"/>
@@ -93,6 +93,7 @@
             <xs:enumeration value="IR-RF"/>
             <xs:enumeration value="IR-PL"/>
             <xs:enumeration value="OSL"/>
+            <xs:enumeration value="BSL"/>
             <xs:enumeration value="GSL"/>
             <xs:enumeration value="VSL"/>
             <xs:enumeration value="YSL"/>
@@ -105,7 +106,6 @@
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
-      <xs:attribute type="xs:string" name="comment" use="required"/>
       <xs:attribute name="sequenceStepNumber">
         <xs:simpleType>
           <xs:restriction base="xs:unsignedInt">
@@ -129,8 +129,51 @@
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
-      <xs:attribute type="xs:string" name="state"/>
-      <xs:attribute type="xs:token" name="parentID"/>
+      <xs:attribute name="roiBox" use="optional">
+        <xs:simpleType>
+          <xs:restriction>
+            <xs:simpleType>
+              <xs:list itemType="xs:positiveInteger"/>
+            </xs:simpleType>
+            <xs:length value="4"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="roiMask" use="optional">
+        <xs:simpleType>
+          <xs:restriction>
+            <xs:simpleType>
+              <xs:list>
+                <xs:simpleType>
+                  <xs:restriction base="xs:integer">
+                    <xs:enumeration value="0"/>
+                    <xs:enumeration value="1"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:list>
+            </xs:simpleType>
+            <xs:minLength value="1"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="roiShape" use="optional">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="rectangle"/>
+            <xs:enumeration value="circle"/>
+            <xs:enumeration value="custom"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute type="xs:string" name="comment" use="optional"/>
+      <xs:attribute type="xs:string" name="state" use="optional"/>
+      <xs:attribute type="xs:token" name="parentID" use="optional"/>
+      <xs:attribute type="xs:double" name="onTime" use="optional"/>
+      <xs:attribute type="xs:double" name="offTime" use="optional"/>
+      <xs:attribute type="xs:unsignedInt" name="nPulses" use="optional"/>
+      <xs:attribute type="xs:unsignedInt" name="summations" use="optional"/>
+      <xs:attribute type="xs:unsignedInt" name="channelsPerPulse" use="optional"/>
+      <xs:attribute type="xs:unsignedInt" name="countsNormalised" use="optional"/>
     </xs:complexType>
   </xs:element>
   <xs:element name="sequence">
@@ -145,9 +188,9 @@
       <xs:attribute type="xs:string" name="readerName" use="required"/>
       <xs:attribute type="xs:string" name="readerSN" use="required"/>
       <xs:attribute type="xs:string" name="readerFW" use="required"/>
-      <xs:attribute type="xs:string" name="comment" use="required"/>
-      <xs:attribute type="xs:string" name="state" use="required"/>
-      <xs:attribute type="xs:token" name="parentID" use="required"/>
+      <xs:attribute type="xs:string" name="comment" use="optional"/>
+      <xs:attribute type="xs:string" name="state" use="optional"/>
+      <xs:attribute type="xs:token" name="parentID" use="optional"/>
     </xs:complexType>
   </xs:element>
   <xs:element name="sample">
@@ -182,9 +225,9 @@
         </xs:simpleType>
       </xs:attribute>
       <xs:attribute type="xs:anyURI" name="doi" use="required"/>
-      <xs:attribute type="xs:string" name="comment" use="required"/>
-      <xs:attribute type="xs:string" name="state" use="required"/>
-      <xs:attribute type="xs:token" name="parentID" use="required"/>
+      <xs:attribute type="xs:string" name="comment" use="optional"/>
+      <xs:attribute type="xs:string" name="state" use="optional"/>
+      <xs:attribute type="xs:token" name="parentID" use="optional"/>
     </xs:complexType>
   </xs:element>
   <xs:element name="xlum">
@@ -202,7 +245,7 @@
       <xs:attribute name="formatVersion" use="required">
         <xs:simpleType>
           <xs:restriction base="xs:decimal">
-            <xs:minInclusive value="0"/>
+            <xs:minInclusive value="1"/>
           </xs:restriction>
         </xs:simpleType>
       </xs:attribute>
@@ -211,7 +254,13 @@
       <xs:attribute name="license" use="required">
         <xs:simpleType>
           <xs:restriction base="xs:string">
-            <xs:enumeration value="CC BY 4.0"/>
+            <xs:enumeration value="CC BY"/>
+            <xs:enumeration value="CC BY-SA"/>
+            <xs:enumeration value="CC BY-NC"/>
+            <xs:enumeration value="CC BY-NC-SA"/>
+            <xs:enumeration value="CC BY-ND"/>
+            <xs:enumeration value="CC BY-NC-ND"/>
+            <xs:enumeration value="CC0"/>
             <xs:enumeration value="Copyright"/>
           </xs:restriction>
         </xs:simpleType>
