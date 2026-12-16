@@ -103,6 +103,15 @@ test_that("graphical snapshot tests", {
                                   fit_DoseResponseCurve(df, mode = "alternate",
                                                         fit.method = "LIN"),
                                   plot_extended = FALSE))
+
+  ## natural much larger than highest dose
+  df <- data.frame(Dose = seq(0, 90, by = 10),
+                   LxTx = c(6.6, 1.5, 2, 3, 3.5, 4, 4.6, 5, 5.2, 5.5),
+                   LxTx.Err = rep(0.01, 10))
+  vdiffr::expect_doppelganger("issue 1887",
+                              plot_DoseResponseCurve(
+                                  fit_DoseResponseCurve(df, n.mc = 10),
+                                  plot_extended = FALSE))
   })
 
   ## graphical snapshots that also check numerical correctness
