@@ -232,6 +232,9 @@ values other that `"x"` and `"y"` (#1844).
 will no longer be clipped when the De greatly exceeds the largest regenerated
 dose (#1887).
 
+* The computation of the y-axis limit now includes the largest plotted error
+bar, so error bars are no longer clipped (#1890).
+
 ### `plot_DRTResults()`
 
 * When `preheat` values were provided in combination with `boxplot = TRUE`,
