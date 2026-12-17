@@ -55,8 +55,9 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 
 ### `analyse_FadingMeasurement()`
 
-- The upper bound returned in the `T_0.5` data frame is now correct,
-  instead of being a copy of the lower bound (#1892).
+- The upper bound returned in the `T_0.5_PREDICTED.UPPER` column of the
+  `fading_results` data frame is now correct, instead of being a copy of
+  the lower bound (#1892).
 
 ### `analyse_IRSAR.RF()`
 
