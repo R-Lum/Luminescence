@@ -59,6 +59,10 @@ can be accessed via the new `bin_RLum()` generic (#1782):
   `fading_results` data frame is now correct, instead of being a copy of
   the lower bound (#1892).
 
+- The function no longer crashes when the time since irradiation column
+  contains a 0, but fails gracefully returning `NA` values in the result
+  data frame (#1894).
+
 ### `analyse_IRSAR.RF()`
 
 - Swap fitting using `nls()` and the `port` algorithm with
