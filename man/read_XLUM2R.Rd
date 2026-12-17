@@ -69,7 +69,12 @@ This function is in alpha status.
 file <- system.file("extdata/XLUM_file.xlum", package = "Luminescence")
 xlum <- read_XLUM2R(file)
 
+} 
+
+\section{How to cite}{
+Colombo, M., 2026. read_XLUM2R(): Import XLUM files into R. Function version 0.1.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 }
+
 \references{
 Kreutzer, S., Grehl, S., Höhne, M., Simmank, O., Dornich, K., Adamiec, G.,
 Burow, C., Roberts, H. M., Duller, G. A. T., 2023.
@@ -83,5 +88,5 @@ XLUM format specification, \url{https://r-lum.github.io/xlum_specification/speci
 }
 \author{
 Marco Colombo, Institute of Geography, Heidelberg University (Germany)\cr
-}
+, RLum Developer Team}
 \keyword{IO}

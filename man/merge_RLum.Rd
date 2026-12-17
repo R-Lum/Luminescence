@@ -187,5 +187,10 @@ res.merged <- merge_RLum(list(res, res))
 \author{
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
 Marco Colombo, Institute of Geography, Heidelberg University (Germany)\cr
+, RLum Developer Team} 
+
+\section{How to cite}{
+Kreutzer, S., Colombo, M., 2026. merge_RLum(): Merge RLum-class objects. Function version 0.3.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 }
+
 \keyword{utilities}

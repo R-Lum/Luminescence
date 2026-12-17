@@ -32,5 +32,10 @@ objects and lists is provided by the \code{xlum} package.
 }
 \author{
 Marco Colombo, Institute of Geography, Heidelberg University (Germany)\cr
+, RLum Developer Team} 
+
+\section{How to cite}{
+Colombo, M., 2026. write_RLum2XLUM(): Write an object into XLUM format. Function version 0.1.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 }
+
 \keyword{IO}

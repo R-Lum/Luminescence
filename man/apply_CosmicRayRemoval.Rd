@@ -120,7 +120,12 @@ dataset (see example).
 ## your.spectrum <- apply_CosmicRayRemoval(your.spectrum, method = "Pych")
 ## your.spectrum <- apply_CosmicRayRemoval(your.spectrum, method = "smooth")
 
+} 
+
+\section{How to cite}{
+Kreutzer, S., 2026. apply_CosmicRayRemoval(): Cosmic-ray removal and spectrum smoothing for RLum.Data.Spectrum objects. Function version 0.4.1. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 }
+
 \references{
 Pych, W., 2004. A Fast Algorithm for Cosmic-Ray Removal from
 Single Images. The Astronomical Society of the Pacific 116 (816), 148-153.
@@ -132,5 +137,5 @@ Single Images. The Astronomical Society of the Pacific 116 (816), 148-153.
 }
 \author{
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
-}
+, RLum Developer Team}
 \keyword{manip}
