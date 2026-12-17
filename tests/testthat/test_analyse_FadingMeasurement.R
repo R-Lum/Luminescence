@@ -304,6 +304,16 @@ test_that("regression tests", {
   expect_warning(expect_error(analyse_FadingMeasurement(input),
                               "No valid records in 'object' left"),
                  "53 unsupported records removed")
+
+  ## issue 1894
+  df <- data.frame(LxTx = c(1.0, 0.8, 0.4),
+                   LxTxError = c(0.01, 0.01, 0.01),
+                   timeSinceIrr = c(0, 1000, 5000))
+  expect_s4_class(res <- analyse_FadingMeasurement(df, n.MC = 10, plot = FALSE,
+                                                   verbose = FALSE),
+                  "RLum.Results")
+  res@data$fading_results$UID <- NULL
+  expect_true(all(is.na(res$fading_results)))
 })
 
 test_that("graphical snapshot tests", {

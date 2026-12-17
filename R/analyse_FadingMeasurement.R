@@ -153,7 +153,7 @@
 #' `call` \tab `call` \tab the original function call\cr
 #' }
 #'
-#' @section Function version: 0.1.28
+#' @section Function version: 0.1.29
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
@@ -615,19 +615,12 @@ analyse_FadingMeasurement <- function(
   names(g_value_2days) <- c("G_VALUE_2DAYS", "G_VALUE_2DAYS.ERROR")
 
   # Approximation -------------------------------------------------------------------------------
-  T_0.5.interpolated <- try(stats::approx(x = LxTx_table[["LxTx_NORM"]],
-                               y = LxTx_table[["TIMESINCEIRR_NORM"]],
-                               ties = mean,
-                               xout = 0.5), silent = TRUE)
+  T_0.5 <- tryCatch({
+    interpolated <- stats::approx(x = LxTx_table[["LxTx_NORM"]],
+                  y = LxTx_table[["TIMESINCEIRR_NORM"]],
+                  ties = mean,
+                  xout = 0.5)
 
-  if(inherits(T_0.5.interpolated, 'try-error')){
-    T_0.5 <- data.frame(
-        T_0.5_INTERPOLATED = NA,
-        T_0.5_PREDICTED = NA,
-        T_0.5_PREDICTED.LOWER = NA,
-        T_0.5_PREDICTED.UPPER = NA
-    )
-  }else{
     ## if the number of observations is less than 3, the number of residual
     ## degrees of freedom is 0, and we would get this warning when computing
     ## the prediction interval:
@@ -636,13 +629,19 @@ analyse_FadingMeasurement <- function(
     T_0.5.predict <- suppressWarnings(
         stats::predict.lm(fit_predict, newdata = data.frame(x = 0.5),
                           interval = "predict"))
-    T_0.5 <- data.frame(
-        T_0.5_INTERPOLATED = T_0.5.interpolated$y,
+    data.frame(
+        T_0.5_INTERPOLATED = interpolated$y,
         T_0.5_PREDICTED = (10 ^ T_0.5.predict[, 1]) * tc,
         T_0.5_PREDICTED.LOWER = (10 ^ T_0.5.predict[, 2]) * tc,
         T_0.5_PREDICTED.UPPER = (10 ^ T_0.5.predict[, 3]) * tc
+    )}, error = function(e) {
+      data.frame(
+        T_0.5_INTERPOLATED = NA,
+        T_0.5_PREDICTED = NA,
+        T_0.5_PREDICTED.LOWER = NA,
+        T_0.5_PREDICTED.UPPER = NA
     )
-  }
+  })
 
   ## Plotting ---------------------------------------------------------------
   if(plot) {
