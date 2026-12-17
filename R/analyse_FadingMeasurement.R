@@ -616,10 +616,10 @@ analyse_FadingMeasurement <- function(
 
   # Approximation -------------------------------------------------------------------------------
   T_0.5 <- tryCatch({
-    interpolated <- stats::approx(x = LxTx_table[["LxTx_NORM"]],
-                  y = LxTx_table[["TIMESINCEIRR_NORM"]],
-                  ties = mean,
-                  xout = 0.5)
+    interp0.5 <- stats::approx(x = LxTx_table[["LxTx_NORM"]],
+                               y = LxTx_table[["TIMESINCEIRR_NORM"]],
+                               ties = mean,
+                               xout = 0.5)
 
     ## if the number of observations is less than 3, the number of residual
     ## degrees of freedom is 0, and we would get this warning when computing
@@ -630,7 +630,7 @@ analyse_FadingMeasurement <- function(
         stats::predict.lm(fit_predict, newdata = data.frame(x = 0.5),
                           interval = "predict"))
     data.frame(
-        T_0.5_INTERPOLATED = interpolated$y,
+        T_0.5_INTERPOLATED = interp0.5$y,
         T_0.5_PREDICTED = (10 ^ T_0.5.predict[, 1]) * tc,
         T_0.5_PREDICTED.LOWER = (10 ^ T_0.5.predict[, 2]) * tc,
         T_0.5_PREDICTED.UPPER = (10 ^ T_0.5.predict[, 3]) * tc
