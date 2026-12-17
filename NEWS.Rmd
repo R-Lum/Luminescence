@@ -57,6 +57,11 @@ future release of the `xlum` package (#1828).
 
 ## Bugfixes and changes
 
+### `analyse_FadingMeasurement()`
+
+* The upper bound returned in the `T_0.5` data frame is now correct, instead
+of being a copy of the lower bound (#1892).
+
 ### `analyse_IRSAR.RF()`
 
 * Swap fitting using `nls()` and the `port` algorithm with `minpack.lm::nlsLM()` 

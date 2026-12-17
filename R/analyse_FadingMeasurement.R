@@ -640,7 +640,7 @@ analyse_FadingMeasurement <- function(
         T_0.5_INTERPOLATED = T_0.5.interpolated$y,
         T_0.5_PREDICTED = (10 ^ T_0.5.predict[, 1]) * tc,
         T_0.5_PREDICTED.LOWER = (10 ^ T_0.5.predict[, 2]) * tc,
-        T_0.5_PREDICTED.UPPER = (10 ^ T_0.5.predict[, 2]) * tc
+        T_0.5_PREDICTED.UPPER = (10 ^ T_0.5.predict[, 3]) * tc
     )
   }
 
