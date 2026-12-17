@@ -286,6 +286,14 @@ plot_DoseResponseCurve <- function(
     ## y-error bar
     graphics::segments(xy$x, xy$y - y.Error, xy$x, xy$y + y.Error)
 
+    ## repeated points
+    idx.rep <- which(duplicated(xy[, 1]))
+    points(
+        x = xy[idx.rep, 1],
+        y = xy[idx.rep, 2],
+        cex = plot_settings$pt.cex * 1.2,
+        pch = plot_settings$reg_points_pch[3])
+
     ## natural value
     if (interpolation) {
       if (!density_polygon) {
@@ -297,26 +305,8 @@ plot_DoseResponseCurve <- function(
         graphics::segments(sample[1, 1], natural.LxTx - natural.LxTx.Error,
                            sample[1, 1], natural.LxTx + natural.LxTx.Error, col = col[2])
       }
-    } else if (extrapolation){
-      points(
-        x = De,
-        y = 0,
-        bg = col[2],
-        pch = 21,
-        col = "black",
-        cex = plot_settings$pt.cex * 1.1)
-    }
 
-    ## repeated points
-    idx.rep <- which(duplicated(xy[, 1]))
-    points(
-        x = xy[idx.rep, 1],
-        y = xy[idx.rep, 2],
-        cex = plot_settings$pt.cex * 1.2,
-        pch = plot_settings$reg_points_pch[3])
-
-       ## LINES	#Insert Ln/Tn
-    if (interpolation) {
+      ## insert Ln/Tn
       xmax <- if (is.na(De)) max(sample[, 1]) * 2 else De
       try({
         lines(
@@ -388,9 +378,19 @@ plot_DoseResponseCurve <- function(
       if(plot_settings$density_rug[1])
         suppressWarnings(graphics::rug(x = x.natural, side = 3))
 
-    } else if (extrapolation && !is.na(De)) {
+    } else if (extrapolation) {
+      points(
+        x = De,
+        y = 0,
+        bg = col[2],
+        pch = 21,
+        col = "black",
+        cex = plot_settings$pt.cex * 1.1)
+
+      if (!is.na(De)) {
         abline(v = De, lty = 2, col = col[2])
         lines(x = c(0,De), y = c(0,0), lty = 2, col = col[2])
+      }
     }
 
     ## reg point 0 plotted as a normal point
