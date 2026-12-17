@@ -39,6 +39,9 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 - `bin.RLum.Data.Spectrum()`
 - `bin_RLum.Data()`
 
+Function arguments deprecated in v1.2.0 will now produce a deprecation
+error instead of a warning (#1854).
+
 ## New functions
 
 - `read_XLUM2R()` is a new function for importing files in XLUM format.
@@ -65,10 +68,10 @@ can be accessed via the new `bin_RLum()` generic (#1782):
 
 ### `analyse_IRSAR.RF()`
 
-- Swap fitting using `nls()` and the `port` algorithm with
-  `minpack.lm::nlsLM()` along with some code tunings. This should have
-  no user-visible effects other than better and more reliable fitting in
-  the case where `method = "FIT"` was chosen (#1748).
+- Fit models with `minpack.lm::nlsLM()` instead of using `nls()` and the
+  `port` algorithm. This should have no user-visible effects, other than
+  better and more reliable fitting when `method = "FIT"` is chosen
+  (#1748).
 
 - The function validates more strictly the `vslide_range` option. As a
   result, assigning more than two values will now produce an error
@@ -388,6 +391,3 @@ can be accessed via the new `bin_RLum()` generic (#1782):
   be `RF (camera)` instead of `Image`. This was done so that converting
   the object into XLUM format doesn’t cause unnecessary failures
   (#1837).
-
-- Using arguments that were deprecated in v1.2.0 will now return a
-  deprecation error instead of a warning (#1854).
