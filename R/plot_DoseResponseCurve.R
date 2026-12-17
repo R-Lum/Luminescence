@@ -294,9 +294,9 @@ plot_DoseResponseCurve <- function(
         cex = plot_settings$pt.cex * 1.2,
         pch = plot_settings$reg_points_pch[3])
 
-    ## natural value
     if (interpolation) {
       if (!density_polygon) {
+        ## natural value
         points(
           x = sample[1, 1:2],
           col = 2,
@@ -329,6 +329,7 @@ plot_DoseResponseCurve <- function(
           bg = col[2],
           cex = plot_settings$pt.cex * 1.1)
       }, silent = TRUE)
+
       if (density_polygon && length(x.natural) > 1) {
           ##calculate density De.MC
           density_De <- stats::density(x.natural, na.rm = TRUE)
@@ -364,8 +365,6 @@ plot_DoseResponseCurve <- function(
             x = tmp_x,
             y = tmp_y,
             col = plot_settings$density_polygon_col)
-
-          rm(tmp_x, tmp_y, density_De)
       }
 
       ## reg Point 0
@@ -408,7 +407,7 @@ plot_DoseResponseCurve <- function(
         silent = TRUE)
 
     ## write error message in plot if De is NaN or NA
-    try(if (is.na(De) && !alternate) {
+    if (is.na(De) && !alternate) {
           text(sample[2, 1],
               0,
               "Error: De could not be calculated!",
@@ -416,18 +415,17 @@ plot_DoseResponseCurve <- function(
               cex = 0.8,
               col = col[2]
           )
-        }, silent = TRUE)
+    }
 
     ## plot legend
-    if(plot_settings$legend) {
-      legend(
+    legend(
           plot_settings$legend.pos,
           legend = paste(ifelse(interpolation, "REG", "Dose"),
                          c("point", "point 0", "point repeated")),
+          plot = plot_settings$legend,
           pch = plot_settings$reg_points_pch,
           cex = 0.7,
           bty = "n")
-    }
 
     if (plot_extended) {
       ## decrease spacing between axis labels and plots
@@ -438,16 +436,15 @@ plot_DoseResponseCurve <- function(
       if (!plot_singlePanels)
         par(cex = 0.7 * plot_settings$cex)
 
-      ## calculate histogram data
-      histogram <- try({
-        hist(x.natural, plot = FALSE)
-        }, silent = TRUE)
+      try({
+        ## calculate histogram data
+        histogram <- if (length(x.natural) > 2)
+          hist(x.natural, plot = FALSE)
 
-      ## to avoid errors plot only if histogram exists
-      if (!inherits(histogram, "try-error") && length(histogram$counts) > 2) {
-        ## plot histogram
-        histogram <- try(hist(
-            x.natural,
+        ## plot the histogram only if it contains enough values
+        if (length(histogram$counts) > 2) {
+          plot(
+            histogram,
             xlab = plot_settings$xlab,
             ylab = "Freq.",
             main = "MC runs",
@@ -460,10 +457,9 @@ plot_DoseResponseCurve <- function(
             cex.lab = 0.8,
             cex.main = 0.8,
             col = "grey"
-        ), silent = TRUE)
+          )
 
-        ## add axes
-        if (!inherits(histogram, "try-error")) {
+          ## add axes
           axis(side = 1, cex.axis = 0.8)
           axis(side = 2, cex.axis = 0.8,
                at = seq(min(histogram$density),
@@ -477,9 +473,7 @@ plot_DoseResponseCurve <- function(
 
           ## add norm curve
           x <- seq(par("usr")[1], par("usr")[2], length.out = 100)
-          y_curve <- stats::dnorm(x,
-            mean = mean(x.natural, na.rm = TRUE),
-            sd = sd(x.natural, na.rm = TRUE))
+          y_curve <- stats::dnorm(x, De.MonteCarlo, De.Error)
 
             ## rescale
             y_curve <- .rescale(
@@ -497,15 +491,12 @@ plot_DoseResponseCurve <- function(
           legend('topright',
                  legend = paste0(
                   "diff. ",
-                  round(
-                    x = abs((abs(De) - De.MonteCarlo) / abs(De) * 100),
-                    digits = 1),
+                  round(abs(1 - De.MonteCarlo / abs(De)) * 100, 1),
                  "%"),
                  cex = 0.7,
                  bty = "n")
 
           ## De + Error from MC simulation + quality of error estimation
-          # De label
           De.label <- paste(
             abs(round(De.MonteCarlo, 2)),
             "\u00B1",
@@ -523,20 +514,18 @@ plot_DoseResponseCurve <- function(
               cex = 0.7 * par("cex")
             ),
             silent = TRUE)
-        }
 
-      } else {
-        plot_check <- try(plot(NA, NA, xlim = c(0, 10), ylim = c(0, 10),
-                               axes = FALSE, xlab = "", ylab = "",
-                               main = expression(paste(D[e], " from MC runs"))),
-                          silent = TRUE)
-        if (!inherits(plot_check,"try-error"))
+        } else {
+          ## the histogram is not available (no data or too few values):
+          ## draw a placeholder instead
+          plot(NA, NA, xlim = c(0, 10), ylim = c(0, 10),
+               axes = FALSE, xlab = "", ylab = "",
+               main = expression(paste(D[e], " from MC runs")))
           text(5, 5, "Not available", xpd = NA)
-      }
+        }
 
       ## Test dose response curve if available ------------------------------
       ## plot Tx/Tn value for sensitivity change
-      if (!inherits(plot_check, "try-error")) {
         if ("TnTx" %in% colnames(sample)) {
           plot(
               1:length(sample[, "TnTx"]),
@@ -557,7 +546,7 @@ plot_DoseResponseCurve <- function(
                main = "Sensitivity", cex.main = 0.8)
           text(5, 5, "Not available\nNo TnTx column", xpd = NA)
         }
-      }
+      }, silent = TRUE)
     }
   } else {
     ## reset graphic device if the plotting failed
