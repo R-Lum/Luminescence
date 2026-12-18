@@ -1619,7 +1619,7 @@ fit_DoseResponseCurve <- function(
   ## fit object, which can be done with these lines:
   ##   f <- function(x) .toFormula(fit.functionXXX, env = currn_env)
   ##   fit$m$formula <- f
-  stopifnot(!startsWith("fit_function", str))
+  stopifnot(!startsWith(str, "fit_function"))
 
   ## replace parameters with fitted coefficients
   for (par in names(param)) {
