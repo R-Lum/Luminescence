@@ -1623,23 +1623,22 @@ analyse_baSAR <- function(
     ## to ensure a minimum of quality no more than 15 boxes are plotted in each plot
     i <- 1
     while(i < ncol(plot_matrix)){
-      step <- min(ncol(plot_matrix), i + 14)
-      plot_check <- try(graphics::boxplot(
-        x = plot_matrix[,i:step],
-        use.cols = TRUE,
-        horizontal = TRUE,
-        outline = TRUE,
-        col = box.col[i:step],
-        xlab = dose_xlab,
-        ylab = "Aliquot index",
-        yaxt = "n",
-        xlim = c(1,19),
-        main = paste0("Individual Doses | ALQ: ", i,":",step)
-      ))
+      cols <- i:min(ncol(plot_matrix), i + 14)
+      try({
+        graphics::boxplot(
+          x = plot_matrix[, cols],
+          use.cols = TRUE,
+          horizontal = TRUE,
+          outline = TRUE,
+          col = box.col[cols],
+          xlab = dose_xlab,
+          ylab = "Aliquot index",
+          yaxt = "n",
+          xlim = c(1, 19),
+          main = paste("Individual Doses | ALQ:", .format_range(cols)))
 
-      if (!inherits(plot_check, "try-error")) {
         ## pad with spaces then take first 15
-        labels <- c(i:step, rep(" ", 15))[1:15]
+        labels <- c(cols, rep(" ", 15))[1:15]
         tick.pos <- which(labels != " ")
         axis(side = 2, at = tick.pos, labels = labels[tick.pos], cex.axis = 0.8)
 
@@ -1668,7 +1667,8 @@ analyse_baSAR <- function(
           cex = 0.9 * par()$cex
         )
       }
-      }
+      }) # end try
+
       ##update counter
       i <- i + 15
     }
@@ -1699,8 +1699,9 @@ analyse_baSAR <- function(
       legend_pos <- if (results[[1]][["CENTRAL_Q_.975"]] < max(xlim)/2)
                       "topright" else "topleft" # nocov
 
-        ##set plot area
-        plot_check <- try(plot(
+    ## set plot area
+    try({
+      plot(
           NA,
           NA,
           ylim = ylim,
@@ -1708,9 +1709,8 @@ analyse_baSAR <- function(
           ylab = expression(paste(L[x] / T[x])),
           xlab = dose_xlab,
           main = "baSAR Dose Response Curves"
-        ))
+      )
 
-    if (!inherits(plot_check, "try-error")) {
       mtext(side = 3, text = paste("Fit:", fit.method_plot))
 
       ## define selection vector (handle both scalar and indexed vars)
@@ -1786,21 +1786,18 @@ analyse_baSAR <- function(
             bg = "grey",
             legend = "measured dose points"
           )
-    }
+    })
 
     ## 03 Abanico Plot
     de_data <- input_object[, c("DE", "DE.SD")]
     n_plotted <- nrow(input_object) - length(which(is.na(de_data)))
 
     plot_distribution <- FALSE
-    distribution_legend_pos <- if (distribution_plot == "abanico") {
-      "topleft"
-    } else {
-      legend_pos
-    }
-
+    distribution_legend_pos <- legend_pos
     if (distribution_plot == "abanico") {
-        plot_check <- plot_AbanicoPlot(
+      distribution_legend_pos <- "topleft"
+      try({
+        plot_AbanicoPlot(
           data = de_data,
           zlab = dose_expression,
           log.z = distribution == "log_normal",
@@ -1815,21 +1812,21 @@ analyse_baSAR <- function(
           mtext = paste0(n_plotted, "/", nrow(input_object),
                          " plotted (removed are NA values)")
         )
-        plot_distribution <- !is.null(plot_check)
+        plot_distribution <- TRUE
+      }, outFile = stdout()) # redirect error messages so they can be silenced
 
     } else if (distribution_plot == "kde") {
-        plot_check <- try(suppressWarnings(plot_KDE(
+      plot_check <- try({
+        suppressWarnings(plot_KDE(
           data = de_data,
           xlab = dose_expression,
           mtext = paste0(n_plotted, "/", nrow(input_object),
                          " (removed are NA values)")
-        )), outFile = stdout()) # redirect error messages so they can be silenced
-
-        plot_distribution <- !inherits(plot_check, "try-error")
-        if (plot_distribution) {
-          abline(v = results[[1]]$CENTRAL, lty = 2)
-          .add_HPD_lines(results[[1]], col, NULL)
-        }
+        ))
+        abline(v = results[[1]]$CENTRAL, lty = 2)
+        .add_HPD_lines(results[[1]], col, NULL)
+        plot_distribution <- TRUE
+      }, outFile = stdout()) # redirect error messages so they can be silenced
     }
 
     if (plot_distribution) {

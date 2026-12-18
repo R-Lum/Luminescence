@@ -381,6 +381,10 @@ test_that("Full check of analyse_baSAR function", {
       fixed = TRUE),
       "'source_doserate' is ignored in this mode as it was already set")
 
+  expect_s4_class(analyse_baSAR(results, plot = TRUE, distribution_plot = NULL,
+                                verbose = FALSE, txtProgressBar = FALSE, n.MCMC = 20),
+                  "RLum.Results")
+
   ## filename as input
   expect_warning(expect_message(expect_null(
       analyse_baSAR(test_path("_data/BINfile_V3.bin"),
