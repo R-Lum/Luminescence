@@ -537,13 +537,10 @@ analyse_FadingMeasurement <- function(
 
   ##apply the fit
   fit_matrix <- vapply(X = 1:n.MC, FUN = function(x) {
-    fit <- try(stats::lm(y ~ x, data = data.frame(
-      x = MC_matrix[,1],
-      y = MC_matrix[, x + 1]))$coefficients, silent = TRUE)
-
-    if (inherits(fit, "try-error"))
-      return(c(NA_real_, NA_real_))
-    return(fit)
+    tryCatch(stats::lm(y ~ x,
+                       data = data.frame(x = MC_matrix[, 1],
+                                         y = MC_matrix[, x + 1]))$coefficients,
+             error = function(e) c(NA_real_, NA_real_))
   }, FUN.VALUE = numeric(2))
 
   ##calculate g-values from matrix
