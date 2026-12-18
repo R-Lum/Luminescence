@@ -408,6 +408,16 @@ test_that("additional interpolation tests", {
                                              n.MC = 2, verbose = FALSE))
   expect_false(is.na(fit$De$De))
   expect_true(all(is.na(fit$De.MC)))
+
+  ## no root found for OTOR interpolation
+  df <- data.frame(Dose = c(0, 0, 2, 5, 10, 20, 35),
+                   LxTx = c(8, 0.8, 2, 3.5, 4.5, 4.9, 5.0),
+                   LxTx.Error = 0.1)
+  set.seed(1)
+  fit <- fit_DoseResponseCurve(df, fit.method = "OTOR",
+                               verbose = FALSE, n.MC = 10)
+  expect_match(fit@info$fit_message, "Fit:   OTOR", fixed = TRUE)
+  expect_true(is.na(fit$De$De))
 })
 
 test_that("additional extrapolation tests", {
