@@ -23,7 +23,6 @@ unpublished data
 ## Examples
 
 ``` r
-
 ## plot Lx/Tx data vs dose [s]
 data(ExampleData.LxTxData, envir = environment())
 plot(LxTxData$Dose,LxTxData$LxTx)

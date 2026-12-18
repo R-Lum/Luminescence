@@ -15,9 +15,9 @@ data imported using the function
 
 ## Note
 
-From both datasets unneeded curves have been removed and the number of
+Unneeded curves have been removed from both datasets, and the number of
 aliquots have been reduced to a required minimum to keep the file size
-small, but still being able to run the corresponding functions.
+small but still being able to run the corresponding functions.
 
 ## References
 
@@ -35,7 +35,6 @@ Geochronometria 45, 56–67.
 ## Examples
 
 ``` r
-
 ##(1) curves
 data(ExampleData.Al2O3C, envir = environment())
 plot_RLum(data_ITC[1:2])

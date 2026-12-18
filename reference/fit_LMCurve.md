@@ -263,8 +263,9 @@ The 1-sigma error for the components is calculated using the function
 considerable calculation time, this option is disabled by default. In
 addition, the error for the components can be estimated by using
 internal R functions like
-[summary](https://rdrr.io/r/base/summary.html). See the
-[nls](https://rdrr.io/r/stats/nls.html) help page for more information.
+[summary](https://r-lum.github.io/Luminescence/reference/summary.md).
+See the [nls](https://rdrr.io/r/stats/nls.html) help page for more
+information.
 
 *For more details on the nonlinear regression in R, see Ritz & Streibig
 (2008).*
@@ -281,17 +282,17 @@ use of manual start values is highly recommended.
 
 ## Function version
 
-0.3.8
+0.3.9
 
 ## How to cite
 
 Kreutzer, S., 2026. fit_LMCurve(): Non-linear Least Squares Fit for
-LM-OSL curves. Function version 0.3.8. In: Kreutzer, S., Burow, C.,
+LM-OSL curves. Function version 0.3.9. In: Kreutzer, S., Burow, C.,
 Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -328,7 +329,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ##(1) fit LM data without background subtraction
 data(ExampleData.FittingLM, envir = environment())
 fit_LMCurve(values.curve, n.components = 3, log = "x")

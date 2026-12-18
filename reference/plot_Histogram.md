@@ -137,22 +137,23 @@ plot_Histogram(
 
   further arguments and graphical parameters to control the plot output
   (see [plot](https://rdrr.io/r/graphics/plot.default.html) and
-  [hist](https://rdrr.io/r/graphics/hist.html)). Supported are: `main`,
-  `xlab`, `ylab`, `xlim`, `ylim`, `breaks`, `pch`, `pt.cex` (point
-  size), and `fun`. If y-axis labels are provided, these must be
-  specified as a vector of length 2 since the plot features two axes
-  (e.g. `ylab = c("axis label 1", "axis label 2")`). Y-axes limits
-  (`ylim`) must be provided as vector of length four, with the first two
-  elements specifying the left axes limits and the latter two elements
-  giving the right axis limits.
+  [hist](https://r-lum.github.io/Luminescence/reference/hist.md)).
+  Supported are: `main`, `xlab`, `ylab`, `xlim`, `ylim`, `breaks`,
+  `pch`, `pt.cex` (point size), and `fun`. If y-axis labels are
+  provided, these must be specified as a vector of length 2 since the
+  plot features two axes (e.g.
+  `ylab = c("axis label 1", "axis label 2")`). Y-axes limits (`ylim`)
+  must be provided as vector of length four, with the first two elements
+  specifying the left axes limits and the latter two elements giving the
+  right axis limits.
 
 ## Function version
 
-0.4.6
+0.4.7
 
 ## See also
 
-[hist](https://rdrr.io/r/graphics/hist.html),
+[hist](https://r-lum.github.io/Luminescence/reference/hist.md),
 [plot](https://rdrr.io/r/graphics/plot.default.html)
 
 ## Author
@@ -164,17 +165,16 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## How to cite
 
 Dietze, M., Kreutzer, S., 2026. plot_Histogram(): Plot a histogram with
-separate error plot. Function version 0.4.6. In: Kreutzer, S., Burow,
+separate error plot. Function version 0.4.7. In: Kreutzer, S., Burow,
 C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## load data
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <- convert_Second2Gray(ExampleData.DeValues$BT998,

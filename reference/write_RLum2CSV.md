@@ -1,12 +1,12 @@
 # Export RLum-objects to CSV
 
 This function exports
-[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)-objects
-to CSV-files using the R function
+[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+objects to CSV-files using the R function
 [utils::write.table](https://rdrr.io/r/utils/write.table.html). All
-[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)-objects
-are supported, but the export is lossy, i.e. the pure numerical values
-are exported only. Information that cannot be coerced to a
+[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+objects are supported, but the export is lossy, i.e. the pure numerical
+values are exported only. Information that cannot be coerced to a
 [data.frame](https://rdrr.io/r/base/data.frame.html) or a
 [matrix](https://rdrr.io/r/base/matrix.html) are discarded as well as
 metadata.
@@ -43,9 +43,8 @@ write_RLum2CSV(
 
 - prefix:
 
-  [character](https://rdrr.io/r/base/character.html) (*with default*):
-  optional prefix to name the files. This prefix is valid for all
-  written files
+  [character](https://rdrr.io/r/base/character.html) (*optional*):
+  prefix added to the names of all written files.
 
 - export:
 
@@ -57,34 +56,32 @@ write_RLum2CSV(
 
 - compact:
 
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): if
-  `TRUE` (default) the output will be simpler but less comprehensive,
-  that is not all elements in the objects will be fully broken down.
-  This is in particular useful for writing
+  [logical](https://rdrr.io/r/base/logical.html) (*with default*):
+  whether a simplified output should be generated (`TRUE` by default),
+  in which case not all elements in the objects are fully broken down.
+  This is in particular useful when writing
   [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
-  objects to CSV files, as such objects can be rather complex and not
-  all information are needed in a CSV file or can be meaningfully
-  translated to CSV format.
+  objects to CSV, as they can be highly complex and not all of their
+  elements can be meaningfully represented in CSV format.
 
 - ...:
 
   further arguments that will be passed to the function
   [utils::write.table](https://rdrr.io/r/utils/write.table.html). All
-  arguments except the argument `file` are supported
+  arguments (except `file`) are supported.
 
 ## Value
 
-The function returns either a CSV-file (or many of them) or for the
-option `export == FALSE` a list comprising objects of type
-[data.frame](https://rdrr.io/r/base/data.frame.html) and
-[matrix](https://rdrr.io/r/base/matrix.html)
+By default the function produces one or more CSV files and returns
+`NULL`. If `export = FALSE`, it returns a list comprising objects of
+type [data.frame](https://rdrr.io/r/base/data.frame.html) and
+[matrix](https://rdrr.io/r/base/matrix.html).
 
 ## Details
 
-However, in combination with the implemented import functions, nearly
-every supported import data format can be exported to CSV-files, this
-gives a great deal of freedom in terms of compatibility with other
-tools.
+In combination with the implemented import functions, nearly every
+supported import data format can be exported to CSV-files, this gives a
+great deal of freedom in terms of compatibility with other tools.
 
 **Input is a list of objects**
 
@@ -116,12 +113,11 @@ M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## transform values to a list (and do not write)
 data(ExampleData.BINfileData, envir = environment())
 object <- Risoe.BINfileData2RLum.Analysis(CWOSL.SAR.Data)[[1]]
@@ -18968,9 +18964,8 @@ write_RLum2CSV(object, export = FALSE)
 #> 
 
 if (FALSE) { # \dontrun{
-## write to a temporary file
-temp_file <- tempfile(pattern = "output", fileext = ".csv")
-write_RLum2CSV(object, temp_file)
+## write to a temporary directory
+write_RLum2CSV(object, tempdir())
 
 ## write to the working directory
 write_RLum2CSV(object)

@@ -1,7 +1,7 @@
 # Remove Signal Background from `RLum.Data.Curve` Objects
 
-Convenient (background) of luminescence curves using
-[merge_RLum](https://r-lum.github.io/Luminescence/reference/merge_RLum.md)
+Background removal from luminescence curves using
+[merge_RLum](https://r-lum.github.io/Luminescence/reference/merge_RLum.md).
 
 ## Usage
 
@@ -23,8 +23,7 @@ remove_SignalBackground(
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
   object with, e.g., OSL/IRSL/TL curves or a
   [list](https://rdrr.io/r/base/list.html) of such object. If a list is
-  provided non-conform list elements are silently removed from the
-  [list](https://rdrr.io/r/base/list.html)
+  provided, non-conform elements are silently removed from the list.
 
 - object_bg:
 
@@ -46,11 +45,11 @@ remove_SignalBackground(
 - recordType:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*):
-  provide the `recordType` subject to the background subtraction.
-  Subsequent curve selection uses
+  `recordType` subject to background subtraction. Subsequent curve
+  selection uses
   [get_RLum](https://r-lum.github.io/Luminescence/reference/get_RLum.md).
   If set to `NULL` the record type of highest occurrence will be used.
-  Example: `recordType = "TL (UVVIS)"`
+  Example: `recordType = "TL (UVVIS)"`.
 
 - clean_up:
 
@@ -102,12 +101,11 @@ Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## load example dataset
 xsyg <- read_XSYG2R(
 system.file("extdata/XSYG_file.xsyg", package = "Luminescence"),

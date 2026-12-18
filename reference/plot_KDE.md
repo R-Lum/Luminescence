@@ -151,7 +151,7 @@ Berger and Galbraith in Ancient TL; see references)!
 
 ## Function version
 
-3.6.2
+3.6.3
 
 ## See also
 
@@ -167,17 +167,16 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## How to cite
 
 Dietze, M., Kreutzer, S., 2026. plot_KDE(): Plot kernel density estimate
-with statistics. Function version 3.6.2. In: Kreutzer, S., Burow, C.,
+with statistics. Function version 3.6.3. In: Kreutzer, S., Burow, C.,
 Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <-

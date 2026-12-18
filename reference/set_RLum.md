@@ -1,14 +1,15 @@
 # General setter function for RLum-class objects
 
-The function provides a generalised access point for specific
+The function creates objects of the given
 [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-objects. Depending on the given class, the corresponding method to
-create an object from this class will be selected.
+class, with all mandatory slots filled with sensible default values.
+Calling `set_RLum()` by hand is mainly useful for testing and for
+prototyping new records.
 
 ## Usage
 
 ``` r
-set_RLum(class, originator, .uid = create_UID(), .pid = NA_character_, ...)
+set_RLum(class, originator, .uid, .pid = NA_character_, ...)
 
 # S4 method for class 'RLum.Analysis'
 set_RLum(
@@ -21,7 +22,7 @@ set_RLum(
   info = list()
 )
 
-# S4 method for class 'RLum.Data.Curve'
+# S4 method for class 'RLum.Data'
 set_RLum(
   class,
   originator,
@@ -29,31 +30,7 @@ set_RLum(
   .pid,
   recordType = NA_character_,
   curveType = NA_character_,
-  data = matrix(0, ncol = 2),
-  info = list()
-)
-
-# S4 method for class 'RLum.Data.Image'
-set_RLum(
-  class,
-  originator,
-  .uid,
-  .pid,
-  recordType = "Image",
-  curveType = NA_character_,
-  data = array(),
-  info = list()
-)
-
-# S4 method for class 'RLum.Data.Spectrum'
-set_RLum(
-  class,
-  originator,
-  .uid,
-  .pid,
-  recordType = "Spectrum",
-  curveType = NA_character_,
-  data = matrix(),
+  data = matrix(0, nrow = 0, ncol = 2),
   info = list()
 )
 
@@ -89,19 +66,19 @@ set_RLum(class, originator, .uid, .pid, data = list(), info = list())
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 - protocol:
 
-  [character](https://rdrr.io/r/base/character.html) (*optional*): sets
-  protocol type for analysis object. Value may be used by subsequent
+  [character](https://rdrr.io/r/base/character.html) (*optional*):
+  protocol type for analysis object, which may be used by subsequent
   analysis functions.
 
 - records:
 
   [list](https://rdrr.io/r/base/list.html) (*optional*): list of
-  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
-  objects
+  [RLum.Data](https://r-lum.github.io/Luminescence/reference/RLum.Data-class.md)
+  objects.
 
 - info:
 
@@ -111,24 +88,21 @@ set_RLum(class, originator, .uid, .pid, data = list(), info = list())
 - recordType:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*):
-  record type (e.g., "OSL")
+  record type (e.g., "OSL").
 
 - curveType:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*): curve
-  type (e.g., "predefined" or "measured")
+  type (e.g., "predefined" or "measured").
 
 - data:
 
   [matrix](https://rdrr.io/r/base/matrix.html) or
-  [list](https://rdrr.io/r/base/list.html) (*with default*): a matrix
-  containing raw curve data or a list containing the data to be stored
-  in the object (for
-  [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
-  objects) . If `data` itself is a `RLum.Data.Curve`-object this can be
-  used to re-construct the object, i.e. modified parameters except
-  `.uid`, `.pid` and `originator`. The rest will be subject to copy and
-  paste unless provided.
+  [array](https://rdrr.io/r/base/array.html) (*with default*): raw data
+  to be stored in the object. If `data` is an `RLum.Data` object of the
+  requested class, the new object is re-constructed from it. All slots
+  are copied except `.uid`, `.pid` and `originator`. Any other argument
+  supplied explicitly overrides the copied value.
 
 ## Value
 
@@ -136,21 +110,16 @@ An object of the specified
 [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
 class.
 
-## Functions
+## Methods (by class)
 
 - `set_RLum(RLum.Analysis)`: Construction method for
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
   objects.
 
-- `set_RLum(RLum.Data.Curve)`: Construction method for
-  [RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md)
-  objects.
-
-- `set_RLum(RLum.Data.Image)`: Construction method for
+- `set_RLum(RLum.Data)`: Construction method for
+  [RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md),
   [RLum.Data.Image](https://r-lum.github.io/Luminescence/reference/RLum.Data.Image-class.md)
-  objects.
-
-- `set_RLum(RLum.Data.Spectrum)`: Construction method for
+  and
   [RLum.Data.Spectrum](https://r-lum.github.io/Luminescence/reference/RLum.Data.Spectrum-class.md)
   objects.
 
@@ -183,43 +152,42 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## produce empty objects from each class
 set_RLum(class = "RLum.Data.Curve")
 #> 
 #>  [RLum.Data.Curve-class]
 #>   recordType: NA
 #>   curveType: NA
-#>   measured values: 1
-#>   .. range of x-values: 0 0
-#>   .. range of y-values: 0 0 
+#>   measured values: 0
+#>   .. range of x-values: Inf -Inf
+#>   .. range of y-values: Inf -Inf 
 #>   additional info elements: 0 
-set_RLum(class = "RLum.Data.Spectrum")
+set_RLum(class = "RLum.Data.Image")
 #> 
-#>  [RLum.Data.Spectrum-class]
-#>   recordType: Spectrum
+#>  [RLum.Data.Image-class]
+#>   recordType: NA
 #>   curveType: NA
-#>   .. recorded frames: 1
-#>   .. .. measured values per frame: 1
-#>   .. .. range wavelength/pixel: Inf -Inf
-#>   .. .. range time/temp.: Inf -Inf
-#>   .. .. range count values: NA NA
+#>   .. recorded frames: 0
+#>   .. .. pixel per frame: 0
+#>   .. .. x dimension [px]: 0
+#>   .. .. y dimension [px]: 0
+#>   .. .. full pixel value range:  Inf : -Inf
 #>   additional info elements: 0
 set_RLum(class = "RLum.Data.Spectrum")
 #> 
 #>  [RLum.Data.Spectrum-class]
-#>   recordType: Spectrum
+#>   recordType: NA
 #>   curveType: NA
-#>   .. recorded frames: 1
-#>   .. .. measured values per frame: 1
+#>   .. recorded frames: 0
+#>   .. .. measured values per frame: 0
 #>   .. .. range wavelength/pixel: Inf -Inf
 #>   .. .. range time/temp.: Inf -Inf
-#>   .. .. range count values: NA NA
+#>   .. .. range count values: Inf -Inf
 #>   additional info elements: 0
 set_RLum(class = "RLum.Analysis")
 #> 
@@ -242,7 +210,7 @@ object <- set_RLum(
 class = "RLum.Data.Curve",
 curveType = "arbitrary",
 recordType = "OSL",
-data = matrix(c(1:100,exp(-c(1:100))),ncol = 2))
+data = matrix(c(1:100, exp(-c(1:100))), ncol = 2))
 
 ## plot this curve object
 plot_RLum(object)

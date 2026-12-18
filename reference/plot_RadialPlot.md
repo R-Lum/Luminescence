@@ -128,8 +128,8 @@ plot_RadialPlot(
 
   [character](https://rdrr.io/r/base/character.html) or
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  colour of the bar showing the 2-sigma range around the central value.
-  To disable the bar, use `"none"`. Default is `"grey80"`.
+  colour of the bar showing the 2-sigma range around the central value
+  (`"grey80"` by default). To disable the bar, set it to `NA`.
 
 - y.ticks:
 
@@ -140,8 +140,9 @@ plot_RadialPlot(
 
   [character](https://rdrr.io/r/base/character.html) or
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  colour of the grid lines (originating at `[0,0]` and stretching to the
-  z-scale). To disable grid lines, use `"none"`. Default is `"grey70"`.
+  colour of the grid lines originating at `[0,0]` and stretching to the
+  z-scale (`"grey70"` by default). To disable grid lines, set it to
+  `NA`.
 
 - line:
 
@@ -230,17 +231,17 @@ specifying one or more of the following keywords:
 
 ## Function version
 
-0.5.12
+0.5.14
 
 ## How to cite
 
 Dietze, M., Kreutzer, S., 2026. plot_RadialPlot(): Function to create a
-Radial Plot. Function version 0.5.12. In: Kreutzer, S., Burow, C.,
+Radial Plot. Function version 0.5.14. In: Kreutzer, S., Burow, C.,
 Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -289,7 +290,6 @@ Team
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <- convert_Second2Gray(
@@ -526,8 +526,8 @@ plot_RadialPlot(
 ## now without 2-sigma bar, y-axis, grid lines and central value line
 plot_RadialPlot(
   data = ExampleData.DeValues,
-  bar.col = "none",
-  grid.col = "none",
+  bar.col = NA,
+  grid.col = NA,
   y.ticks = FALSE,
   lwd = 0)
 

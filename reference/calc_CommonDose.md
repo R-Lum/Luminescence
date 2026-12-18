@@ -81,18 +81,18 @@ Roberts 2012, p. 14).
 
 ## Function version
 
-0.1.1
+0.1.2
 
 ## How to cite
 
 Burow, C., 2026. calc_CommonDose(): Apply the (un-)logged common age
 model after Galbraith et al. (1999) to a given De distribution. Function
-version 0.1.1. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
+version 0.1.2. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
 Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A.,
 Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J.,
 Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -143,7 +143,6 @@ Christoph Burow, University of Cologne (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 

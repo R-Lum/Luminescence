@@ -9,7 +9,7 @@ are for example produced by function
 - `recordType`:
 
   Object of class [character](https://rdrr.io/r/base/character.html)
-  containing the type of the curve (e.g. "OSL image", "TL image").
+  containing the type of the curve (e.g. "OSL", "TL").
 
 - `curveType`:
 
@@ -38,11 +38,10 @@ Objects can be created by calls of the form
 
 ## Class version
 
-0.5.1
+0.5.2
 
 ## See also
 
-[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md),
 [RLum.Data](https://r-lum.github.io/Luminescence/reference/RLum.Data-class.md),
 [plot_RLum](https://r-lum.github.io/Luminescence/reference/plot_RLum.md),
 [read_SPE2R](https://r-lum.github.io/Luminescence/reference/read_SPE2R.md),
@@ -56,7 +55,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 showClass("RLum.Data.Image")
 #> Class "RLum.Data.Image" [package "Luminescence"]
 #> 
@@ -76,12 +74,12 @@ showClass("RLum.Data.Image")
 set_RLum(class = "RLum.Data.Image")
 #> 
 #>  [RLum.Data.Image-class]
-#>   recordType: Image
+#>   recordType: NA
 #>   curveType: NA
-#>   .. recorded frames: 1
-#>   .. .. pixel per frame: NA
-#>   .. .. x dimension [px]: 1
-#>   .. .. y dimension [px]: NA
-#>   .. .. full pixel value range: NA : NA
+#>   .. recorded frames: 0
+#>   .. .. pixel per frame: 0
+#>   .. .. x dimension [px]: 0
+#>   .. .. y dimension [px]: 0
+#>   .. .. full pixel value range:  Inf : -Inf
 #>   additional info elements: 0
 ```

@@ -57,17 +57,17 @@ The output should be accessed using the function
 
 ## Function version
 
-0.3.0
+0.3.1
 
 ## How to cite
 
 Burow, C., Kreutzer, S., 2026. calc_HomogeneityTest(): Apply a simple
-homogeneity test after Galbraith (2003). Function version 0.3.0. In:
+homogeneity test after Galbraith (2003). Function version 0.3.1. In:
 Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -89,7 +89,6 @@ LIAG - Institute for Applied Geophysics (Germany)
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 
@@ -143,5 +142,4 @@ calc_HomogeneityTest(df)
 #>   .. $data : data.frame
 #>   .. $args : list
 #>   additional info elements:  1 
-
 ```

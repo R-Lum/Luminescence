@@ -46,8 +46,7 @@ Quaternary Geochronology 48, 108–120.
 ## Examples
 
 ``` r
-
-##load data
+## load data
 data(ExampleData.RF70Curves, envir = environment())
 
 ##plot data

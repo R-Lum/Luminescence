@@ -78,18 +78,14 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 Durcan, J.A., King, G.E., Duller, G.A.T., 2015. DRAC: Dose Rate and Age
 Calculator for trapped charge dating. Quaternary Geochronology 28,
-54-61. doi:10.1016/j.quageo.2015.03.012
-
-## See also
-
-[as.data.frame](https://rdrr.io/r/base/as.data.frame.html),
-[list](https://rdrr.io/r/base/list.html)
+54-61.
+[doi:10.1016/j.quageo.2015.03.012](https://doi.org/10.1016/j.quageo.2015.03.012)
 
 ## Author
 
@@ -101,7 +97,6 @@ LIAG - Institute for Applied Geophysics (Germany)
 ## Examples
 
 ``` r
-
 # create a new DRAC input input
 input <- template_DRAC(preset = "DRAC-example_quartz")
 #> 
@@ -638,7 +633,6 @@ print(input[[4]])
 #> attr(,"description")
 #> [1] The conversion factors required to calculate dose rates from radionuclide concentrations. Users have the option of datasets from Adamiec and Aitken (1998), Guerin et al. (2011), Liritzis et al. (2013) or Cresswell et al. (2018). Input must be 'AdamiecAitken1998', 'Guerinetal2011', 'Liritzisetal2013', 'Cresswelletal2018', or 'X' if conversion factors are not required.
 #> 4 Levels: AdamiecAitken1998 Guerinetal2011 ... Cresswelletal2018
-
 
 ## Example: DRAC Quartz example
 # note that you only have to assign new values where they

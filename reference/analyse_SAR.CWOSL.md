@@ -22,7 +22,7 @@ analyse_SAR.CWOSL(
   trim_channels = FALSE,
   mtext.outer = "",
   plot = TRUE,
-  plot_onePage = FALSE,
+  plot_onePage = TRUE,
   plot_singlePanels = FALSE,
   onlyLxTxTable = FALSE,
   method_control = list(),
@@ -144,11 +144,11 @@ analyse_SAR.CWOSL(
 
   Example: `rejection.criteria = list(recycling.ratio = 10)`.
 
-  All numerical criteria can be set to `NA`, in which case values are
-  calculated, but they are not considered, and their corresponding
-  RC.Status is always `"OK"`. In the "Checks" plot, they are shown with
-  a grey circle and only their value is reported (without showing
-  `<= NA` or `>= NA`).
+  All numerical criteria can be set to `NA` or `NULL`, in which case
+  values are calculated, but they are not considered, and their
+  corresponding RC.Status is always `"OK"`. In the "Checks" plot, they
+  are shown with a grey circle and only their value is reported (without
+  showing `<= NA` or `>= NA`).
 
   If `onlyLxTxTable = TRUE`, the `palaeodose.error` and
   `exceed.max.regpoint` criteria are not computed.
@@ -401,17 +401,17 @@ points) automatically from the input object, if the argument
 
 ## Function version
 
-1.0.1
+1.0.3
 
 ## How to cite
 
 Kreutzer, S., Colombo, M., 2026. analyse_SAR.CWOSL(): Analyse SAR CW-OSL
-Measurements. Function version 1.0.1. In: Kreutzer, S., Burow, C.,
+Measurements. Function version 1.0.3. In: Kreutzer, S., Burow, C.,
 Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -428,12 +428,12 @@ Measurements 32, 57-73.
 Thomsen, K.J., Murray, A.S., Jain, M., Boetter-Jensen, L., 2008.
 Laboratory fading rates of various luminescence signals from
 feldspar-rich sediment extracts. Radiation Measurements 43, 1474-1486.
-doi:10.1016/j.radmeas.2008.06.002
+[doi:10.1016/j.radmeas.2008.06.002](https://doi.org/10.1016/j.radmeas.2008.06.002)
 
 Bluszcz, A., Adamiec, G., Herr, A., 2015. Estimation of equivalent dose
 and its uncertainty in the OSL SAR protocol when count numbers do not
 follow a Poisson distribution. Radiation Measurements 81, 46-54.
-doi:10.1016/j.radmeas.2015.01.004
+[doi:10.1016/j.radmeas.2015.01.004](https://doi.org/10.1016/j.radmeas.2015.01.004)
 
 ## See also
 
@@ -453,8 +453,7 @@ RLum Developer Team
 ## Examples
 
 ``` r
-
-##load data
+## load data
 ##ExampleData.BINfileData contains two BINfileData objects
 ##CWOSL.SAR.Data and TL.SAR.Data
 data(ExampleData.BINfileData, envir = environment())
@@ -486,15 +485,15 @@ rejection.criteria = list(
 ##show De results
 get_RLum(results)
 #>         De De.Error      D01 D01.ERROR D02 D02.ERROR  R R.LOWER R.UPPER Dc
-#> 1 1666.013  52.2285 1938.315  92.52959  NA        NA NA      NA      NA NA
+#> 1 1666.013 48.01378 1938.315  92.37884  NA        NA NA      NA      NA NA
 #>   Dc.LOWER Dc.UPPER D63 D63.LOWER D63.UPPER      D80 D80.LOWER D80.UPPER
 #> 1       NA       NA  NA        NA        NA 3118.749        NA        NA
-#>         n_N    De.MC Fit          Mode HPDI68_L HPDI68_U HPDI95_L HPDI95_U
-#> 1 0.4852609 1669.316 SSE interpolation  1612.75 1718.684 1559.783 1765.231
+#>         n_N   De.MC Fit          Mode HPDI68_L HPDI68_U HPDI95_L HPDI95_U
+#> 1 0.4852609 1670.35 SSE interpolation 1612.612 1708.492 1575.681  1767.44
 #>   .De.plot  .De.raw RC.Status signal.range background.range signal.range.Tx
 #> 1 1666.013 1666.013        OK          1:2         900:1000           NA:NA
 #>   background.range.Tx ALQ POS GRAIN              UID
-#> 1               NA:NA   1   1     0 1fdf781afcab0c2f
+#> 1               NA:NA   1   1     0 d93f404b6d93de61
 
 ##show LnTnLxTx table
 get_RLum(results, data.object = "LnLxTnTx.table")
@@ -515,13 +514,13 @@ get_RLum(results, data.object = "LnLxTnTx.table")
 #> 6       97.30345 5732.396       77.06892     76.616181      45.92334 1.61426805
 #> 7       14.03621 5989.356       78.55995      2.033984      51.91104 0.01629624
 #>    LxTx.Error Test_Dose              UID
-#> 1 0.070548235        -1 1fdf781afcab0c2f
-#> 2 0.028478016        -1 1fdf781afcab0c2f
-#> 3 0.052017292        -1 1fdf781afcab0c2f
-#> 4 0.075831244        -1 1fdf781afcab0c2f
-#> 5 0.081877711        -1 1fdf781afcab0c2f
-#> 6 0.027552588        -1 1fdf781afcab0c2f
-#> 7 0.002353254        -1 1fdf781afcab0c2f
+#> 1 0.070548235        -1 d93f404b6d93de61
+#> 2 0.028478016        -1 d93f404b6d93de61
+#> 3 0.052017292        -1 d93f404b6d93de61
+#> 4 0.075831244        -1 d93f404b6d93de61
+#> 5 0.081877711        -1 d93f404b6d93de61
+#> 6 0.027552588        -1 d93f404b6d93de61
+#> 7 0.002353254        -1 d93f404b6d93de61
 
 ## Run example with special case for
 ## the OTORX fit

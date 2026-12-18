@@ -22,7 +22,7 @@ correct_PMTLinearity(object, PMT_pulse_pair_resolution = NULL)
 
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
   pulse-pair resolution in ns. Values can be found on the PMT
-  datasheets. If `NULL` nothing is done.
+  datasheets. If `NULL`, nothing is done.
 
 ## Value
 
@@ -58,7 +58,7 @@ C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -85,8 +85,8 @@ correct_PMTLinearity(o, PMT_pulse_pair_resolution = 10)
 #>  [RLum.Data.Curve-class]
 #>   recordType: NA
 #>   curveType: NA
-#>   measured values: 1
-#>   .. range of x-values: 0 0
-#>   .. range of y-values: 0 0 
+#>   measured values: 0
+#>   .. range of x-values: Inf -Inf
+#>   .. range of y-values: Inf -Inf 
 #>   additional info elements: 0 
 ```

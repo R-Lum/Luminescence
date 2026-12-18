@@ -64,7 +64,7 @@ plot_MoranScatterplot(
 Returns (invisibly) a data frame with plotting coordinates and grain
 location id's, for creating user-defined plots.
 
-## Details
+## Note
 
 Note that this function plots on the y-axis the mean of the neighbours,
 while the function
@@ -77,15 +77,20 @@ different packages. Also note that island' grain locations (=those not
 bordering other grains) are left out of these plots but might still
 influence Moran's I calculations.
 
+## Function version
+
+0.1
+
 ## How to cite
 
 de Boer, A., Steinbuch, L., 2026. plot_MoranScatterplot(): Moran Scatter
-Plot: Visualizing Spatial Dependency. In: Kreutzer, S., Burow, C.,
-Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
-Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
-Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
-Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Plot: Visualizing Spatial Dependency. Function version 0.1. In:
+Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
+M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
+Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
+de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
+Dating Data Analysis. R package version 1.4.0.
+https://r-lum.github.io/Luminescence/
 
 ## References
 

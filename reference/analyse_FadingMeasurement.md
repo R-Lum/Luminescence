@@ -159,13 +159,12 @@ function
 
 **Fitting and error estimation**
 
-For the fitting the function
-[stats::lm](https://rdrr.io/r/stats/lm.html) is used without applying
-weights. For the error estimation all input values, except `tc`, as the
-precision can be considered as sufficiently high enough with regard to
-the underlying problem, are sampled assuming a normal distribution for
-each value with the value as the mean and the provided uncertainty as
-standard deviation.
+Fitting is performed using [stats::lm](https://rdrr.io/r/stats/lm.html)
+without applying weights. For error estimation, all input values (except
+`tc`, as its precision can be considered sufficiently high for the
+underlying problem), are sampled from normal distributions, with each
+value as the mean and the provided uncertainty as the standard
+deviation.
 
 **The options for `t_star`**
 
@@ -212,7 +211,7 @@ prompt measurement of the first aliquot. This implicitly assumes that
 there are no systematic inter-aliquot variations in the
 \\\frac{L_x}{T_x}\\ values. If deemed necessary to normalise the
 \\\frac{L_x}{T_x}\\ values of each aliquot by its individual prompt
-measurement please do so **before** running analyse_FadingMeasurement
+measurement, please do so **before** running analyse_FadingMeasurement
 and provide the already normalised values for `object` instead.
 
 **Shine-down curve plots** Please note that the shine-down curve plots
@@ -222,18 +221,18 @@ times are taken into consideration for the analysis.
 
 ## Function version
 
-0.1.28
+0.1.29
 
 ## How to cite
 
 Kreutzer, S., Burow, C., 2026. analyse_FadingMeasurement(): Analyse
 fading measurements and returns the fading rate per decade (g-value).
-Function version 0.1.28. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
+Function version 0.1.29. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
 M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -246,8 +245,8 @@ fading for feldspar IRSL using SAR. Radiation Measurements 37, 487-492.
 
 Huntley, D.J., Lamothe, M., 2001. Ubiquity of anomalous fading in
 K-feldspars and the measurement and correction for it in optical dating.
-Canadian Journal of Earth Sciences 38, 1093-1106. doi:
-`10.1139/cjes-38-7-1093`
+Canadian Journal of Earth Sciences 38, 1093-1106.
+[doi:10.1139/cjes-38-7-1093](https://doi.org/10.1139/cjes-38-7-1093)
 
 Kars, R.H., Wallinga, J., Cohen, K.M., 2008. A new approach towards
 anomalous fading correction for feldspar IRSL dating-tests on samples in
@@ -271,7 +270,6 @@ Christoph Burow, University of Cologne (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## load example data (sample UNIL/NB123, see ?ExampleData.Fading)
 data("ExampleData.Fading", envir = environment())
 
@@ -288,17 +286,17 @@ n.MC = 10)
 #> 
 #> [analyse_FadingMeasurement()]
 #> 
-#>  n.MC:    10
-#>  tc:  3.78e+02 s
-#> ---------------------------------------------------
-#> T_0.5 interpolated:   NA
-#> T_0.5 predicted:  4e+11
-#> g-value:      5.18 ± 1.1 (%/decade)
-#> g-value (norm. 2 days):   6.01 ± 1.13 (%/decade)
-#> ---------------------------------------------------
-#> rho':             3.75e-06 ± 5.43e-07
-#> log10(rho'):      -5.43 ± 0.06
-#> ---------------------------------------------------
+#>  n.MC:                      10
+#>  tc [s]:                    3.78e+02
+#>  ----------------------------------------------
+#>  T_0.5 interpolated:        NA
+#>  T_0.5 predicted:           4e+11
+#>  g-value [%/decade]:        5.18 ± 0.8
+#>  g-value (norm. 2 days) [%/decade]: 6.01 ± 0.82
+#>  ----------------------------------------------
+#>  rho':                      4.12e-06 ± 5.86e-07
+#>  log10(rho'):               -5.38 ± 0.06
+#>  ----------------------------------------------
 
 ##(3) this can be further used in the function
 ## to correct the age according to Huntley & Lamothe, 2001
@@ -312,15 +310,15 @@ n.MC = 10)
 #> 
 #>  >> Fading correction according to Huntley & Lamothe (2001)
 #> 
-#>  .. used g-value:    5.182 ± 1.099 %/decade
-#>  .. used tc:     1.198e-08 ka
-#>  .. used kappa:      0.0225 ± 0.0048
+#>  used g-value [%/decade]:   5.182 ± 0.799
+#>  used tc [ka]:              1.198e-08
+#>  used kappa:                0.0225 ± 0.0035
 #>  ----------------------------------------------
-#>  seed:            NA
-#>  n.MC:           10
-#>  observations:       10
+#>  seed:                      NA
+#>  n.MC:                      10
+#>  observations:              10
 #>  ----------------------------------------------
-#>  Age (faded):        100 ka ± 2 ka
-#>  Age (corr.):        203.0812 ka ± 56.8557 ka
+#>  Age (faded) [ka]:          100 ± 2
+#>  Age (corr.) [ka]:          203.0812 ± 65.8221
 #>  ---------------------------------------------- 
 ```

@@ -99,7 +99,6 @@ variations. Radiation Measurements 23, pp. 497-500.
 ## Examples
 
 ``` r
-
-##load data
+## load data
 data(BaseDataSet.CosmicDoseRate)
 ```

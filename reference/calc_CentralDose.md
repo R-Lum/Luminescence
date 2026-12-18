@@ -58,7 +58,7 @@ calc_CentralDose(data, sigmab = 0, log = TRUE, plot = TRUE, ...)
 
 ## Value
 
-Returns a plot (*optional*) and terminal output. In addition an
+Returns a plot (*optional*) and terminal output. In addition, an
 [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
 object is returned containing the following elements:
 
@@ -90,18 +90,18 @@ The output should be accessed using the function
 
 ## Function version
 
-1.6
+1.7
 
 ## How to cite
 
 Burow, C., 2026. calc_CentralDose(): Apply the central age model (CAM)
 after Galbraith et al. (1999) to a given De distribution. Function
-version 1.6. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
+version 1.7. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
 Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A.,
 Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J.,
 Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -155,7 +155,6 @@ Team
 ## Examples
 
 ``` r
-
 ##load example data
 data(ExampleData.DeValues, envir = environment())
 

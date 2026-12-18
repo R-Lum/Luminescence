@@ -53,7 +53,8 @@ option `export = FALSE` a list comprising objects of type
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
@@ -64,12 +65,11 @@ Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A.,
 Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J.,
 Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 if (FALSE) { # \dontrun{
 ##select your BIN-file
 file <- file.choose()

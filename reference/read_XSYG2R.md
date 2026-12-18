@@ -9,8 +9,8 @@ R.
 read_XSYG2R(
   file,
   recalculate.TL.curves = TRUE,
-  n_records = NULL,
-  fastForward = FALSE,
+  n_sequences = NULL,
+  fastForward = TRUE,
   import = TRUE,
   pattern = "\\.xsyg",
   auto_linearity_correction = FALSE,
@@ -37,30 +37,33 @@ read_XSYG2R(
   the time vs. count TL curve. Select `FALSE` to import the raw data
   delivered by the lexsyg. Works for TL curves and spectra.
 
-- n_records:
+- n_sequences:
 
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  number of records to be imported; by default the function attempts to
-  import all records.
+  number of sequences to be imported; by default the function attempts
+  to import all sequences.
 
 - fastForward:
 
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): if
-  `TRUE` for a more efficient data processing only a list of
+  [logical](https://rdrr.io/r/base/logical.html) (*with default*):
+  whether a list of
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
-  objects is returned.
+  objects is returned for a more efficient data processing (`TRUE` by
+  default). It is ignored if `import = FALSE`.
 
 - import:
 
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): if
-  set to `FALSE`, only the XSYG file structure is shown.
+  [logical](https://rdrr.io/r/base/logical.html) (*with default*):
+  whether to read and import the file content (`TRUE` by default). If
+  set to `FALSE`, only the XSYG file structure is returned.
 
 - pattern:
 
   [character](https://rdrr.io/r/base/character.html) (*with default*):
   regular expression pattern passed to
   [list.files](https://rdrr.io/r/base/list.files.html) to construct a
-  list of files to read (used only when a path is provided).
+  list of files to read. This is used only when `file` is a path,
+  otherwise it's ignored.
 
 - auto_linearity_correction:
 
@@ -82,19 +85,10 @@ read_XSYG2R(
 
 ## Value
 
-**Using the option `import = FALSE`**
-
-A list consisting of two elements is shown:
-
-- [data.frame](https://rdrr.io/r/base/data.frame.html) with information
-  on file.
-
-- [data.frame](https://rdrr.io/r/base/data.frame.html) with information
-  on the sequences stored in the XSYG file.
-
-**Using the option `import = TRUE` (default)**
-
-A list is provided, the list elements contain:
+By default, a list of
+[RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+objects is returned (one per sequence). However, if
+`fastForward = FALSE`, each element is itself a list containing:
 
 - Sequence.Header:
 
@@ -105,6 +99,10 @@ A list is provided, the list elements contain:
 
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
   containing the curves.
+
+When option `import = FALSE` is used, the function returns a data frame
+containing information on the file and the sequences stored (one per
+row).
 
 ## Details
 
@@ -149,7 +147,7 @@ cases are considered:
 2.  PMT: Photomultiplier tube
 
 3.  Interpolation is done using the function
-    [approx](https://rdrr.io/r/stats/approxfun.html)
+    [stats::approx](https://rdrr.io/r/stats/approxfun.html)
 
 CASE (1): `nrow(matrix(PMT))` \> `nrow(matrix(HE))`
 
@@ -195,13 +193,11 @@ please verify the settings and conduct a manual correction if required.
 
 **Advanced file import**
 
-To allow for a more efficient usage of the function, instead of single
-path to a file just a directory can be passed as input. In this
-particular case the function tries to extract all XSYG-files found in
-the directory and import them all. Using this option internally the
-function constructs as list of the XSYG-files found in the directory.
-Please note no recursive detection is supported as this may lead to
-endless loops.
+To allow for a more efficient usage of the function, instead of a single
+path to a file, just a directory can be passed as input. Using this
+option, the function internally constructs a list of the XSYG files
+found in the directory (and recursively in the directories below it) and
+tries to import them all.
 
 ## Note
 
@@ -210,21 +206,21 @@ specified. Thus, further file operations (merge, export, write) should
 be done using the functions provided with the package `'XML'`.
 
 **So far, no image data import is provided!**  
-Corresponding values in the XSXG file are skipped.
+Corresponding values in the XSYG file are skipped.
 
 ## Function version
 
-0.8.3
+0.8.5
 
 ## How to cite
 
 Kreutzer, S., Colombo, M., 2026. read_XSYG2R(): Import XSYG files into
-R. Function version 0.8.3. In: Kreutzer, S., Burow, C., Dietze, M.,
+R. Function version 0.8.5. In: Kreutzer, S., Burow, C., Dietze, M.,
 Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -237,11 +233,10 @@ XML: <https://en.wikipedia.org/wiki/XML>
 
 ## See also
 
-`'XML'`,
 [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md),
 [RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md),
-[approx](https://rdrr.io/r/stats/approxfun.html),
-[correct_PMTLinearity](https://r-lum.github.io/Luminescence/reference/correct_PMTLinearity.md)
+[correct_PMTLinearity](https://r-lum.github.io/Luminescence/reference/correct_PMTLinearity.md),
+[stats::approx](https://rdrr.io/r/stats/approxfun.html)
 
 ## Author
 
@@ -253,21 +248,11 @@ RLum Developer Team
 ## Examples
 
 ``` r
-
-##(1) import XSYG file to R (uncomment for usage)
-
-#FILE <- file.choose()
-#temp <- read_XSYG2R(FILE)
-
-##(2) additional examples for pure XML import using the package XML
-##    (uncomment for usage)
-
-  ##import entire XML file
-  #FILE <- file.choose()
-  #temp <- XML::xmlRoot(XML::xmlTreeParse(FILE))
-
-  ##search for specific subnodes with curves containing 'OSL'
-  #getNodeSet(temp, "//Sample/Sequence/Record[@recordType = 'OSL']/Curve")
+## (1) import XSYG file to R
+if (FALSE) { # \dontrun{
+FILE <- file.choose()
+temp <- read_XSYG2R(FILE)
+} # }
 
 ##(2) How to extract single curves ... after import
 data(ExampleData.XSYG, envir = environment())

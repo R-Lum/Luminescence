@@ -1,5 +1,480 @@
 # Changelog
 
+## Changes in version 1.4.0 (2026-12-18)
+
+See also the [write-up for Luminescence v1.4.0 on the REPLAY
+website](https://replay.geog.uni-heidelberg.de/post/2026/12/luminescence-release-1.4.0/).
+
+**This version requires R \>=4.5.0**
+
+### Breaking changes
+
+The following S3 methods (deprecated in v1.3.1) have been removed
+([\#1694](https://github.com/R-Lum/Luminescence/issues/1694)):
+
+- `as.data.frame.RLum.Data.*` (use
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
+  instead)
+- `as.list.RLum.*` (use [`as.list()`](https://rdrr.io/r/base/list.html)
+  instead)
+- `as.matrix.RLum.Data.*` (use
+  [`as.matrix()`](https://rdrr.io/r/base/matrix.html) instead)
+- `dim.RLum.Data.*` (use [`dim()`](https://rdrr.io/r/base/dim.html)
+  instead)
+- `hist.RLum.*` (use
+  [`hist()`](https://r-lum.github.io/Luminescence/reference/hist.md)
+  instead)
+- `length.RLum.*`, `length.Risoe.BINfileData`, `length_RLum` (use
+  [`length()`](https://r-lum.github.io/Luminescence/reference/length.md)
+  instead)
+- `merge_RLum.*` (use
+  [`merge_RLum()`](https://r-lum.github.io/Luminescence/reference/merge_RLum.md)
+  instead)
+- `names.RLum.*`, `names.Risoe.BINfileData`, `names_RLum` (use
+  [`names()`](https://r-lum.github.io/Luminescence/reference/names.md)
+  instead)
+- `plot.RLum.*` (use
+  [`plot_RLum()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.md)
+  instead)
+- `summary.RLum.*` (use
+  [`summary()`](https://r-lum.github.io/Luminescence/reference/summary.md)
+  instead)
+
+The following functions are no longer exported, but their functionality
+can be accessed via the
+[`plot_RLum()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.md)
+generic ([\#1775](https://github.com/R-Lum/Luminescence/issues/1775)):
+
+- [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.md)
+- `plot_RLum.Data.Curve()`
+- `plot_RLum.Data.Image()`
+- `plot_RLum.Data.Spectrum()`
+- `plot_RLum.Results()`
+
+The following functions are no longer exported, but their functionality
+can be accessed via the new
+[`bin_RLum()`](https://r-lum.github.io/Luminescence/reference/bin_RLum.md)
+generic ([\#1782](https://github.com/R-Lum/Luminescence/issues/1782)):
+
+- `bin()`
+- `bin.RLum.Data.Curve()`
+- `bin.RLum.Data.Spectrum()`
+- `bin_RLum.Data()`
+
+Function arguments deprecated in v1.2.0 will now produce a deprecation
+error instead of a warning
+([\#1854](https://github.com/R-Lum/Luminescence/issues/1854)).
+
+### New functions
+
+- [`read_XLUM2R()`](https://r-lum.github.io/Luminescence/reference/read_XLUM2R.md)
+  is a new function for importing files in XLUM format. The function is
+  currently in alpha state, as it still needs to undergo further testing
+  to ensure correctness for all inputs. More functionality regarding
+  XLUM is implemented in the `xlum` package, available on CRAN
+  ([\#1710](https://github.com/R-Lum/Luminescence/issues/1710)).
+
+- [`write_RLum2XLUM()`](https://r-lum.github.io/Luminescence/reference/write_RLum2XLUM.md)
+  is a new generic function. No methods for this generic are currently
+  implemented in `Luminescence`, but they will be provided by a future
+  release of the `xlum` package
+  ([\#1828](https://github.com/R-Lum/Luminescence/issues/1828)).
+
+### Bugfixes and changes
+
+#### `analyse_FadingMeasurement()`
+
+- The upper bound returned in the `T_0.5_PREDICTED.UPPER` column of the
+  `fading_results` data frame is now correct, instead of being a copy of
+  the lower bound
+  ([\#1892](https://github.com/R-Lum/Luminescence/issues/1892)).
+
+- The function no longer crashes when the time since irradiation column
+  contains a 0, but fails gracefully returning `NA` values in the result
+  data frame
+  ([\#1894](https://github.com/R-Lum/Luminescence/issues/1894)).
+
+#### `analyse_IRSAR.RF()`
+
+- Fit models with
+  [`minpack.lm::nlsLM()`](https://rdrr.io/pkg/minpack.lm/man/nlsLM.html)
+  instead of using [`nls()`](https://rdrr.io/r/stats/nls.html) and the
+  `port` algorithm. This should have no user-visible effects, other than
+  better and more reliable fitting when `method = "FIT"` is chosen
+  ([\#1748](https://github.com/R-Lum/Luminescence/issues/1748)).
+
+- The function validates more strictly the `vslide_range` option. As a
+  result, assigning more than two values will now produce an error
+  instead of a warning
+  ([\#1794](https://github.com/R-Lum/Luminescence/issues/1794)).
+
+- The `test_parameters` argument no longer causes a crash when `object`
+  is a list
+  ([\#1796](https://github.com/R-Lum/Luminescence/issues/1796)).
+
+- When the `curves_bounds` threshold was exceeded with `method = "FIT"`,
+  `DE.STATUS` was previously set either to “VALUE OUT OF BOUNDS” or
+  “FAILED” depending on whether the plot was generated or not. Now it is
+  consistently set to “FAILED” in such cases
+  ([\#1802](https://github.com/R-Lum/Luminescence/issues/1802)).
+
+#### `analyse_pIRIRSequence()`
+
+- The recuperation rate points were incorrectly drawn in the “Rejection
+  criteria” panel
+  ([\#1876](https://github.com/R-Lum/Luminescence/issues/1876)).
+
+#### `analyse_SAR.CWOSL()`
+
+- The `plot_onePage` argument now defaults to `TRUE` as this turned out
+  to be a more meaningful default value than `FALSE`.
+
+- Setting any of the rejection criteria to `NULL` no longer causes a
+  crash, but is equivalent to setting them to `NA`, that is they are
+  calculated but not considered in the rejection status
+  ([\#1883](https://github.com/R-Lum/Luminescence/issues/1883)).
+
+#### `as.data.frame()`
+
+- The function no longer crashes when called on an empty
+  `Risoe.BINfileData` object
+  ([\#1789](https://github.com/R-Lum/Luminescence/issues/1789)).
+
+#### `bin_RLum()`
+
+- The function no longer throws an error when applied to an empty
+  `RLum.Data.Spectrum` object, but returns the object itself. This
+  uniforms the behaviour to the one used when handling `RLum.Data.Curve`
+  objects.
+
+- The function no longer crashes on an `RLum.Data.Spectrum` object with
+  no row or column names, but assigns arbitrary names before proceeding
+  ([\#1798](https://github.com/R-Lum/Luminescence/issues/1798)).
+
+#### `calc_FastRatio()`
+
+- The function no longer crashes when a data frame with more than two
+  columns is provided as input object and `plot = TRUE`
+  ([\#1808](https://github.com/R-Lum/Luminescence/issues/1808)).
+
+- The function now emits a clearer warning message when the counts are
+  not decreasing
+  ([\#1885](https://github.com/R-Lum/Luminescence/issues/1885)).
+
+#### `calc_gSGC()`
+
+- The `gSGC.parameters` argument is validated to check that all expected
+  parameters are provided
+  ([\#1863](https://github.com/R-Lum/Luminescence/issues/1863)).
+
+- The function no longer uses a hardcoded value for the
+  [`uniroot()`](https://rdrr.io/r/stats/uniroot.html) search interval,
+  but takes the range defined for the chosen `gSGC.type` or provided via
+  `gSGC.parameters`
+  ([\#1865](https://github.com/R-Lum/Luminescence/issues/1865)).
+
+#### `calc_gSGC_feldspar()`
+
+- The `gSGC.parameters` argument is validated to check that all expected
+  parameters are provided
+  ([\#1863](https://github.com/R-Lum/Luminescence/issues/1863)).
+
+- The function now reads the `D2` and `D2_err` set via `gSGC.parameters`
+  as expected
+  ([\#1867](https://github.com/R-Lum/Luminescence/issues/1867)).
+
+#### `calc_Huntley2006()`
+
+- The function used to start a parallel cluster also when only one core
+  was used (which is the default), which incurred an unnecessary cost.
+  Now this is started only when multiple cores are requested, thus
+  bringing a small speedup in the default case
+  ([\#1841](https://github.com/R-Lum/Luminescence/issues/1841)).
+
+- The function no longer crashes when
+  [`fit_DoseResponseCurve()`](https://r-lum.github.io/Luminescence/reference/fit_DoseResponseCurve.md)
+  fails with an error
+  ([\#1848](https://github.com/R-Lum/Luminescence/issues/1848)).
+
+#### `calc_OSLLxTxRatio()`
+
+- The `@info` slot is now populated correctly also in alternate mode,
+  instead of being appended to the `@data` slot
+  ([\#1878](https://github.com/R-Lum/Luminescence/issues/1878)).
+
+#### `extract_IrradiationTimes()`
+
+- The function correctly ignores the `file.BINX` argument instead of
+  crashing when the input is an `RLum.Analysis` object
+  ([\#1874](https://github.com/R-Lum/Luminescence/issues/1874)).
+
+#### `fit_DoseResponseCurve()`
+
+- The new `fit.IndexRegPoints` replaces both `fit.NumberRegPoints` and
+  `fit.NumberRegPointsReal`. This accepts the indices of the
+  regeneration points to be used in fitting, thus providing a quick way
+  to check for the impact of additional regeneration points. The older
+  arguments will raise a deprecation warning and will be ignored
+  ([\#1762](https://github.com/R-Lum/Luminescence/issues/1762)).
+
+- The progress bar during the Monte Carlo iteration is now shown for all
+  fit methods, while before it only appear for `"QDR"`, `"SSE+LIN"` and
+  `"DSE"`. To disable it, set `txtProgressBar = FALSE`
+  ([\#1791](https://github.com/R-Lum/Luminescence/issues/1791)).
+
+- Method `DSE` returned spurious `D01` and `D02` values when the fit
+  failed ([\#1800](https://github.com/R-Lum/Luminescence/issues/1800)).
+
+- The Monte Carlo samples were previously generated by drawing 10,000
+  normal values and then resampling with replacement to produce `n.MC`
+  points. This was unnecessary and artificially limited the number of
+  distinct samples to 10,000 when `n.MC > 10000`. Now `n.MC` random
+  points are drawn directly. Note that since the random number stream is
+  used differently, results produced with a fixed seed will not be
+  identical to those from earlier versions
+  ([\#1840](https://github.com/R-Lum/Luminescence/issues/1840)).
+
+#### `fit_SurfaceExposure()`
+
+- The function handled incorrectly the optional error column when the
+  input is provided as list (to activate the global fit), causing the
+  model not to fit if a column of errors was provided in the input data
+  frames ([\#1872](https://github.com/R-Lum/Luminescence/issues/1872)).
+
+#### `get_RLum()`
+
+- When applied to a list with a `class` argument matching none of the
+  list elements, the `class` filter was silently ignored. The filter is
+  now always applied, so such a call returns an empty list instead of
+  the unfiltered contents
+  ([\#1778](https://github.com/R-Lum/Luminescence/issues/1778)).
+
+#### `import_Data()`
+
+- The `verbose` argument was not respected, and all output was
+  suppressed independently of its setting. This was a regression
+  introduced in v1.2.0
+  ([\#1816](https://github.com/R-Lum/Luminescence/issues/1816)).
+
+#### `merge_RLum()`
+
+- The function no longer crashes when attempting to merge an empty
+  `RLum.Data.Spectrum` object
+  ([\#1771](https://github.com/R-Lum/Luminescence/issues/1771)).
+
+- The function is now implemented as an S4 generic that allows automatic
+  dispatch according to the type of elements being merged. This means
+  that external packages can now fully overload it for their own classes
+  ([\#1769](https://github.com/R-Lum/Luminescence/issues/1769)).
+
+- Merging of more than two `RLum.Data.Spectrum` objects produced an
+  incorrect result when `merge.method` was one of `-`, `*` or `/`
+  ([\#1773](https://github.com/R-Lum/Luminescence/issues/1773)).
+
+- The function no longer raises a warning when the list of objects to
+  merge is empty or contains only one element. In such cases, a `NULL`
+  is returned (this is unchanged from before) and a simple message is
+  printed ([\#1810](https://github.com/R-Lum/Luminescence/issues/1810)).
+
+#### `plot_AbanicoPlot()`
+
+- Improve validation of the `polygon.col` and `grid.col` arguments to
+  avoid crashes. Note that setting them to `"none"` is no longer
+  supported, and they should instead be set to `NA` to disable those
+  plot elements
+  ([\#1859](https://github.com/R-Lum/Luminescence/issues/1859)).
+
+#### `plot_DoseResponseCurve()`
+
+- The presence of a repeated zero-dose point caused the plot not to
+  print the last dose point in `mode = "alternate"`. This was a
+  regression partially introduced in v1.0.0
+  ([\#1762](https://github.com/R-Lum/Luminescence/issues/1762)).
+
+- Repeated regenerated points were plotted twice: once as a normal dose
+  (full circle), then as a repeated dose (triangle). Also repeated
+  zero-dose points were overplotted with two different symbols. Now each
+  point appears only once in the plot: only the first zero-dose point is
+  plotted as a reg 0 point (empty circle if `mode == "interpolation"`),
+  repeated points (zero-dose or not) are plotted only as a repeated
+  point (triangle), while the rest are considered regenerated dose
+  points ([\#1766](https://github.com/R-Lum/Luminescence/issues/1766)).
+
+- The function better validates the `log` argument, and silently ignores
+  any values other that `"x"` and `"y"`
+  ([\#1844](https://github.com/R-Lum/Luminescence/issues/1844)).
+
+- The computation of the x-axis limits now includes the calculated De,
+  so it will no longer be clipped when the De greatly exceeds the
+  largest regenerated dose
+  ([\#1887](https://github.com/R-Lum/Luminescence/issues/1887)).
+
+- The computation of the y-axis limit now tries harder not to clip the
+  error bars
+  ([\#1890](https://github.com/R-Lum/Luminescence/issues/1890)).
+
+#### `plot_DRTResults()`
+
+- When `preheat` values were provided in combination with
+  `boxplot = TRUE`, the x-axis showed out of order ticks if the preheat
+  values were unordered
+  ([\#1804](https://github.com/R-Lum/Luminescence/issues/1804)).
+
+- The `summary` argument was not respected when `preheat` values were
+  provided and `boxplot = FALSE`
+  ([\#1806](https://github.com/R-Lum/Luminescence/issues/1806)).
+
+#### `plot_RadialPlot()`
+
+- Improve validation of the `bar.col` and `grid.col` arguments to avoid
+  crashes. Note that setting them to `"none"` is no longer supported,
+  and they should instead be set to `NA` to disable those plot elements
+  ([\#1859](https://github.com/R-Lum/Luminescence/issues/1859)).
+
+#### `plot_RLum()`
+
+- The function is now implemented as an S4 generic that allows automatic
+  dispatch according to the type of elements being plotted. This means
+  that external packages can now fully overload it for their own classes
+  ([\#1775](https://github.com/R-Lum/Luminescence/issues/1775)).
+
+#### `plot_RLum.Analysis()`
+
+- Using the `sub_title` graphical parameter (accepted via …) will raise
+  a deprecation warning and be ignored; the more standard `sub`
+  parameter should be used instead. As a consequence, the `subset`
+  argument must be spelled out in full and can no longer be abbreviated
+  to `sub` or anything else
+  ([\#1776](https://github.com/R-Lum/Luminescence/issues/1776)).
+
+#### `plot_RLum.Data.Image()`
+
+- The function better documents and validates the `zlim_image` and
+  `stretch` arguments
+  ([\#1880](https://github.com/R-Lum/Luminescence/issues/1880)).
+
+#### `plot_RLum.Data.Spectrum()`
+
+- The function could not plot objects containing only integer counts in
+  the spectrum due to overly-stringent validation
+  ([\#1780](https://github.com/R-Lum/Luminescence/issues/1780)).
+
+#### `read_BIN2R()`
+
+- The `pattern` argument is now validated to be a single string to avoid
+  the [`dir()`](https://rdrr.io/r/base/list.files.html) behaviour of
+  silently ignoring all but the first pattern
+  ([\#1751](https://github.com/R-Lum/Luminescence/issues/1751)).
+
+- The `pattern` argument is no longer ignored when `file` contains more
+  than one input files or directories
+  ([\#1753](https://github.com/R-Lum/Luminescence/issues/1753)).
+
+- The function could get trapped in an infinite loop if any records
+  declares to have size 0
+  ([\#1759](https://github.com/R-Lum/Luminescence/issues/1759)).
+
+- If `position` was specified but not all the provided positions were
+  present in the file, then all curves were returned instead of only
+  those with matching positions. Now `position` is always respected,
+  even when no positions match, in which case an empty object is
+  returned ([\#1784](https://github.com/R-Lum/Luminescence/issues/1784);
+  thanks to Annette Kadereit for reporting).
+
+- The `keep.empty` and `fastForward` arguments were previously not
+  respected when an empty object was produced (for example, when
+  selecting positions not present in the BIN file), and an empty
+  `Risoe.BINfileData` object was always returned. Now an empty result is
+  handled consistently with a regular import: `keep.empty = FALSE`
+  returns `NULL`, and `fastForward = TRUE` returns a list with an empty
+  `RLum.Analysis` object
+  ([\#1792](https://github.com/R-Lum/Luminescence/issues/1792); thanks
+  to Annette Kadereit for reporting).
+
+- The default value for the `fastForward` argument has been changed to
+  `TRUE`. While technically a breaking change, we expect this not to
+  cause any major problems, as in order to run any analysis function, it
+  is expected to have converted the data into a list of `RLum.Analysis`
+  objects, which is what the `fastForward` argument does
+  ([\#1829](https://github.com/R-Lum/Luminescence/issues/1829)).
+
+#### `read_SPE2R()`
+
+- The objects produced by the function will now contain `recordType` set
+  to `custom (NA)` instead of `Spectrum` or `Image` to better conform to
+  the values allowed by the XLUM specification
+  ([\#1837](https://github.com/R-Lum/Luminescence/issues/1837)).
+
+#### `read_XSYG2R()`
+
+- The `pattern` argument is now validated to be a single string to avoid
+  the [`dir()`](https://rdrr.io/r/base/list.files.html) behaviour of
+  silently ignoring all but the first pattern
+  ([\#1751](https://github.com/R-Lum/Luminescence/issues/1751)).
+
+- The `pattern` argument is no longer ignored when `file` contains more
+  than one input files or directories
+  ([\#1753](https://github.com/R-Lum/Luminescence/issues/1753)).
+
+- The `auto_linearity_correction` was not correctly applied when the
+  input was a list of XSYG files
+  ([\#1812](https://github.com/R-Lum/Luminescence/issues/1812)).
+
+- The function no longer crashes on files containing a completely empty
+  `<Curve>`, `<Record>` or `<Sample>` node
+  ([\#1818](https://github.com/R-Lum/Luminescence/issues/1818),
+  [\#1821](https://github.com/R-Lum/Luminescence/issues/1821),
+  [\#1825](https://github.com/R-Lum/Luminescence/issues/1825)).
+
+- The `n_records` argument has been renamed to `n_sequences` for
+  clarity, as it operates at the sequence rather than at the record
+  level ([\#1820](https://github.com/R-Lum/Luminescence/issues/1820)).
+
+- The default value for the `fastForward` argument has been changed to
+  `TRUE`. While technically a breaking change, we expect this not to
+  cause any major problems, as in order to run any analysis function, it
+  is expected to have converted the data into a list of `RLum.Analysis`
+  objects, which is what the `fastForward` argument does
+  ([\#1829](https://github.com/R-Lum/Luminescence/issues/1829)).
+
+- When `import = FALSE`, now the function always returns a data frame
+  with information on the XSYG file and the sequence stored in it,
+  independently of the setting of the `fastForward` argument
+  ([\#1833](https://github.com/R-Lum/Luminescence/issues/1833)).
+
+#### `set_RLum()`
+
+- When the function is used to extend an existing `RLum.Analysis`
+  object, the `.pid` slot is now correctly inherited from the source
+  object if not provided explicitly
+  ([\#1814](https://github.com/R-Lum/Luminescence/issues/1814)).
+
+- When the function is used to create `RLum.Data.Curve`,
+  `RLum.Data.Image` or `RLum.Data.Spectrum` objects, the `recordType`
+  slot is set to `NA_character_`, unless specified otherwise.
+  `RLum.Data` objects converted from matrix or array are given
+  `recordType = "custom (NA)"`. This was done so that the first term
+  matches one of the valid values for this attribute as specified in the
+  XLUM specification
+  ([\#1837](https://github.com/R-Lum/Luminescence/issues/1837)).
+
+- When the function creates an empty object of one of the `RLum.Data`
+  classes, the `@data` slot is now a matrix (or an array) with zero
+  rows, instead of having a row of zeros (as was the case for
+  `RLum.Data.Curve`) or containing a single `NA` value (for
+  `RLum.Data.Image` and `RLum.Data.Spectrum`). This is mainly an
+  internal change that shouldn’t affect end users
+  ([\#1853](https://github.com/R-Lum/Luminescence/issues/1853)).
+
+### Other changes
+
+- The `recordType` in `ExampleData.RLum.Data.Image` has been updated to
+  be `RF (camera)` instead of `Image`. This was done so that converting
+  the object into XLUM format doesn’t cause unnecessary failures
+  ([\#1837](https://github.com/R-Lum/Luminescence/issues/1837)).
+
+------------------------------------------------------------------------
+
 ## Changes in version 1.3.1 (2026-09-18)
 
 CRAN release: 2026-09-18
@@ -51,12 +526,12 @@ website](https://replay.geog.uni-heidelberg.de/post/2026/09/luminescence-release
   | `as.list.RLum.*` | [`as.list()`](https://rdrr.io/r/base/list.html) |
   | `as.matrix.RLum.Data.*` | [`as.matrix()`](https://rdrr.io/r/base/matrix.html) |
   | `dim.RLum.Data.*` | [`dim()`](https://rdrr.io/r/base/dim.html) |
-  | `hist.RLum.*` | [`hist()`](https://rdrr.io/r/graphics/hist.html) |
-  | `length_RLum`, `length.RLum.*` | [`length()`](https://rdrr.io/r/base/length.html) |
+  | `hist.RLum.*` | [`hist()`](https://r-lum.github.io/Luminescence/reference/hist.md) |
+  | `length_RLum`, `length.RLum.*` | [`length()`](https://r-lum.github.io/Luminescence/reference/length.md) |
   | `merge_RLum.*`, `merge.RLum.*` | [`merge_RLum()`](https://r-lum.github.io/Luminescence/reference/merge_RLum.md) |
-  | `names_RLum`, `names.RLum.*` | [`names()`](https://rdrr.io/r/base/names.html) |
+  | `names_RLum`, `names.RLum.*` | [`names()`](https://r-lum.github.io/Luminescence/reference/names.md) |
   | `plot.RLum.*` | [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
-  | `summary.RLum.Data.*` | [`summary()`](https://rdrr.io/r/base/summary.html) |
+  | `summary.RLum.Data.*` | [`summary()`](https://r-lum.github.io/Luminescence/reference/summary.md) |
 
 - The Monte Carlo error in
   [`fit_DoseResponseCurve()`](https://r-lum.github.io/Luminescence/reference/fit_DoseResponseCurve.md)
@@ -160,7 +635,8 @@ website](https://replay.geog.uni-heidelberg.de/post/2026/09/luminescence-release
 #### `analyse_SAR.NCF()`
 
 - The `object` argument is now better validated
-  ([\#1657](https://github.com/R-Lum/Luminescence/issues/1657), 1732).
+  ([\#1657](https://github.com/R-Lum/Luminescence/issues/1657),
+  [\#1732](https://github.com/R-Lum/Luminescence/issues/1732)).
 
 #### `analyse_SAR.TL()`
 
@@ -455,12 +931,10 @@ website](https://replay.geog.uni-heidelberg.de/post/2026/09/luminescence-release
 
 - Functions
   [`plot_AbanicoPlot()`](https://r-lum.github.io/Luminescence/reference/plot_AbanicoPlot.md)
-  and
-  [`plot_RLum.Data.Curve()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Curve.md)
-  gained a hidden `.shiny` flag which can be set in combination with
-  `interactive = TRUE` to return the `plotly` object instead of printing
-  it. This was added to improve the interactive functionality within the
-  `RLumShiny` package.
+  and `plot_RLum.Data.Curve()` gained a hidden `.shiny` flag which can
+  be set in combination with `interactive = TRUE` to return the `plotly`
+  object instead of printing it. This was added to improve the
+  interactive functionality within the `RLumShiny` package.
 
 ------------------------------------------------------------------------
 
@@ -1292,7 +1766,7 @@ for more information and advice on how to deal with these changes.
 #### `analyse_FadingMeasurement()`
 
 - The plots were affected by a bug in
-  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.md),
+  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.md),
   so that the output was unnecessarily split over two pages
   ([\#1247](https://github.com/R-Lum/Luminescence/issues/1247)).
 
@@ -1600,7 +2074,7 @@ for more information and advice on how to deal with these changes.
   range, which can happen if the input data is misspecified
   ([\#1295](https://github.com/R-Lum/Luminescence/issues/1295)).
 
-#### `correct_PMTLinerarity()`
+#### `correct_PMTLinearity()`
 
 - The function, introduced in v1.1.2, unintentionally came with a major
   flaw, in that it did nothing on a single `RLum.Data.Curve()` object
@@ -1754,7 +2228,7 @@ for more information and advice on how to deal with these changes.
 
 - The scaling of the subtitle by `cex` didn’t account of the `par.local`
   argument, thus affecting curve plots generated by
-  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.md)
+  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.md)
   ([\#1347](https://github.com/R-Lum/Luminescence/issues/1347)).
 
 #### `plot_RLum.Data.Spectrum()`
@@ -1909,7 +2383,7 @@ for more information and advice on how to deal with these changes.
   normalise by the minimum value (`"min"`), the first value (`"first"`),
   the channel length (`"intensity"`) or a positive number (e.g, 2.2).
   These new settings are automatically available to
-  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.md)
+  [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.md)
   and the `plot_RLum.Data.*()` functions
   ([\#1250](https://github.com/R-Lum/Luminescence/issues/1250),
   [\#1300](https://github.com/R-Lum/Luminescence/issues/1300)).

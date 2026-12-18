@@ -165,7 +165,7 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -199,10 +199,7 @@ RLum Developer Team
 ## Examples
 
 ``` r
-
 ##load data
-##ExampleData.BINfileData contains two BINfileData objects
-##CWOSL.SAR.Data and TL.SAR.Data
 data(ExampleData.BINfileData, envir = environment())
 
 ##transform the values from the first position in a RLum.Analysis object
@@ -231,13 +228,12 @@ results_corr <- calc_Lamothe2003(
 #> 
 #> [calc_Lamothe2003()] 
 #> 
-#>  Used g_value:        2.36  ±  0.6 %/decade 
+#>  Used g_value [%/decade]:   2.36 ± 0.6
 #> 
-#>  Fading_C:        0.785  ±  0.055 
-#>  Corrected Ln/Tn:     5.515  ±  0.391 
-#>  Corrected De:        474.99  ±  73.44  Gy 
-#> --------------------------------------------------------
-#>  Corrected Age:       283.41  ±  53.35  ka 
-#> --------------------------------------------------------
-
+#>  Fading_C:                  0.785 ± 0.055
+#>  Corrected Ln/Tn:           5.515 ± 0.391
+#>  Corrected De [Gy]:         474.99 ± 73.18
+#>  ----------------------------------------------
+#>  Corrected Age [ka]:        283.41 ± 53.23
+#>  ----------------------------------------------
 ```

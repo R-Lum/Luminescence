@@ -15,8 +15,9 @@ the source nuclide (in days), `t` is the time since source calibration
 (in days), and \\\log(2) / T.1/2\\ equals the decay constant lambda.
 
 Information on the date of measurements may be taken from the data's
-original .BIN file (using e.g., `BINfile <- Luminescence::read_BIN2R()`
-and the slot `BINfile@METADATA$DATE`).
+original .BIN file (using e.g.,
+`bin <- read_BIN2R(..., fastForward = FALSE)` and the slot
+`bin@METADATA$DATE`).
 
 **Allowed source types and related values**
 
@@ -135,7 +136,7 @@ C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -157,7 +158,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ##(1) Simple function usage
 ##Basic calculation of the dose rate for a specific date
 dose.rate <-  calc_SourceDoseRate(

@@ -1,9 +1,8 @@
 # Example data from a SAR OSL and SAR TL measurement for the package Luminescence
 
-Example data from a SAR OSL and TL measurement for package Luminescence
-directly extracted from a Risoe BIN-file and provided in an object of
-type
-[Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
+Example data from a SAR OSL and TL measurement extracted directly from a
+Risoe BIN-file and provided as an object of type
+[Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md).
 
 ## Format
 
@@ -43,8 +42,10 @@ list of vectors of the measured data (usually count values).
 ## Note
 
 Please note that this example data cannot be exported to a BIN-file
-using the function `writeR2BIN` as it was generated and implemented in
-the package long time ago. In the meantime the BIN-file format changed.
+using function
+[write_R2BIN](https://r-lum.github.io/Luminescence/reference/write_R2BIN.md)
+as it was generated and implemented in the package long time ago. In the
+meantime the BIN-file format changed.
 
 ## Version
 
@@ -59,7 +60,6 @@ the package long time ago. In the meantime the BIN-file format changed.
 ## Examples
 
 ``` r
-
 ## show first 5 elements of the METADATA and DATA elements in the terminal
 data(ExampleData.BINfileData, envir = environment())
 CWOSL.SAR.Data@METADATA[1:5,]

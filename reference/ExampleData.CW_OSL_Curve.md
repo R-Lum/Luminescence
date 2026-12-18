@@ -45,7 +45,6 @@ components. Radiation Measurements 47, 752-758.
 ## Examples
 
 ``` r
-
 data(ExampleData.CW_OSL_Curve, envir = environment())
 plot(ExampleData.CW_OSL_Curve)
 

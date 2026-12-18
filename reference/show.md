@@ -1,6 +1,9 @@
 # Show the structure of RLum-class and Risoe.BINfileData-class objects
 
-Show the structure of RLum-class and Risoe.BINfileData-class objects
+The function shows the structure of
+[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md) and
+[Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
+objects.
 
 ## Usage
 

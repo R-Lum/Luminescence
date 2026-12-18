@@ -1,12 +1,12 @@
 # General setter function for Risoe.BINfileData objects
 
-The function provides a generalised access point for specific
+Constructs an empty
 [Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
-objects. Depending on the input object, the corresponding function will
-be selected. Allowed arguments can be found in the documentations of the
-corresponding
-[Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
-class.
+object, which can then be filled with the supplied metadata and data.
+Objects of this class are normally produced as output of
+[read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md)
+(with argument `fastForward = FALSE`); this constructor is intended for
+internal use only.
 
 ## Usage
 
@@ -22,15 +22,18 @@ set_Risoe.BINfileData(
 
 - METADATA:
 
-  x
+  [data.frame](https://rdrr.io/r/base/data.frame.html) (*with default*):
+  metadata information for each curve.
 
 - DATA:
 
-  x
+  [list](https://rdrr.io/r/base/list.html) (*with default*): numeric
+  vectors with the count data, one per row of `METADATA`.
 
 - .RESERVED:
 
-  x
+  [list](https://rdrr.io/r/base/list.html) (*with default*): list of
+  undocumented raw values for internal use only.
 
 ## Value
 
@@ -40,7 +43,7 @@ object.
 
 ## Function version
 
-0.1
+0.1.0
 
 ## See also
 
@@ -54,9 +57,20 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## How to cite
 
 Kreutzer, S., 2026. set_Risoe.BINfileData(): General setter function for
-Risoe.BINfileData objects. Function version 0.1. In: Kreutzer, S.,
+Risoe.BINfileData objects. Function version 0.1.0. In: Kreutzer, S.,
 Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
+
+## Examples
+
+``` r
+## create an empty Risoe.BINfileData object
+set_Risoe.BINfileData()
+#> 
+#> [Risoe.BINfileData object]
+#> 
+#>  >> This object is empty!<<
+```

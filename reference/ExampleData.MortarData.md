@@ -18,8 +18,7 @@ unpublished data
 ## Examples
 
 ``` r
-
-##load data
+## load data
 data(ExampleData.MortarData, envir = environment())
 
 ##plot data

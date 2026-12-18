@@ -100,8 +100,8 @@ objects.
 
 ## Note
 
-Due to the complex structure of the `RLum` objects itself a coercing to
-standard R data structures will be always loosely!
+Due to the complex structure of `RLum` objects, coercing to standard R
+data structures will be always lossy.
 
 ## See also
 

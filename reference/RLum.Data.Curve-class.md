@@ -23,7 +23,7 @@ Class for representing luminescence curve data.
 
       set_RLum(class = 'RLum.Data.Curve',
                data = Your.RLum.Data.Curve,
-               recordType = 'never seen before')
+               recordType = "custom")
 
   would just change the `recordType`. Missing arguments the value is
   taken from the input object in 'data' (which is already an
@@ -59,12 +59,12 @@ Objects can be created by calls of the form
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
 showClass("RLum.Data.Curve")
 #> Class "RLum.Data.Curve" [package "Luminescence"]
 #> 
@@ -86,8 +86,8 @@ set_RLum(class = "RLum.Data.Curve")
 #>  [RLum.Data.Curve-class]
 #>   recordType: NA
 #>   curveType: NA
-#>   measured values: 1
-#>   .. range of x-values: 0 0
-#>   .. range of y-values: 0 0 
+#>   measured values: 0
+#>   .. range of x-values: Inf -Inf
+#>   .. range of y-values: Inf -Inf 
 #>   additional info elements: 0 
 ```

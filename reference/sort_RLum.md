@@ -1,10 +1,10 @@
 # Sort data for RLum-class and Risoe.BINfileData-class objects
 
-The function provides a generalised access point for specific
-[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md) and
+The function sorts the records of
+[RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+objects or the curves of
 [Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
-objects. Depending on the input object, the corresponding function will
-be selected.
+objects.
 
 ## Usage
 
@@ -33,7 +33,7 @@ sort_RLum(object, info_element, decreasing = FALSE, ...)
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 - slot:
 
@@ -61,9 +61,12 @@ An object of the same type as the input object provided.
 
 ## Methods (by class)
 
-- `sort_RLum(list)`: Returns a list of sorted
-  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects.
+- `sort_RLum(list)`: Returns a [list](https://rdrr.io/r/base/list.html)
+  with the
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+  elements of the input sorted; elements that are not of class
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+  are returned unchanged.
 
 - `sort_RLum(RLum.Analysis)`: Sorting of `RLum.Data` objects contained
   in this `RLum.Analysis` object. At least one of `slot` and
@@ -102,13 +105,12 @@ S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M.,
 Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 obj <- OSL.SARMeasurement$Sequence.Object[1:9]

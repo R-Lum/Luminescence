@@ -44,7 +44,7 @@ convert_Activity2Concentration(
 Returns an
 [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
 object with a [data.frame](https://rdrr.io/r/base/data.frame.html)
-containing input and newly calculated values. Please not that in the
+containing inputs and newly calculated values. Please not that the
 column header µg/g is written as `mug/g` due to the R requirement to
 maintain packages portable using ASCII characters only.
 
@@ -114,7 +114,7 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -134,7 +134,6 @@ Margret C. Fuchs, Helmholtz-Institute Freiberg for Resource Technology
 ## Examples
 
 ``` r
-
 ##construct data.frame
 data <- data.frame(
  NUCLIDES = c("U-238", "Th-232", "K-40"),

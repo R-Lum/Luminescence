@@ -36,13 +36,13 @@ calc_gSGC(
 
 - gSGC.parameters:
 
-  [list](https://rdrr.io/r/base/list.html) (*optional*): option to
-  provide own function parameters used for fitting as named list.
-  Nomenclature follows Li et al., 2015, i.e.
+  [list](https://rdrr.io/r/base/list.html) (*optional*): custom gSGC
+  parameters used for fitting, provided as a named list. Nomenclature
+  follows Li et al., 2015, i.e.
   `list(A, A.error, D0, D0.error, c, c.error, Y0, Y0.error, range)`,
-  where `range` is defines the interval where the function is considered
-  as valid, e.g. `range = c(0,250)`.  
-  If set, option `gSGC.type` will be ignored.
+  where `range` defines the interval where the function is considered
+  valid, e.g. `range = c(0,250)`. If set, option `gSGC.type` will be
+  ignored.
 
 - n.MC:
 
@@ -93,24 +93,24 @@ will significantly increase the computation time.
 
 ## Function version
 
-0.1.3
+0.1.5
 
 ## How to cite
 
 Kreutzer, S., 2026. calc_gSGC(): Calculate De value based on the gSGC by
-Li et al., 2015. Function version 0.1.3. In: Kreutzer, S., Burow, C.,
+Li et al., 2015. Function version 0.1.5. In: Kreutzer, S., Burow, C.,
 Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 Li, B., Roberts, R.G., Jacobs, Z., Li, S.-H., 2015. Potential of
 establishing a 'global standardised growth curve' (gSGC) for optical
 dating of quartz from sediments. Quaternary Geochronology 27, 94-104.
-doi:10.1016/j.quageo.2015.02.011
+[doi:10.1016/j.quageo.2015.02.011](https://doi.org/10.1016/j.quageo.2015.02.011)
 
 ## See also
 
@@ -126,7 +126,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 results <- calc_gSGC(data = data.frame(
 LnTn =  2.361, LnTn.error = 0.087,
 Lr1Tr1 = 2.744, Lr1Tr1.error = 0.091,
@@ -136,16 +135,16 @@ Dr1 = 34.4))
 #> [calc_gSGC()]
 #>  Corresponding De based on the gSGC
 #> 
-#>  Ln/Tn:       2.361 ± 0.087
-#>  Lr1/Tr1:     2.744 ± 0.091
-#>  Dr1:         34.4
-#>  f(D):        0.787 * (1 - exp(-D /73.9)) + c * D + 0.01791
-#>  n.MC:        100
-#>  ------------------------------ 
-#>  De:     28.43 ± 1.86
-#>  ------------------------------ 
+#>  Ln/Tn:                     2.361 ± 0.087
+#>  Lr1/Tr1:                   2.744 ± 0.091
+#>  Dr1:                       34.4
+#>  f(D):                      0.787 * (1 - exp(-D / 73.9)) + c * D + 0.01791
+#>  n.MC:                      100
+#>  ----------------------------------------------
+#>  De:                        28.43 ± 1.8
+#>  ----------------------------------------------
 
 get_RLum(results, data.object = "De")
 #>         DE DE.ERROR       ETA
-#> 1 28.42881 1.857211 0.1325632
+#> 1 28.42869 1.795732 0.1325632
 ```

@@ -13,7 +13,7 @@ read_BIN2R(
   n.records = NULL,
   zero_data.rm = TRUE,
   duplicated.rm = FALSE,
-  fastForward = FALSE,
+  fastForward = TRUE,
   show.record.number = FALSE,
   txtProgressBar = TRUE,
   forced.VersionNumber = NULL,
@@ -74,12 +74,13 @@ read_BIN2R(
 
 - fastForward:
 
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): if
-  `TRUE` for a more efficient data processing only a list of
+  [logical](https://rdrr.io/r/base/logical.html) (*with default*):
+  whether a list of
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
-  objects is returned instead of a
+  objects is returned for a more efficient data processing (`TRUE` by
+  default). If `FALSE`, a
   [Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
-  object. Can be provided as `list` if `file` is a `list`.
+  object is returned.
 
 - show.record.number:
 
@@ -127,16 +128,21 @@ read_BIN2R(
 
 - ...:
 
-  further arguments that will be passed to the function
+  further arguments that will be passed to
   [Risoe.BINfileData2RLum.Analysis](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData2RLum.Analysis.md).
-  Please note that any matching argument automatically sets
-  `fastForward = TRUE`
+  **Note:** Any matching argument automatically sets
+  `fastForward = TRUE`.
 
 ## Value
 
-Returns an S4
+If `fastForward = TRUE`, a [list](https://rdrr.io/r/base/list.html) of
+[RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+objects is returned (coerced by
+[Risoe.BINfileData2RLum.Analysis](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData2RLum.Analysis.md)).
+
+If `fastForward = FALSE`, a
 [Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
-object containing two slots:
+object containing two slots is returned:
 
 - METADATA:
 
@@ -149,10 +155,10 @@ object containing two slots:
   [vector](https://rdrr.io/r/base/vector.html) of the measured data. The
   ID corresponds to the record ID in METADATA.
 
-If `fastForward = TRUE` an
-[RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
-object is returned (coerced by
-[Risoe.BINfileData2RLum.Analysis](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData2RLum.Analysis.md)).
+`NULL` is returned if no records were imported, or if all records were
+removed during import and `keep.empty = FALSE`. Otherwise, if no records
+remain, an empty object of the class described above is returned
+instead.
 
 Results are returned as a list when multiple files are processed or
 `file` is a list.
@@ -163,31 +169,39 @@ The binary data file is parsed byte by byte following the data structure
 published in the Appendices of the Analyst manual p. 42.
 
 For the general BIN/BINX-file structure, the reader is referred to the
-Risø website: <https://www.fysik.dtu.dk>
+Risø website: <https://luminescence.dk/>.
 
 ## Note
 
 The function works for BIN/BINX-format versions 03, 04, 05, 06, 07 and
 08. The version number depends on the used Sequence Editor.
 
+TL records in BIN/BINX files produced by a Lexsyg reader may not conform
+to the Risø specification, in that they always set the `TOLON`, `TOLOFF`
+and `TOLDELAY` fields to 0. When this occurs, the following message is
+emitted: "BIN/BINX-file non-conform. TL curve may be wrong". In such
+cases, results should be reviewed carefully, as they may be unreliable.
+Ideally, analyses should be performed with the corresponding XSYG files,
+which are unaffected by this issue.
+
 ## Function version
 
-0.19
+0.21
 
 ## How to cite
 
 Kreutzer, S., Fuchs, M.C., Colombo, M., 2026. read_BIN2R(): Import Risø
-BIN/BINX-files into R. Function version 0.19. In: Kreutzer, S., Burow,
+BIN/BINX-files into R. Function version 0.21. In: Kreutzer, S., Burow,
 C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 DTU Nutech, 2016. The Sequence Editor, Users Manual, February, 2016.
-<https://www.fysik.dtu.dk>
+<https://luminescence.dk/docs/SequenceEditor.pdf>
 
 ## See also
 
@@ -211,15 +225,20 @@ based on information provided by Torben Lapp and Karsten Bracht Nielsen
 ## Examples
 
 ``` r
-
 file <- system.file("extdata/BINfile_V8.binx", package = "Luminescence")
-temp <- read_BIN2R(file)
+temp <- read_BIN2R(file, fastForward = FALSE)
 #> 
 #> [read_BIN2R()] Importing ...
 #>  path:  /home/runner/work/_temp/Library/Luminescence/extdata
 #>  file:  BINfile_V8.binx
 #>  n_rec: 2
-#>   |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |===================================                                   |  50%
+  |                                                                            
+  |======================================================================| 100%
 #>   >> 2 records read successfully
 temp
 #> 

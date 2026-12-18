@@ -40,9 +40,13 @@ it can result in an empty object.
 
 ## Methods (by class)
 
-- `remove_RLum(list)`: Returns a list of
+- `remove_RLum(list)`: Returns a
+  [list](https://rdrr.io/r/base/list.html) of
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects where the selected records are stripped
+  objects where the selected records are stripped. Only
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+  elements are processed; all other elements are returned unchanged and
+  elements without records are removed from the returned list.
 
 - `remove_RLum(RLum.Analysis)`: Method to remove records from an
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
@@ -69,7 +73,7 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
@@ -78,7 +82,7 @@ package version 1.3.1. https://r-lum.github.io/Luminescence/
 data(ExampleData.XSYG, envir = environment())
 sar <- OSL.SARMeasurement$Sequence.Object[1:9]
 
-## strop only OSL curves
+## strip only OSL curves
 sar <- remove_RLum(sar, recordType = "OSL")
 sar
 #> 

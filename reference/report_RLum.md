@@ -181,12 +181,11 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 if (FALSE) { # \dontrun{
 ## Example: RLum.Results ----
 
@@ -238,7 +237,7 @@ report_RLum(object = data.curve, file = "~/Data_Curve")
 
 ## Example: Any other object ----
 x <- list(x = 1:10,
-          y = runif(10, -5, 5),
+          y = stats::runif(10, -5, 5),
           z = data.frame(a = LETTERS[1:20], b = dnorm(0:9)),
           NA)
 

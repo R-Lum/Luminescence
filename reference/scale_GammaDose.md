@@ -282,7 +282,7 @@ Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -309,7 +309,7 @@ Archaeology and Archaeometry 13, 1-15.
 
 [ExampleData.ScaleGammaDose](https://r-lum.github.io/Luminescence/reference/ExampleData.ScaleGammaDose.md),
 [BaseDataSet.ConversionFactors](https://r-lum.github.io/Luminescence/reference/BaseDataSet.md),
-[approx](https://rdrr.io/r/stats/approxfun.html),
+[stats::approx](https://rdrr.io/r/stats/approxfun.html),
 [barplot](https://rdrr.io/r/graphics/barplot.html)
 
 ## Author
@@ -323,7 +323,6 @@ Bailiff. , RLum Developer Team
 ## Examples
 
 ``` r
-
 # Load example data
 data("ExampleData.ScaleGammaDose", envir = environment())
 

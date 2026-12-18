@@ -9,7 +9,7 @@ to update an existing BINX-file.
 ``` r
 extract_IrradiationTimes(
   object,
-  file.BINX,
+  file.BINX = NULL,
   recordType = c("irradiation (NA)", "IRSL (UVVIS)", "OSL (UVVIS)", "TL (UVVIS)"),
   return_same_as_input = FALSE,
   compatibility.mode = TRUE,
@@ -35,14 +35,15 @@ extract_IrradiationTimes(
   **Note:** If an
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
   is used, any input for the arguments `file.BINX` and `recordType` will
-  be ignored!
+  be ignored.
 
 - file.BINX:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*): path
   and file name of an existing BINX-file. If a file name is provided the
   file will be updated with the information from the XSYG file in the
-  same folder as the original BINX-file.
+  same folder as the original BINX-file. It is ignored if \`object is an
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md).
 
   **Note:** The XSYG and the BINX-file must originate from the same
   measurement!
@@ -198,18 +199,18 @@ might still be wrong.
 
 ## Function version
 
-0.4.0
+0.4.2
 
 ## How to cite
 
 Kreutzer, S., 2026. extract_IrradiationTimes(): Extract Irradiation
-Times from an XSYG-file or RLum.Analysis object. Function version 0.4.0.
+Times from an XSYG-file or RLum.Analysis object. Function version 0.4.2.
 In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C.,
 Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -244,7 +245,11 @@ irr_times <- extract_IrradiationTimes(xsyg)
 #> [read_XSYG2R()] Importing ...
 #>  path:  /home/runner/work/_temp/Library/Luminescence/extdata
 #>  file:  XSYG_file.xsyg
-#>   |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
 #>   >> 1 of 1 sequence(s) loaded successfully
 irr_times$irr.times
 #>   POSITION             STEP               START DURATION.STEP
@@ -265,7 +270,7 @@ if (FALSE) { # \dontrun{
 file.XSYG <- file.choose()
 file.BINX <- file.choose()
 
-extract_IrradiationTimes(file.XSYG = file.XSYG, file.BINX = file.BINX)
+extract_IrradiationTimes(object = file.XSYG, file.BINX = file.BINX)
 
 # export results additionally to a CSV-file in the same directory as the XSYG-file
 write.table(x = get_RLum(output),

@@ -134,7 +134,7 @@ C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -163,7 +163,6 @@ LIAG - Institute for Applied Geophysics (Germany)
 ## Examples
 
 ``` r
-
 data(ExampleData.MortarData, envir = environment())
 calc_EED_Model(
  data = MortarData,
@@ -176,7 +175,7 @@ calc_EED_Model(
 #> ------------------------------------ 
 #> 
 #>  Maximal Individual Equivalent Dose integrated:  24.75 Gy
-#>  Averaged Corrected Equivalent Dose:  11.45 ± 0.66 Gy
+#>  Averaged Corrected Equivalent Dose:  11.38 ± 0.6 Gy
 
 
 #> 

@@ -24,9 +24,8 @@ website](https://replay.geog.uni-heidelberg.de/).
 
 #### i. Requirements
 
-- *Windows (32/64bit)*:
-  [Rtools](https://cran.r-project.org/bin/windows/Rtools/) (provided by
-  CRAN)
+- *Windows*: [Rtools](https://cran.r-project.org/bin/windows/Rtools/)
+  (provided by CRAN)
 - *macOS*: [Xcode](https://developer.apple.com/) (provided by Apple)
 - *Linux*: [gcc](https://gcc.gnu.org) often comes pre-installed in most
   distributions.
@@ -268,8 +267,8 @@ more details.
   [`coerce(`*`<list>`*`,`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/as.md)
   : as() - RLum-object coercion
 
-- [`bin_RLum.Data()`](https://r-lum.github.io/Luminescence/reference/bin_RLum.Data.md)
-  : Channel binning for RLum.Data-class objects
+- [`bin_RLum()`](https://r-lum.github.io/Luminescence/reference/bin_RLum.md)
+  : Channel binning for RLum-class objects
 
 - [`calc_AliquotSize()`](https://r-lum.github.io/Luminescence/reference/calc_AliquotSize.md)
   : Estimate the amount of grains on an aliquot
@@ -314,8 +313,8 @@ more details.
   : Apply the Huntley (2006) model
 
 - [`calc_IEU()`](https://r-lum.github.io/Luminescence/reference/calc_IEU.md)
-  : Apply the internal-external-uncertainty (IEU) model after Thomsen et
-  al. (2007) to a given De distribution
+  : Apply the internal-external-uncertainty (IEU) model to a given De
+  distribution
 
 - [`calc_Lamothe2003()`](https://r-lum.github.io/Luminescence/reference/calc_Lamothe2003.md)
   : Apply fading correction after Lamothe et al., 2003
@@ -415,6 +414,9 @@ more details.
 - [`correct_PMTLinearity()`](https://r-lum.github.io/Luminescence/reference/correct_PMTLinearity.md)
   : Dead-time (linearity) Correction for Photomultiplier tubes (PMT)
 
+- [`dim(`*`<RLum.Data>`*`)`](https://r-lum.github.io/Luminescence/reference/dim-RLum.Data-method.md)
+  : Retrieve the dimension of an object
+
 - [`extdata`](https://r-lum.github.io/Luminescence/reference/extdata.md)
   : Collection of External Data
 
@@ -457,17 +459,28 @@ more details.
 - [`get_rightAnswer()`](https://r-lum.github.io/Luminescence/reference/get_rightAnswer.md)
   : Function to get the right answer
 
+- [`hist(`*`<RLum.Analysis>`*`)`](https://r-lum.github.io/Luminescence/reference/hist.md)
+  [`hist(`*`<RLum.Data>`*`)`](https://r-lum.github.io/Luminescence/reference/hist.md)
+  [`hist(`*`<RLum.Data.Curve>`*`)`](https://r-lum.github.io/Luminescence/reference/hist.md)
+  [`hist(`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/hist.md)
+  : Simple histograms of RLum-class objects
+
 - [`import_Data()`](https://r-lum.github.io/Luminescence/reference/import_Data.md)
   : Import Luminescence Data into R
 
-- [`length_RLum()`](https://r-lum.github.io/Luminescence/reference/length_RLum.md)
-  : Length retrieval function for RLum-class objects
+- [`length(`*`<RLum.Analysis>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  [`length(`*`<RLum.Data.Curve>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  [`length(`*`<RLum.Data.Image>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  [`length(`*`<RLum.Data.Spectrum>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  [`length(`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  [`length(`*`<Risoe.BINfileData>`*`)`](https://r-lum.github.io/Luminescence/reference/length.md)
+  : Length of RLum-class and Risoe-class objects
 
 - [`melt_RLum()`](https://r-lum.github.io/Luminescence/reference/melt_RLum.md)
   : Melt RLum-class objects into a flat data.frame
 
 - [`merge_RLum()`](https://r-lum.github.io/Luminescence/reference/merge_RLum.md)
-  : General merge function for RLum-class objects
+  : Merge RLum-class objects
 
 - [`merge_Risoe.BINfileData()`](https://r-lum.github.io/Luminescence/reference/merge_Risoe.BINfileData.md)
   : Merge Risoe.BINfileData objects or Risoe BIN-files
@@ -477,8 +490,11 @@ more details.
   [`` `replace_metadata<-`() ``](https://r-lum.github.io/Luminescence/reference/metadata.md)
   : Safe manipulation of object metadata
 
-- [`names_RLum()`](https://r-lum.github.io/Luminescence/reference/names_RLum.md)
-  : Name retrieval function for RLum-class objects
+- [`names(`*`<RLum.Analysis>`*`)`](https://r-lum.github.io/Luminescence/reference/names.md)
+  [`names(`*`<RLum.Data>`*`)`](https://r-lum.github.io/Luminescence/reference/names.md)
+  [`names(`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/names.md)
+  [`names(`*`<Risoe.BINfileData>`*`)`](https://r-lum.github.io/Luminescence/reference/names.md)
+  : Names of RLum-class and Risoe-class objects
 
 - [`normalise_RLum()`](https://r-lum.github.io/Luminescence/reference/normalise_RLum.md)
   : Normalisation of RLum-class objects
@@ -522,27 +538,33 @@ more details.
 - [`plot_OSLAgeSummary()`](https://r-lum.github.io/Luminescence/reference/plot_OSLAgeSummary.md)
   : Plot Posterior OSL-Age Summary
 
-- [`plot_RLum.Analysis()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.md)
+- [`plot_RLum(`*`<RLum.Analysis>`*`)`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.md)
   :
 
   Plot function for an `RLum.Analysis` S4 class object
 
-- [`plot_RLum.Data.Curve()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Curve.md)
-  : Plot function for an RLum.Data.Curve S4 class object
+- [`plot_RLum(`*`<RLum.Data.Curve>`*`)`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Curve-method.md)
+  :
 
-- [`plot_RLum.Data.Image()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Image.md)
+  Plot function for an `RLum.Data.Curve` S4 class object
+
+- [`plot_RLum(`*`<RLum.Data.Image>`*`)`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Image-method.md)
   :
 
   Plot function for an `RLum.Data.Image` S4 class object
 
-- [`plot_RLum.Data.Spectrum()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Spectrum.md)
-  : Plot function for an RLum.Data.Spectrum S4 class object
+- [`plot_RLum(`*`<RLum.Data.Spectrum>`*`)`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Spectrum-method.md)
+  :
+
+  Plot function for an `RLum.Data.Spectrum` S4 class object
+
+- [`plot_RLum(`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Results-method.md)
+  :
+
+  Plot function for an `RLum.Results` S4 class object
 
 - [`plot_RLum()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.md)
-  : General plot function for RLum S4 class objects
-
-- [`plot_RLum.Results()`](https://r-lum.github.io/Luminescence/reference/plot_RLum.Results.md)
-  : Plot function for an RLum.Results S4 class object
+  : Plotting of RLum-class objects
 
 - [`plot_ROI()`](https://r-lum.github.io/Luminescence/reference/plot_ROI.md)
   : Create Regions of Interest (ROI) Graphic
@@ -583,6 +605,9 @@ more details.
 
 - [`read_TIFF2R()`](https://r-lum.github.io/Luminescence/reference/read_TIFF2R.md)
   : Import TIFF Image Data into R
+
+- [`read_XLUM2R()`](https://r-lum.github.io/Luminescence/reference/read_XLUM2R.md)
+  : Import XLUM files into R
 
 - [`read_XSYG2R()`](https://r-lum.github.io/Luminescence/reference/read_XSYG2R.md)
   : Import XSYG files into R
@@ -635,11 +660,16 @@ more details.
 - [`subset_SingleGrainData()`](https://r-lum.github.io/Luminescence/reference/subset_SingleGrainData.md)
   : Simple Subsetting of Single Grain Data from Risø BIN/BINX files
 
+- [`summary(`*`<RLum.Analysis>`*`)`](https://r-lum.github.io/Luminescence/reference/summary.md)
+  [`summary(`*`<RLum.Data>`*`)`](https://r-lum.github.io/Luminescence/reference/summary.md)
+  [`summary(`*`<RLum.Results>`*`)`](https://r-lum.github.io/Luminescence/reference/summary.md)
+  : Summary of RLum-class objects
+
 - [`template_DRAC()`](https://r-lum.github.io/Luminescence/reference/template_DRAC.md)
   : Create a DRAC input data template (v1.2)
 
 - [`trim_RLum.Data()`](https://r-lum.github.io/Luminescence/reference/trim_RLum.Data.md)
-  : Trim Channels of RLum.Data-class Objects
+  : Trim channels of RLum.Data-class objects
 
 - [`tune_Data()`](https://r-lum.github.io/Luminescence/reference/tune_Data.md)
   : Tune data for experimental purpose
@@ -662,6 +692,9 @@ more details.
 
 - [`write_RLum2CSV()`](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md)
   : Export RLum-objects to CSV
+
+- [`write_RLum2XLUM()`](https://r-lum.github.io/Luminescence/reference/write_RLum2XLUM.md)
+  : Write an object into XLUM format
 
 # Articles
 

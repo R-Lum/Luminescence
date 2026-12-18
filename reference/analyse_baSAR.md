@@ -243,7 +243,7 @@ analyse_baSAR(
 
 ## Value
 
-Function returns results numerically and graphically:
+The function returns results numerically and graphically:
 
 ———————————–  
 `[ NUMERICAL OUTPUT ]`  
@@ -468,8 +468,8 @@ internally used functions.
 ## Note
 
 **If you provide more than one BIN-file**, it is **strongly**
-recommended to provide a `list` with the same number of elements for the
-following parameters:
+recommended to provide \#' a `list` with the same number of elements for
+the following parameters:
 
 `source_doserate`, `signal_integral`, `signal_integral_Tx`,
 `background_integral`, `background_integral_Tx`, `sigmab`, `sig0`.
@@ -477,8 +477,8 @@ following parameters:
 Example for two BIN-files:
 `source_doserate = list(c(0.04, 0.006), c(0.05, 0.006))`
 
-**The function is currently limited to work with standard Risoe
-BIN-files only!**
+The function is currently limited to work with **standard Risoe
+BIN-files**.
 
 ## Function version
 
@@ -492,7 +492,7 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -500,7 +500,8 @@ https://r-lum.github.io/Luminescence/
 Combès, B., Philippe, A., Lanos, P., Mercier, N., Tribolo, C., Guérin,
 G., Guibert, P., Lahaye, C., 2015. A Bayesian central equivalent dose
 model for optically stimulated luminescence dating. Quaternary
-Geochronology 28, 62-70. doi:10.1016/j.quageo.2015.04.001
+Geochronology 28, 62-70.
+[doi:10.1016/j.quageo.2015.04.001](https://doi.org/10.1016/j.quageo.2015.04.001)
 
 Mercier, N., Kreutzer, S., Christophe, C., Guérin, G., Guibert, P.,
 Lahaye, C., Lanos, P., Philippe, A., Tribolo, C., 2016. Bayesian
@@ -514,7 +515,8 @@ D.B., 2013. Bayesian Data Analysis, Third Edition. CRC Press.
 
 Murray, A.S., Wintle, A.G., 2000. Luminescence dating of quartz using an
 improved single-aliquot regenerative-dose protocol. Radiation
-Measurements 32, 57-73. doi:10.1016/S1350-4487(99)00253-X
+Measurements 32, 57-73.
+[doi:10.1016/S1350-4487(99)00253-X](https://doi.org/10.1016/S1350-4487%2899%2900253-X)
 
 Plummer, M., 2017. JAGS Version 4.3.0 user manual.
 `https://sourceforge.net/projects/mcmc-jags/files/Manuals/4.x/jags_user_manual.pdf/download`
@@ -543,7 +545,6 @@ The underlying Bayesian model based on a contribution by Combès et al.,
 ## Examples
 
 ``` r
-
 ##(1) load package test data set
 data(ExampleData.BINfileData, envir = environment())
 

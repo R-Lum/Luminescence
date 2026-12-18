@@ -55,7 +55,7 @@ replace_metadata(object, info_element, subset = NULL) <- value
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 - value:
 
@@ -121,6 +121,10 @@ replace_metadata(object, info_element, subset = NULL) <- value
   [Risoe.BINfileData](https://r-lum.github.io/Luminescence/reference/Risoe.BINfileData-class.md)
   objects.
 
+## Function version
+
+0.1.0
+
 ## See also
 
 [RLum.Data](https://r-lum.github.io/Luminescence/reference/RLum.Data-class.md),
@@ -135,17 +139,16 @@ RLum Developer Team
 ## How to cite
 
 Colombo, M., 2026. add_metadata\<-(): Safe manipulation of object
-metadata. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt,
-C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
-Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
-Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
-Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+metadata. Function version 0.1.0. In: Kreutzer, S., Burow, C., Dietze,
+M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
+Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
+Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
+2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.BINfileData, envir = environment())
 

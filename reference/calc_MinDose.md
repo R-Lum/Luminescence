@@ -237,7 +237,7 @@ calc_MaxDose(data, sigmab, plot = TRUE, ...)
 
 ## Value
 
-Returns a plot (*optional*) and terminal output. In addition an
+Returns a plot (*optional*) and terminal output. In addition, an
 [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
 object is returned containing the following elements:
 
@@ -310,7 +310,7 @@ Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -383,7 +383,6 @@ Developer Team
 ## Examples
 
 ``` r
-
 ## Load example data
 data(ExampleData.DeValues, envir = environment())
 

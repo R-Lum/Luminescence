@@ -69,12 +69,12 @@ A virtual Class: No objects can be created from it.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
 showClass("RLum")
 #> Virtual Class "RLum" [package "Luminescence"]
 #> 

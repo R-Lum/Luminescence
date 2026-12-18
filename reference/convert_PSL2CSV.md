@@ -1,13 +1,13 @@
 # Export PSL-file(s) to CSV-files
 
-This function is a wrapper function around the functions
+This function is a wrapper function around
 [read_PSL2R](https://r-lum.github.io/Luminescence/reference/read_PSL2R.md)
 and
-[write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md)
-and it imports an PSL-file (SUERC portable OSL reader file format) and
+[write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md).
+It imports a PSL-file (SUERC portable OSL reader file format) and
 directly exports its content to CSV-files. If nothing is set for the
 argument `path`
-([write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md))
+([write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md)),
 the input folder will become the output folder.
 
 ## Usage
@@ -80,12 +80,11 @@ M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## export into single data.frame
 file <- system.file("extdata/DorNie_0016.psl", package="Luminescence")
 convert_PSL2CSV(file, export = FALSE, single_table = TRUE)

@@ -1,9 +1,11 @@
 # General structure function for RLum-class objects
 
-The function provides a generalised access point for specific
+The function summarises the structure of
 [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-objects. Depending on the input object, the corresponding function will
-be selected.
+objects in a [data.frame](https://rdrr.io/r/base/data.frame.html) with
+one row per record and one column per slot and `info` element. This is a
+convenient way of comparing the records of an object, or of several
+objects, without having to inspect each of them individually.
 
 ## Usage
 
@@ -22,11 +24,11 @@ structure_RLum(object, fullExtent = FALSE)
 - object:
 
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  (**required**): S4 object of class `RLum`
+  (**required**): S4 object of class `RLum`.
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 - fullExtent:
 
@@ -37,15 +39,20 @@ structure_RLum(object, fullExtent = FALSE)
 
 ## Value
 
-Returns a [data.frame](https://rdrr.io/r/base/data.frame.html) with
-structure of the object.
+A [data.frame](https://rdrr.io/r/base/data.frame.html) with the
+structure of the object, or a [list](https://rdrr.io/r/base/list.html)
+of such [data.frame](https://rdrr.io/r/base/data.frame.html)s if a
+[list](https://rdrr.io/r/base/list.html) was provided.
 
 ## Methods (by class)
 
-- `structure_RLum(list)`: Returns a list of data frames containing the
-  structure of each
+- `structure_RLum(list)`: Returns a
+  [list](https://rdrr.io/r/base/list.html) containing the structure of
+  each
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  object in the input list.
+  object in the input list; elements that are not of class
+  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+  are returned unchanged.
 
 - `structure_RLum(RLum.Analysis)`: Returns the structure of an
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
@@ -76,12 +83,11 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.XSYG, envir = environment())
 

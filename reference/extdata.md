@@ -1,6 +1,6 @@
 # Collection of External Data
 
-Description and listing of data provided in the folder `data/extdata`
+Description and listing of data provided in the folder `data/extdata`.
 
 ## Details
 

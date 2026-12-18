@@ -1,6 +1,10 @@
 # Melt RLum-class objects into a flat data.frame
 
-Melt RLum-class objects into a flat data.frame
+The function melts
+[RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+objects into a flat data frame with columns `X`, `Y`, `TYPE` and `UID`,
+which is the "long" data format expected by other packages such as
+`ggplot2`.
 
 ## Usage
 
@@ -22,11 +26,11 @@ melt_RLum(object)
 - object:
 
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  (**required**): S4 object of class `RLum`
+  (**required**): S4 object of class `RLum`.
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 ## Value
 
@@ -34,9 +38,12 @@ A flat [data.frame](https://rdrr.io/r/base/data.frame.html).
 
 ## Methods (by class)
 
-- `melt_RLum(list)`: Returns a list of melted
+- `melt_RLum(list)`: Returns a
+  [data.frame](https://rdrr.io/r/base/data.frame.html) with the melted
+  data of all
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects; non-RLum objects are silently removed.
+  objects in the input list; elements for which melting fails are
+  silently removed.
 
 - `melt_RLum(RLum.Analysis)`: Melts
   [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
@@ -70,12 +77,14 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
+## load example data
 data(ExampleData.XSYG, envir = environment())
+
 melt_RLum(OSL.SARMeasurement[[2]][[1]])
 #>          X  Y       TYPE                                UID
 #> 1      0.1  9 TL (UVVIS) 2016-01-30-10:54.0.226260372670367

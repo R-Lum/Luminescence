@@ -54,7 +54,7 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/apply_Crosstalk.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/apply_EfficiencyCorrection.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/as.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/bin_RLum.Data.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/bin_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/calc_AliquotSize.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/calc_AverageDose.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/calc_CentralDose.html</loc></url>
@@ -98,6 +98,7 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/convert_Wavelength2Energy.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/convert_XSYG2CSV.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/correct_PMTLinearity.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/dim-RLum.Data-method.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/dot-as.latex.table.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/extdata.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/extract_IrradiationTimes.html</loc></url>
@@ -112,18 +113,16 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/get_Layout.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/get_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/get_rightAnswer.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/hist.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/import_Data.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/index.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/length_RLum.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/length.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/melt_RLum.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/merge_RLum.Analysis.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/merge_RLum.Data.Curve.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/merge_RLum.Results.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/merge_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/merge_Risoe.BINfileData.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/metadata.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/methods_RLum.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/names_RLum.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/names.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/normalise_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_AbanicoPlot.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_DRCSummary.html</loc></url>
@@ -137,11 +136,11 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_MoranScatterplot.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_NRt.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_OSLAgeSummary.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Curve.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Image.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Spectrum.html</loc></url>
-<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.Results.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Analysis-method.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Curve-method.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Image-method.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Data.Spectrum-method.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum-RLum.Results-method.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_ROI.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/plot_RadialPlot.html</loc></url>
@@ -156,6 +155,7 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/read_RF2R.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/read_SPE2R.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/read_TIFF2R.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/read_XLUM2R.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/read_XSYG2R.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/remove_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/remove_SignalBackground.html</loc></url>
@@ -170,6 +170,7 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/sort_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/structure_RLum.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/subset_SingleGrainData.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/summary.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/template_DRAC.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/trim_RLum.Data.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/tune_Data.html</loc></url>
@@ -179,5 +180,6 @@
 <url><loc>https://r-lum.github.io/Luminescence/reference/write_R2BIN.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/write_R2TIFF.html</loc></url>
 <url><loc>https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.html</loc></url>
+<url><loc>https://r-lum.github.io/Luminescence/reference/write_RLum2XLUM.html</loc></url>
 </urlset>
 

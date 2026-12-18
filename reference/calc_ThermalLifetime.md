@@ -150,7 +150,7 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -172,7 +172,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ##EXAMPLE 1
 ##calculation for two trap-depths with similar frequency factor for different temperatures
 E <- c(1.66, 1.70)
@@ -218,10 +217,10 @@ calc_ThermalLifetime(
 #> 
 #>  profiling = TRUE
 #>  --------------------------
-#>  mean:    1.023973e+01 Ma
-#>  sd:  1.21385e+00 Ma
-#>  min:     7.100183e+00 Ma
-#>  max:     1.518045e+01 Ma
+#>  mean:    1.027305e+01 Ma
+#>  sd:  1.244798e+00 Ma
+#>  min:     7.351383e+00 Ma
+#>  max:     1.506517e+01 Ma
 #>  --------------------------
 #>  (1000 lifetimes calculated in total)
 

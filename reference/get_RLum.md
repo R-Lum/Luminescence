@@ -1,9 +1,8 @@
 # General accessor function for RLum-class objects
 
-The function provides a generalised access point for specific
+The function extracts the content of
 [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-objects. Depending on the input object, the corresponding function will
-be selected.
+objects.
 
 ## Usage
 
@@ -51,10 +50,8 @@ get_RLum(object, data.object, info.object = NULL, drop = TRUE)
 - object:
 
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  (**required**): S4 object of class `RLum` or an object of type
-  [list](https://rdrr.io/r/base/list.html) containing only objects of
-  type
-  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+  or [list](https://rdrr.io/r/base/list.html) (**required**): S4 object
+  of class `RLum` or a list of such objects.
 
 - ...:
 
@@ -63,13 +60,11 @@ get_RLum(object, data.object, info.object = NULL, drop = TRUE)
 - class:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*):
-  define which class gets selected if applied to a list, e.g., if a list
-  consists of different type of
+  restrict processing to list elements of this class, which is useful
+  for lists consisting of different types of
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects, this arguments allows to make a selection. If nothing is
-  provided, all
-  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects are treated.
+  objects. If `NULL` (default), all elements are used; if the class
+  provided matches none of them, an empty list is returned.
 
 - null.rm:
 
@@ -167,9 +162,16 @@ An object of the same type as the input object provided.
 
 ## Methods (by class)
 
-- `get_RLum(list)`: Returns a list of
+- `get_RLum(list)`: Returns a [list](https://rdrr.io/r/base/list.html)
+  with one element per
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects that had been passed to get_RLum
+  object in the input, containing the result of applying get_RLum to it.
+  Elements that are not of class
+  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+  are removed with a warning and empty
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+  objects are dropped; set `null.rm = TRUE` to also drop elements whose
+  result is empty or `NULL`.
 
 - `` get_RLum(`NULL`) ``: Returns `NULL`.
 
@@ -261,12 +263,11 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## Example based using data and from the calc_CentralDose() function
 
 ## load example data

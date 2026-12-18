@@ -60,7 +60,8 @@ definition.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
@@ -71,20 +72,18 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
-##simple conversion using the example dataset
 data(ExampleData.RLum.Analysis, envir = environment())
 convert_RLum2Risoe.BINfileData(IRSAR.RF.Data)
 #> 
 #> [Risoe.BINfileData object]
 #> 
 #>  BIN/BINX version:     0
-#>  Object date:          20260918
+#>  Object date:          20261218
 #>  User:                 0
 #>  System ID:            0 (unknown)
 #>  Overall records:      2

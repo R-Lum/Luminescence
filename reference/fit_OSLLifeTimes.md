@@ -205,7 +205,7 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -215,7 +215,8 @@ fitting OSL decay curves. Radiation Measurements 41, 886-891.
 [doi:10.1016/j.radmeas.2006.05.016](https://doi.org/10.1016/j.radmeas.2006.05.016)  
 
 Durbin, J., Watson, G.S., 1950. Testing for Serial Correlation in Least
-Squares Regression: I. Biometrika 37, 409-21. doi:10.2307/2332391
+Squares Regression: I. Biometrika 37, 409-21.
+[doi:10.2307/2332391](https://doi.org/10.2307/2332391)
 
 **Further reading**
 
@@ -241,7 +242,6 @@ Team
 ## Examples
 
 ``` r
-
 ##load example data
 data(ExampleData.TR_OSL, envir = environment())
 
@@ -266,9 +266,9 @@ fit_OSLLifeTimes(
 #> 
 #> (2) Fitting results (sorted by ascending tau)
 #> -------------------------------------------------------------------------
-#>           Estimate   Std. Error   t value      Pr(>|t|)
-#> A.1   2.118737e+10 9.710554e+07 218.18915  0.000000e+00
-#> tau.1 8.791461e+01 3.167935e+00  27.75139 1.196541e-143
+#>           Estimate   Std. Error t value   Pr(>|t|)
+#> A.1   2.118737e+10 97105536.187  218.20  0.000e+00
+#> tau.1 8.791500e+01        3.168   27.75 1.197e-143
 #> -------------------------------------------------------------------------
 #> 
 #> (3) Further information

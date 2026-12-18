@@ -1,7 +1,7 @@
 # Fading Correction after Huntley & Lamothe (2001)
 
 Apply a fading correction according to Huntley & Lamothe (2001) for a
-given \\g\\-value and a given \\t\_{c}\\
+given \\g\\-value and a given \\t\_{c}\\.
 
 ## Usage
 
@@ -216,7 +216,7 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -234,12 +234,12 @@ Canadian Journal of Earth Sciences, 38, 1093-1106.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
 ##run the examples given in the appendix of Huntley and Lamothe, 2001
 
 ##(1) faded age: 100 a
@@ -256,16 +256,16 @@ results <- calc_FadingCorr(
 #>  >> Fading correction according to Huntley & Lamothe (2001)
 #>  >> g-value re-calculated for the given tc
 #> 
-#>  .. used g-value:    5.312 ± 1.012 %/decade
-#>  .. used tc:     8.214e-05 ka
-#>  .. used kappa:      0.0231 ± 0.0044
+#>  used g-value [%/decade]:   5.312 ± 1.012
+#>  used tc [ka]:              8.214e-05
+#>  used kappa:                0.0231 ± 0.0044
 #>  ----------------------------------------------
-#>  seed:            NA
-#>  n.MC:           100
-#>  observations:       100
+#>  seed:                      NA
+#>  n.MC:                      100
+#>  observations:              100
 #>  ----------------------------------------------
-#>  Age (faded):        0.1 ka ± 0 ka
-#>  Age (corr.):        0.1169 ka ± 0.0039 ka
+#>  Age (faded) [ka]:          0.1 ± 0
+#>  Age (corr.) [ka]:          0.1169 ± 0.0034
 #>  ---------------------------------------------- 
 
 ##(2) faded age: 1 ka
@@ -282,16 +282,16 @@ results <- calc_FadingCorr(
 #>  >> Fading correction according to Huntley & Lamothe (2001)
 #>  >> g-value re-calculated for the given tc
 #> 
-#>  .. used g-value:    5.312 ± 1.012 %/decade
-#>  .. used tc:     8.214e-05 ka
-#>  .. used kappa:      0.0231 ± 0.0044
+#>  used g-value [%/decade]:   5.312 ± 1.012
+#>  used tc [ka]:              8.214e-05
+#>  used kappa:                0.0231 ± 0.0044
 #>  ----------------------------------------------
-#>  seed:            NA
-#>  n.MC:           100
-#>  observations:       100
+#>  seed:                      NA
+#>  n.MC:                      100
+#>  observations:              100
 #>  ----------------------------------------------
-#>  Age (faded):        1 ka ± 0 ka
-#>  Age (corr.):        1.2486 ka ± 0.0605 ka
+#>  Age (faded) [ka]:          1 ± 0
+#>  Age (corr.) [ka]:          1.2486 ± 0.0647
 #>  ---------------------------------------------- 
 
 ##(3) faded age: 10.0 ka
@@ -308,22 +308,22 @@ results <- calc_FadingCorr(
 #>  >> Fading correction according to Huntley & Lamothe (2001)
 #>  >> g-value re-calculated for the given tc
 #> 
-#>  .. used g-value:    5.312 ± 1.012 %/decade
-#>  .. used tc:     8.214e-05 ka
-#>  .. used kappa:      0.0231 ± 0.0044
+#>  used g-value [%/decade]:   5.312 ± 1.012
+#>  used tc [ka]:              8.214e-05
+#>  used kappa:                0.0231 ± 0.0044
 #>  ----------------------------------------------
-#>  seed:            NA
-#>  n.MC:           100
-#>  observations:       100
+#>  seed:                      NA
+#>  n.MC:                      100
+#>  observations:              100
 #>  ----------------------------------------------
-#>  Age (faded):        10 ka ± 0 ka
-#>  Age (corr.):        13.402 ka ± 0.9675 ka
+#>  Age (faded) [ka]:          10 ± 0
+#>  Age (corr.) [ka]:          13.402 ± 0.8815
 #>  ---------------------------------------------- 
 
 ##access the last output
 get_RLum(results)
 #>      AGE AGE.ERROR AGE_FADED AGE_FADED.ERROR  G_VALUE G_VALUE.ERROR      KAPPA
-#> 1 13.402    0.9675        10               0 5.312393      1.011901 0.02307143
+#> 1 13.402    0.8815        10               0 5.312393      1.011901 0.02307143
 #>   KAPPA.ERROR           TC   TC.G_VALUE n.MC OBSERVATIONS SEED
 #> 1  0.00439463 8.213721e-05 5.475814e-06  100          100   NA
 ```

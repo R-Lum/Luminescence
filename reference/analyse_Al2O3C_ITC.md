@@ -148,14 +148,15 @@ C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 Kreutzer, S., Martin, L., Guérin, G., Tribolo, C., Selva, P., Mercier,
 N., 2018. Environmental Dose Rate Determination Using a Passive
 Dosimeter: Techniques and Workflow for alpha-Al2O3:C Chips.
-Geochronometria 45, 56-67. doi: 10.1515/geochr-2015-0086
+Geochronometria 45, 56-67.
+[doi:10.1515/geochr-2015-0086](https://doi.org/10.1515/geochr-2015-0086)
 
 ## See also
 
@@ -164,22 +165,22 @@ Geochronometria 45, 56-67. doi: 10.1515/geochr-2015-0086
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
-##load data
+## load data
 data(ExampleData.Al2O3C, envir = environment())
 
-##run analysis
+## run analysis
 analyse_Al2O3C_ITC(data_ITC)
 #> 
 #> [analyse_Al2O3C_ITC()]
 #> 
-#>  Used fit method:         SSE
-#>  Time correction value:   2.598 ± 0.032
+#>  Used fit method:           SSE
+#>  Time correction value:     2.598 ± 0.03
 #> 
 
 #> 

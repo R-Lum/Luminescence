@@ -67,14 +67,12 @@ chronology of the Last Climatic Cycle. Boreas, 42, 664–677.
 [read_XSYG2R](https://r-lum.github.io/Luminescence/reference/read_XSYG2R.md),
 [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md),
 [RLum.Data.Spectrum](https://r-lum.github.io/Luminescence/reference/RLum.Data.Spectrum-class.md),
-[plot_RLum](https://r-lum.github.io/Luminescence/reference/plot_RLum.md),
-[plot_RLum.Analysis](https://r-lum.github.io/Luminescence/reference/plot_RLum.Analysis.md),
-[plot_RLum.Data.Spectrum](https://r-lum.github.io/Luminescence/reference/plot_RLum.Data.Spectrum.md)
+[plot_RLum](https://r-lum.github.io/Luminescence/reference/plot_RLum.md)
 
 ## Examples
 
 ``` r
-##show data
+## show data
 data(ExampleData.XSYG, envir = environment())
 
 ## =========================================
@@ -211,18 +209,18 @@ TL.Spectrum
 #>   .. .. range count values: 554 65405
 #>   additional info elements: 14
 
-##plot simple spectrum (2D)
-plot_RLum.Data.Spectrum(TL.Spectrum,
-                        plot.type="contour",
-                        xlim = c(310,750),
-                        ylim = c(0,300),
-                        bin.rows=10,
-                        bin.cols = 1)
+## plot simple (2D) spectrum
+plot_RLum(TL.Spectrum,
+          plot.type = "contour",
+          xlim = c(310, 750),
+          ylim = c(0, 300),
+          bin.rows = 10,
+          bin.cols = 1)
 #> Warning: [plot_RLum.Data.Spectrum()] 6 channels removed due to row (wavelength) binning
 
 
-##plot 3d spectrum (uncomment for usage)
-# plot_RLum.Data.Spectrum(TL.Spectrum, plot.type="persp",
-# xlim = c(310,750), ylim = c(0,300), bin.rows=10,
-# bin.cols = 1)
+## plot 3D spectrum (uncomment for usage)
+# plot_RLum(TL.Spectrum, plot.type = "persp",
+#           xlim = c(310, 750), ylim = c(0, 300),
+#           bin.rows = 10, bin.cols = 1)
 ```

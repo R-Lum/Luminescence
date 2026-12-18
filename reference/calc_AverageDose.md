@@ -101,7 +101,8 @@ object containing the following elements is returned:
 - \$hist:
 
   [list](https://rdrr.io/r/base/list.html) object as produced by the
-  [hist](https://rdrr.io/r/graphics/hist.html) function.
+  [hist](https://r-lum.github.io/Luminescence/reference/hist.md)
+  function.
 
 The `$summary` data.frame contains the following columns:
 
@@ -135,18 +136,18 @@ This function has beta status!
 
 ## Function version
 
-0.1.7
+0.1.8
 
 ## How to cite
 
 Christophe, C., Philippe, A., Guérin, G., Kreutzer, S., 2026.
 calc_AverageDose(): Calculate the Average Dose and the dose rate
-dispersion. Function version 0.1.7. In: Kreutzer, S., Burow, C., Dietze,
+dispersion. Function version 0.1.8. In: Kreutzer, S., Burow, C., Dietze,
 M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -155,7 +156,7 @@ Tribolo, C., Urbanova, P., Jain, M., Guibert, P., Mercier, N., Kreutzer,
 S., Lahaye, C., 2017. Absorbed dose, equivalent dose, measured dose
 rates, and implications for OSL age estimates: Introducing the Average
 Dose Model. Quaternary Geochronology 1-32.
-doi:10.1016/j.quageo.2017.04.002
+[doi:10.1016/j.quageo.2017.04.002](https://doi.org/10.1016/j.quageo.2017.04.002)
 
 **Further reading**  
 
@@ -179,7 +180,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.DeValues, envir = environment())
 
@@ -201,14 +201,14 @@ AD <- calc_AverageDose(ExampleData.DeValues$CA1[1:56, ], sigma_m = 0.1)
 #> --------------------------------------------------
 #>                          IC_delta      IC_sigma_d
 #> level                        0.95          0.9500
-#> CredibleIntervalInf         60.55          0.2132
-#> CredibleIntervalSup         70.00          0.3899
+#> CredibleIntervalInf         60.48          0.2004
+#> CredibleIntervalSup         70.04          0.3802
 #> --------------------------------------------------
 #> 
 #> >> Results <<
 #> ----------------------------------------------------------
-#> Average dose:      65.3597   se(Aver. dose):  2.5109
-#> sigma_d:   0.3092    se(sigma_d):     0.0458
+#> Average dose:      65.3597   se(Aver. dose):  2.5055
+#> sigma_d:   0.3092    se(sigma_d):     0.0476
 #> ----------------------------------------------------------
 
 

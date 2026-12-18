@@ -39,10 +39,10 @@ import_Data(file, ..., fastForward = TRUE, verbose = FALSE)
 
 ## Value
 
-Always returns a [list](https://rdrr.io/r/base/list.html); empty or
-filled with
+Always returns a [list](https://rdrr.io/r/base/list.html), either empty
+or containing
 [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
-objects
+objects.
 
 ## Function version
 
@@ -58,12 +58,14 @@ objects
 [read_RF2R](https://r-lum.github.io/Luminescence/reference/read_RF2R.md),
 [read_SPE2R](https://r-lum.github.io/Luminescence/reference/read_SPE2R.md),
 [read_TIFF2R](https://r-lum.github.io/Luminescence/reference/read_TIFF2R.md),
+[read_XLUM2R](https://r-lum.github.io/Luminescence/reference/read_XLUM2R.md),
 [read_XSYG2R](https://r-lum.github.io/Luminescence/reference/read_XSYG2R.md)
 
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
@@ -73,15 +75,16 @@ M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## import BINX/BIN
 file <- system.file("extdata/BINfile_V8.binx", package = "Luminescence")
 temp <- import_Data(file)
+#> [src_create_RLumDataCurve_matrix()] BIN/BINX-file non-conform. TL curve may be wrong!
+#> [src_create_RLumDataCurve_matrix()] BIN/BINX-file non-conform. TL curve may be wrong!
 
 ## RF data
 file <- system.file("extdata", "RF_file.rf", package = "Luminescence")

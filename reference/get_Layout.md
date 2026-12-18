@@ -47,12 +47,11 @@ M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 
@@ -135,7 +134,7 @@ str(layout.default)
 #>   .. ..$ kde.line  : num 1
 #>   .. ..$ kde.fill  : logi NA
 #>   .. ..$ grid.major: chr "grey80"
-#>   .. ..$ grid.minor: chr "none"
+#>   .. ..$ grid.minor: logi NA
 #>   .. ..$ border    : num 1
 #>   .. ..$ background: logi NA
 #>   ..$ dimension:List of 22
@@ -311,7 +310,7 @@ layout.default$abanico$colour
 #> [1] "grey80"
 #> 
 #> $grid.minor
-#> [1] "none"
+#> [1] NA
 #> 
 #> $border
 #> [1] 1

@@ -25,7 +25,7 @@ extract_ROI(
   [RLum.Data.Image](https://r-lum.github.io/Luminescence/reference/RLum.Data.Image-class.md),
   [array](https://rdrr.io/r/base/array.html) or
   [matrix](https://rdrr.io/r/base/matrix.html) (**required**): input
-  image data
+  image data.
 
 - roi:
 
@@ -38,10 +38,9 @@ extract_ROI(
 
 - roi_summary:
 
-  (*with default*): defines what is returned in the `roi_summary`
-  element; it can be `"mean"` (default), `"median"`, `"sd"` or `"sum"`.
-  Pixel values are conveniently summarised using the above defined
-  keyword.
+  (*with default*): method to summarise pixel values in the
+  `roi_summary` element; it can be `"mean"` (default), `"median"`,
+  `"sd"` or `"sum"`.
 
 - plot:
 
@@ -50,6 +49,7 @@ extract_ROI(
 
 ## Value
 
+An
 [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
 object with the following elements: `..$roi_signals`: a named
 [list](https://rdrr.io/r/base/list.html) with all ROI values and their
@@ -85,7 +85,8 @@ integer diameter of the circle in pixel.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
@@ -95,14 +96,13 @@ Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
-m <- matrix(runif(100,0,255), ncol = 10, nrow = 10)
+m <- matrix(stats::runif(100,0,255), ncol = 10, nrow = 10)
 roi <- matrix(c(2.,4,2,5,6,7,3,1,1), ncol = 3)
 extract_ROI(object = m, roi = roi, plot = TRUE)
 

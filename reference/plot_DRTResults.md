@@ -117,11 +117,11 @@ plot_DRTResults(
 
 - par.local:
 
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): use
-  local graphical parameters for plotting, e.g. the plot is shown in one
-  column and one row. If `par.local = FALSE`, global parameters are
-  inherited, i.e. parameters provided via
-  [`par()`](https://rdrr.io/r/graphics/par.html) work.
+  [logical](https://rdrr.io/r/base/logical.html) (*with default*):
+  whether local graphical parameters should be used for plotting. If
+  `TRUE` (default), the plot is shown in one column and one row;
+  otherwise, global parameters set via
+  [`par()`](https://rdrr.io/r/graphics/par.html) are inherited.
 
 - na.rm:
 
@@ -138,7 +138,7 @@ plot_DRTResults(
 
 ## Value
 
-A plot is returned.
+A plot is produced.
 
 ## Details
 
@@ -168,7 +168,7 @@ C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -190,7 +190,6 @@ Michael Dietze, GFZ Potsdam (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## read example data set and misapply them for this plot type
 data(ExampleData.DeValues, envir = environment())
 
@@ -210,7 +209,7 @@ plot_DRTResults(
 
 ## create and plot two subsets with randomised values
 x.1 <- ExampleData.DeValues$BT998[7:11,]
-x.2 <- ExampleData.DeValues$BT998[7:11,] * c(runif(5, 0.9, 1.1), 1)
+x.2 <- ExampleData.DeValues$BT998[7:11,] * c(stats::runif(5, 0.9, 1.1), 1)
 
 plot_DRTResults(
   list(x.1, x.2),

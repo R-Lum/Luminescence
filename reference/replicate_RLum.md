@@ -20,12 +20,12 @@ replicate_RLum(object, times = 1)
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
   (**required**): an
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  object
+  object.
 
 - times:
 
-  [integer](https://rdrr.io/r/base/integer.html) (*optional*): number
-  for times each element should be repeated.
+  [integer](https://rdrr.io/r/base/integer.html) (*optional*): number of
+  times each element should be repeated.
 
 ## Value
 
@@ -58,4 +58,16 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
+
+## Examples
+
+``` r
+## load example data
+data(ExampleData.RLum.Analysis, envir = environment())
+
+## replicate a curve three times
+replicated <- replicate_RLum(IRSAR.RF.Data[[1]], times = 3)
+length(replicated)
+#> [1] 3
+```

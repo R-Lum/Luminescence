@@ -47,18 +47,18 @@ calc_WodaFuchs2008(data, breaks = NULL, plot = TRUE, ...)
 
 ## Function version
 
-0.2.0
+0.2.1
 
 ## How to cite
 
 Kreutzer, S., Dietze, M., 2026. calc_WodaFuchs2008(): Obtain the
 equivalent dose using the approach by Woda and Fuchs 2008. Function
-version 0.2.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
+version 0.2.1. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C.,
 Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A.,
 Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J.,
 Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -80,7 +80,6 @@ Michael Dietze, GFZ Potsdam (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## read example data set
 data(ExampleData.DeValues, envir = environment())
 

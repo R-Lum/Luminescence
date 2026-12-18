@@ -1,9 +1,8 @@
 # Smoothing of data for RLum-class objects
 
-The function provides a generalised access point for specific
+The function smooths the count values of
 [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-objects. Depending on the input object, the corresponding function will
-be selected. The smoothing is performed in the internal function
+objects. The smoothing is performed in the internal function
 `.smoothing()`.
 
 ## Usage
@@ -33,11 +32,11 @@ smooth_RLum(
 - object:
 
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  (**required**): S4 object of class `RLum`
+  (**required**): S4 object of class `RLum`.
 
 - ...:
 
-  further arguments passed to the specific class method
+  further arguments passed to the specific class method.
 
 - k:
 
@@ -80,9 +79,13 @@ An object of the same type as the input object provided.
 
 ## Methods (by class)
 
-- `smooth_RLum(list)`: Returns a list of
+- `smooth_RLum(list)`: Returns a
+  [list](https://rdrr.io/r/base/list.html) of
   [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  objects that had been passed to smooth_RLum
+  objects with all supported elements smoothed; elements that are not of
+  class
+  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
+  are returned unchanged.
 
 - `smooth_RLum(RLum.Analysis)`: Smoothing of `RLum.Data` records
   contained in the input object.
@@ -97,8 +100,11 @@ An object of the same type as the input object provided.
 
 ## Note
 
-Currently only `RLum` objects of class `RLum.Data.Curve` and
-`RLum.Analysis` (with curve data) are supported.
+Currently only
+[RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md)
+and
+[RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
+objects (with curve data) are supported.
 
 ## Function version
 
@@ -112,7 +118,7 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -135,7 +141,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ## load example data
 data(ExampleData.CW_OSL_Curve, envir = environment())
 

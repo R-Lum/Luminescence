@@ -171,7 +171,7 @@ C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -204,7 +204,6 @@ RLum Developer Team
 ## Examples
 
 ``` r
-
 ## Estimate the amount of grains on a small aliquot
 calc_AliquotSize(grain.size = c(100,150), sample.diameter = 1, MC.iter = 100)
 #> 
@@ -218,11 +217,11 @@ calc_AliquotSize(grain.size = c(100,150), sample.diameter = 1, MC.iter = 100)
 #> 
 #>  --------------- Monte Carlo Estimates -------------------
 #>  number of iterations (n)     : 100
-#>  median                       : 41
-#>  mean                         : 43
+#>  median                       : 44
+#>  mean                         : 46
 #>  standard deviation (mean)    : 21
 #>  standard error (mean)        : 2.1
-#>  95% CI from t-test (mean)    : 39 - 48
+#>  95% CI from t-test (mean)    : 42 - 51
 #>  standard error from CI (mean): 2.1
 #>  ---------------------------------------------------------
 

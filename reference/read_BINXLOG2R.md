@@ -28,8 +28,7 @@ read_BINXLOG2R(file, verbose = TRUE, ...)
 
 - ...:
 
-  further arguments that will be passed to the function (currently not
-  used)
+  currently not used.
 
 ## Value
 
@@ -40,10 +39,10 @@ or `file` is a list.
 
 ## Details
 
-This function is basically a hack trying to make the most out of a
-broken file in case at least the log file is salvageable. Please do not
-expect black magic; the extract is very basic, and the function was
-written to work for TL, OSL, IRSL curves only. If it breaks, it breaks.
+This function tries to make the most out of a broken file when at least
+the log file is salvageable. Please do not expect black magic; the
+extract is very basic, and the function was written to work for TL, OSL,
+IRSL curves only. If it breaks, it breaks.
 
 **TL curve extraction** Since the BIN/BINX do not contain x-values, they
 also cannot be created magically here. To avoid problems with the
@@ -84,7 +83,7 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
@@ -96,7 +95,7 @@ object <-  read_BINXLOG2R(file = file)
 #> [read_BINXLOG2R()] Importing ...
 #>  path:  /home/runner/work/_temp/Library/Luminescence/extdata
 #>  file:  BINX_IRSL_LOG.TXT
-#>  size:  13.39 kB
+#>  size: 13.4 kB
 
 ## convert to RisoeBINFile-class object
 object <- convert_RLum2Risoe.BINfileData(object)

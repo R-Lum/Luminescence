@@ -1,10 +1,10 @@
 # Export Risoe BIN-file(s) to CSV-files
 
-This function is a wrapper function around the functions
+This function is a wrapper function around
 [read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md)
 and
-[write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md)
-and it imports a Risoe BIN-file and directly exports its content to
+[write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md).
+It imports a Risoe BIN-file and directly exports its content to
 CSV-files. If nothing is set for the argument `path`
 ([write_RLum2CSV](https://r-lum.github.io/Luminescence/reference/write_RLum2CSV.md))
 the input folder will become the output folder.
@@ -52,7 +52,8 @@ option `export == FALSE` a list comprising objects of type
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
@@ -62,12 +63,11 @@ M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ##transform Risoe.BINfileData values to a list
 data(ExampleData.BINfileData, envir = environment())
 convert_BIN2CSV(subset(CWOSL.SAR.Data, POSITION == 1), export = FALSE)
@@ -18918,6 +18918,5 @@ file <- file.choose()
 
 ##convert
 convert_BIN2CSV(file)
-
 } # }
 ```

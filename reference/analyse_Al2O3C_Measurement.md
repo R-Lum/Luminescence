@@ -2,7 +2,7 @@
 
 The function provides the analysis routines for measurements on a FI
 lexsyg SMART reader using Al2O3:C chips according to Kreutzer et al.,
-2018
+2018.
 
 ## Usage
 
@@ -116,7 +116,7 @@ analyse_Al2O3C_Measurement(
 
 ## Value
 
-Function returns results numerically and graphically:
+The function returns results numerically and graphically:
 
 ———————————–  
 `[ NUMERICAL OUTPUT ]`  
@@ -200,7 +200,7 @@ S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M.,
 Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -217,7 +217,8 @@ Geochronometria 45, 56-67.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 

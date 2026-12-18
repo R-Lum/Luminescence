@@ -35,14 +35,13 @@ These data were kindly provided by Tobias Lauer and Matthias Krbetschek.
 Kreutzer, S., Lauer, T., Meszner, S., Krbetschek, M.R., Faust, D.,
 Fuchs, M., 2014. Chronology of the Quaternary profile Zeuchfeld in
 Saxony-Anhalt / Germany - a preliminary luminescence dating study.
-Zeitschrift fuer Geomorphologie 58, 5-26. doi:
-10.1127/0372-8854/2012/S-00112
+Zeitschrift fuer Geomorphologie 58, 5-26.
+[doi:10.1127/0372-8854/2012/S-00112](https://doi.org/10.1127/0372-8854/2012/S-00112)
 
 ## Examples
 
 ``` r
-
-##load data
+## load data
 data(ExampleData.RLum.Analysis, envir = environment())
 
 ##plot data

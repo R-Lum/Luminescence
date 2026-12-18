@@ -39,8 +39,9 @@ The 1-sigma error for the components is calculated using the function
 considerable calculation time, this option is deactivated by default. In
 addition, the error for the components can be estimated by using
 internal R functions like
-[summary](https://rdrr.io/r/base/summary.html). See the
-[nls](https://rdrr.io/r/stats/nls.html) help page for more information.
+[summary](https://r-lum.github.io/Luminescence/reference/summary.md).
+See the [nls](https://rdrr.io/r/stats/nls.html) help page for more
+information.
 
 *For details on the nonlinear regression in R, see Ritz & Streibig
 (2008).*
@@ -168,7 +169,8 @@ Beside the plot and table output options, an
 object is returned.
 
 `fit`: an `nls` object (`$fit`) for which generic R functions are
-provided, e.g. [summary](https://rdrr.io/r/base/summary.html),
+provided, e.g.
+[summary](https://r-lum.github.io/Luminescence/reference/summary.md),
 [stats::confint](https://rdrr.io/r/stats/confint.html),
 [profile](https://rdrr.io/r/stats/profile.html). For more details, see
 [nls](https://rdrr.io/r/stats/nls.html).
@@ -213,7 +215,7 @@ Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -243,7 +245,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 ##load data
 data(ExampleData.CW_OSL_Curve, envir = environment())
 
@@ -255,15 +256,14 @@ fit <- fit_CWCurve(ExampleData.CW_OSL_Curve,
 #> 
 #> [fit_CWCurve()]
 #> 
-#> Fitting was finally done using a 3-component function (max=4):
+#> Fitting was finally done using a 2-component function (max=4):
 #> ------------------------------------------------------------------------------
-#> y ~ I0.1 * lambda.1 * exp(-lambda.1 * x) + I0.2 * lambda.2 * exp(-lambda.2 * x) + I0.3 * lambda.3 * exp(-lambda.3 * x)
+#> y ~ I0.1 * lambda.1 * exp(-lambda.1 * x) + I0.2 * lambda.2 * exp(-lambda.2 * x)
 #> 
-#>          I0 I0.error     lambda lambda.error           cs cs.rel
-#> c1 2387.620       NA 4.59053788           NA 5.389394e-17 1.0000
-#> c2 1053.489       NA 1.95936159           NA 2.300334e-17 0.4268
-#> c3 2816.631       NA 0.02054732           NA 2.412301e-19 0.0045
+#>         I0 I0.error lambda lambda.error        cs cs.rel
+#> c1 3286.48  3286.48 3.8397           NA 4.508e-17 1.0000
+#> c2 2189.25  2189.25 0.0375           NA 4.405e-19 0.0098
 #> ------------------------------------------------------------------------------
-#> pseudo-R^2 =  0.9995 
+#> pseudo-R^2 =  0.9987 
 
 ```

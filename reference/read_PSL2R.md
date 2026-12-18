@@ -113,12 +113,11 @@ Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 # (1) Import PSL file to R
 
 file <- system.file("extdata", "DorNie_0016.psl", package = "Luminescence")
@@ -153,7 +152,7 @@ print(str(psl, max.level = 3))
 #>   .. ..$ Time                 : chr "4:45:12"
 #>   .. ..$ Sample               : chr "L11"
 #>   .. ..$ Sequence             :'data.frame': 5 obs. of  5 variables:
-#>   ..@ .uid      : chr "777739c5d6decd12"
+#>   ..@ .uid      : chr "daf908bff350a7fd"
 #>   ..@ .pid      : chr NA
 #> NULL
 plot(psl, combine = TRUE)

@@ -1,8 +1,9 @@
 # Class `"Risoe.BINfileData"`
 
 S4 class object for luminescence data in R. The object is produced as
-output of the function
-[read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md).
+output of
+[read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md)
+(with argument `fastForward = FALSE`).
 
 ## Usage
 
@@ -35,8 +36,9 @@ set_Risoe.BINfileData(
 
 - `set_Risoe.BINfileData(ANY)`: A Risoe.BINfileData object is normally
   produced as output of the function
-  [read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md).
-  This construction method is intended for internal usage only.
+  [read_BIN2R](https://r-lum.github.io/Luminescence/reference/read_BIN2R.md)
+  (with argument `fastForward = FALSE`). This constructor is intended
+  for internal use only.
 
 ## Slots
 
@@ -266,7 +268,7 @@ C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -295,7 +297,6 @@ based on information provided by Torben Lapp and Karsten Bracht Nielsen
 ## Examples
 
 ``` r
-
 showClass("Risoe.BINfileData")
 #> Class "Risoe.BINfileData" [package "Luminescence"]
 #> 

@@ -81,8 +81,9 @@ analyse_IRSAR.RF(
   parameters. Supported parameters are: `curves_ratio`,
   `residuals_slope` (only for `method = "SLIDE"` and `"VSLIDE"`),
   `curves_bounds`, `dynamic_ratio`, `lambda`, `beta` and `delta.phi`.
-  All input: [numeric](https://rdrr.io/r/base/numeric.html) values, `NA`
-  and `NULL` (see Details for further information).
+  All inputs accept [numeric](https://rdrr.io/r/base/numeric.html)
+  values, `NA` and `NULL` (see Details for further information). Unnamed
+  list elements are silently ignored.
 
 - n.MC:
 
@@ -261,8 +262,9 @@ To obtain the palaeodose \\D\_{e}\\ the function is changed to:
 \$\$D\_{e} = \ln(-(\phi(D) -
 \phi\_{0})/(-\lambda\phi)^{1/\beta}+1)/-\lambda\$\$
 
-The fitting is done using the `port` algorithm of the
-[nls](https://rdrr.io/r/stats/nls.html) function.
+The fitting is done using the `LM` algorithm of the
+[minpack.lm::nlsLM](https://rdrr.io/pkg/minpack.lm/man/nlsLM.html)
+function.
 
 **`method = "SLIDE"`**
 
@@ -278,10 +280,10 @@ see Frouin et al., 2017
 
 **`method = "VSLIDE"`**
 
-Same as `"SLIDE"` but searching also vertically for the best match (i.e.
-in xy-direction.) See Kreutzer et al. (2017) and Murari et al. (2021).
-By default, the vertical sliding range is set automatically, but can be
-set manually by changing the `vslide_range` parameter (see
+Same as `"SLIDE"` but also searching vertically for the best match (i.e.
+in both x and y directions), see Kreutzer et al. (2017) and Murari et
+al. (2021). By default, the vertical sliding range is set automatically,
+but can be set manually by changing the `vslide_range` parameter (see
 `method_control`).
 
 **`method_control`**
@@ -295,17 +297,17 @@ parameters are:
 *For FIT*
 
 - `trace` ([logical](https://rdrr.io/r/base/logical.html), default:
-  `FALSE`): as in [nls](https://rdrr.io/r/stats/nls.html); shows sum of
-  squared residuals.
+  `FALSE`): as in
+  [minpack.lm::nlsLM](https://rdrr.io/pkg/minpack.lm/man/nlsLM.html);
+  shows sum of squared residuals.
 
 - `maxiter` ([integer](https://rdrr.io/r/base/integer.html), default:
-  500): as in [nls](https://rdrr.io/r/stats/nls.html).
+  500): as in
+  [minpack.lm::nlsLM](https://rdrr.io/pkg/minpack.lm/man/nlsLM.html).
 
-- `warnOnly` ([logical](https://rdrr.io/r/base/logical.html), default:
-  `FALSE`): as in [nls](https://rdrr.io/r/stats/nls.html).
-
-- `minFactor` ([numeric](https://rdrr.io/r/base/numeric.html), default:
-  `1 / 4096`): as in [nls](https://rdrr.io/r/stats/nls.html).
+- `factor` ([numeric](https://rdrr.io/r/base/numeric.html), default:
+  `100`): as in
+  [minpack.lm::nls.lm.control](https://rdrr.io/pkg/minpack.lm/man/nls.lm.control.html).
 
 *For SLIDE or VSLIDE*
 
@@ -434,17 +436,17 @@ the findings by Buylaert et al. (2012).
 
 ## Function version
 
-0.7.14
+0.8.2
 
 ## How to cite
 
 Kreutzer, S., 2026. analyse_IRSAR.RF(): Analyse IRSAR RF measurements.
-Function version 0.7.14. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
+Function version 0.8.2. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
 M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -489,7 +491,7 @@ artefact while measuring IR-RF. Ancient TL 35, 20–30.
 
 Murari, M.K., Kreutzer, S., Fuchs, M., 2018. Further investigations on
 IR-RF: Dose recovery and correction. Radiation Measurements 120,
-110–119. doi: 10.1016/j.radmeas.2018.04.017
+110–119.
 [doi:10.1016/j.radmeas.2018.04.017](https://doi.org/10.1016/j.radmeas.2018.04.017)
 
 Lapp, T., Jain, M., Thomsen, K.J., Murray, A.S., Buylaert, J.P., 2012.
@@ -538,12 +540,12 @@ review. Quaternary Geochronology 64, 101155.
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
 ##load data
 data(ExampleData.RLum.Analysis, envir = environment())
 
@@ -556,7 +558,7 @@ get_RLum(results, data.object = "data")
 #>       DE DE.ERROR DE.LOWER DE.UPPER DE.STATUS RF_NAT.LIM RF_REG.LIM POSITION
 #> 1 623.25       NA   600.63    635.8        OK        1:5      1:524       NA
 #>   DATE SEQUENCE_NAME              UID
-#> 1   NA            NA 02e5aa014df82055
+#> 1   NA            NA eddf2da2898d5aa6
 get_RLum(results, data.object = "test_parameters")
 #>   POSITION          PARAMETER THRESHOLD        VALUE STATUS SEQUENCE_NAME
 #> 1       NA       curves_ratio     1.001 6.845685e-01     OK            NA
@@ -568,14 +570,14 @@ get_RLum(results, data.object = "test_parameters")
 #> 7       NA               beta        NA 5.418718e-01     OK            NA
 #> 8       NA          delta.phi        NA 2.103400e+03     OK            NA
 #>                UID
-#> 1 02e5aa014df82055
-#> 2 02e5aa014df82055
-#> 3 02e5aa014df82055
-#> 4 02e5aa014df82055
-#> 5 02e5aa014df82055
-#> 6 02e5aa014df82055
-#> 7 02e5aa014df82055
-#> 8 02e5aa014df82055
+#> 1 eddf2da2898d5aa6
+#> 2 eddf2da2898d5aa6
+#> 3 eddf2da2898d5aa6
+#> 4 eddf2da2898d5aa6
+#> 5 eddf2da2898d5aa6
+#> 6 eddf2da2898d5aa6
+#> 7 eddf2da2898d5aa6
+#> 8 eddf2da2898d5aa6
 
 ##(2) perform analysis using the method 'SLIDE'
 data(ExampleData.RF70Curves, envir = environment())
@@ -586,7 +588,11 @@ method = "SLIDE",
 #> [analyse_IRSAR.RF()] Using 1 core ...
 #> 
 #>   Run Monte Carlo loops for error estimation
-#>   |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
 #> Warning: [analyse_IRSAR.RF()] Narrow density distribution, no density distribution plotted
 
 

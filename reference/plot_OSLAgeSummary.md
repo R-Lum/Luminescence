@@ -23,7 +23,7 @@ plot_OSLAgeSummary(object, level = 0.95, digits = 1L, verbose = TRUE, ...)
 - level:
 
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  probability of shown credible interval.
+  probability of shown credible interval, a value between 0 and 1.
 
 - digits:
 
@@ -54,7 +54,7 @@ The function is called automatically by
 
 ## Function version
 
-0.1.0
+0.1.1
 
 ## See also
 
@@ -75,23 +75,23 @@ LIAG - Institute for Applied Geophysics (Germany)
 
 Philippe, A., Galharret, J., Mercier, N., Kreutzer, S., 2026.
 plot_OSLAgeSummary(): Plot Posterior OSL-Age Summary. Function version
-0.1.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt,
+0.1.1. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt,
 C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
 ##generate random data
 set.seed(1234)
-object <- rnorm(1000, 100, 10)
+object <- stats::rnorm(1000, 100, 10)
 plot_OSLAgeSummary(object)
 #> 
 #> [plot_OSLAgeSummary()]
-#>  Credible Interval (95 %):  80.5 : 120.6 
+#>  Credible Interval (95 %): 80.5 : 120.6
 #>  Bayes estimate (posterior mean ± sd): 99.7 ± 10 
 
 #> 

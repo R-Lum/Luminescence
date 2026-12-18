@@ -210,13 +210,12 @@ S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M.,
 Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## Examples
 
 ``` r
-
 ##load example data
 data(ExampleData.XSYG, envir = environment())
 
@@ -234,14 +233,26 @@ results <- fit_EmissionSpectra(
 #> >> Treating dataset >> 5 <<
 #> >> Wavelength scale detected ...
 #> >> Wavelength to energy scale conversion ...   [OK]
-#> >> Searching components ...            [-]>> Searching components ...            [/]>> Searching components ...            [-]>> Searching components ...            [-]>> Searching components ...            [-]>> Searching components ...            [-]>> Searching components ...            [-]>> Searching components ...            [/]>> Searching components ...            [-]>> Searching components ...            [\]>> Searching components ...             [OK]
 #> 
-#> >> Fitting results (1 component model):
+>> Searching components ...           [-]
+>> Searching components ...           [/]
+>> Searching components ...           [/]
+>> Searching components ...           [-]
+>> Searching components ...           [/]
+>> Searching components ...           [-]
+>> Searching components ...           [-]
+>> Searching components ...           [-]
+>> Searching components ...           [-]
+>> Searching components ...           [-]
+>> Searching components ...            [OK]
+#> 
+#> >> Fitting results (2 component model):
 #> -------------------------------------------------------------------------
-#>            mu      SE(mu)    sigma   SE(sigma)         C      SE(C)
-#> [1,] 2.578408 0.006164017 0.374836 0.005834808 0.7750802 0.01085093
+#>            mu       SE(mu)     sigma   SE(sigma)         C       SE(C)
+#> [1,] 2.254803 0.0009376576 0.1108414 0.001281577 0.2123062 0.003973398
+#> [2,] 2.762990 0.0033729864 0.3217232 0.003498879 0.5712473 0.005464670
 #> -------------------------------------------------------------------------
-#> SE: standard error | SSR: 2.164e+01 | R^2: 0.807 | R^2_adj: 0.1938
+#> SE: standard error | SSR: 1.517e+00 | R^2: 0.986 | R^2_adj: 0.0136
 #> (use the output in $fit for a more detailed analysis)
 #> 
 

@@ -1,11 +1,9 @@
-# methods_RLum
+# Methods for S3-generics implemented for the package 'Luminescence'.
 
-Methods for S3-generics implemented for the package 'Luminescence'. This
-document summarises all implemented S3-generics. The name of the
+This document summarises all implemented S3-generics. The name of the
 function is given before the first dot, after the dot the name of the
-object that is supported by this method is given, e.g.
-`plot.RLum.Data.Curve` can be called by `plot(object, ...)`, where
-`object` is the `RLum.Data.Curve` object.
+object that is supported by this method is given, e.g. `plot.RLum()` can
+be called by `plot(object, ...)`, where `object` is an `RLum` object.
 
 ## Usage
 
@@ -13,47 +11,11 @@ object that is supported by this method is given, e.g.
 # S3 method for class 'list'
 plot(x, y, ...)
 
-# S3 method for class 'RLum.Results'
-plot(x, y, ...)
-
-# S3 method for class 'RLum.Analysis'
-plot(x, y, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-plot(x, y, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
-plot(x, y, ...)
-
-# S3 method for class 'RLum.Data.Image'
+# S3 method for class 'RLum'
 plot(x, y, ...)
 
 # S3 method for class 'Risoe.BINfileData'
 plot(x, y, ...)
-
-# S3 method for class 'RLum.Results'
-hist(x, ...)
-
-# S3 method for class 'RLum.Data.Image'
-hist(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-hist(x, ...)
-
-# S3 method for class 'RLum.Analysis'
-hist(x, ...)
-
-# S3 method for class 'RLum.Results'
-summary(object, ...)
-
-# S3 method for class 'RLum.Analysis'
-summary(object, ...)
-
-# S3 method for class 'RLum.Data.Image'
-summary(object, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-summary(object, ...)
 
 # S3 method for class 'Risoe.BINfileData'
 subset(x, subset, records.rm = TRUE, ...)
@@ -61,87 +23,22 @@ subset(x, subset, records.rm = TRUE, ...)
 # S3 method for class 'RLum.Analysis'
 subset(x, subset = NULL, ...)
 
-bin(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-bin(x, bin_size = 2, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
-bin(x, bin_size.row = 1, bin_size.col = 1, ...)
-
-# S3 method for class 'RLum.Results'
-length(x, ...)
-
-# S3 method for class 'RLum.Analysis'
-length(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-length(x, ...)
-
-# S3 method for class 'Risoe.BINfileData'
-length(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-dim(x)
-
-# S3 method for class 'RLum.Data.Spectrum'
-dim(x)
-
 # S3 method for class 'RLum'
 rep(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-names(x, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
-names(x, ...)
-
-# S3 method for class 'RLum.Data.Image'
-names(x, ...)
-
-# S3 method for class 'RLum.Analysis'
-names(x, ...)
-
-# S3 method for class 'RLum.Results'
-names(x, ...)
-
-# S3 method for class 'Risoe.BINfileData'
-names(x)
 
 # S3 method for class 'RLum.Data.Spectrum'
 row.names(x, ...)
 
-# S3 method for class 'RLum.Data.Curve'
-as.data.frame(x, row.names = NULL, optional = FALSE, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
+# S3 method for class 'RLum.Data'
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 
 # S3 method for class 'Risoe.BINfileData'
 as.data.frame(x, row.names = NULL, optional = FALSE, ...)
 
-# S3 method for class 'RLum.Results'
+# S3 method for class 'RLum'
 as.list(x, ...)
 
-# S3 method for class 'RLum.Data.Curve'
-as.list(x, ...)
-
-# S3 method for class 'RLum.Data.Image'
-as.list(x, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
-as.list(x, ...)
-
-# S3 method for class 'RLum.Analysis'
-as.list(x, ...)
-
-# S3 method for class 'RLum.Data.Curve'
-as.matrix(x, ...)
-
-# S3 method for class 'RLum.Data.Spectrum'
-as.matrix(x, ...)
-
-# S3 method for class 'RLum.Data.Image'
+# S3 method for class 'RLum.Data'
 as.matrix(x, ...)
 
 # S3 method for class 'RLum'
@@ -150,37 +47,19 @@ merge(x, y, ...)
 # S3 method for class 'RLum.Analysis'
 unlist(x, recursive = TRUE, ...)
 
-# S3 method for class 'RLum.Data.Curve'
+# S3 method for class 'RLum.Data'
 x + y
 
-# S3 method for class 'RLum.Data.Spectrum'
-x + y
-
-# S3 method for class 'RLum.Data.Curve'
+# S3 method for class 'RLum.Data'
 x - y
 
-# S3 method for class 'RLum.Data.Spectrum'
-x - y
-
-# S3 method for class 'RLum.Data.Curve'
+# S3 method for class 'RLum.Data'
 x * y
 
-# S3 method for class 'RLum.Data.Spectrum'
-x * y
-
-# S3 method for class 'RLum.Data.Curve'
+# S3 method for class 'RLum.Data'
 x/y
 
-# S3 method for class 'RLum.Data.Spectrum'
-x/y
-
-# S3 method for class 'RLum.Data.Curve'
-x[y, z, drop = TRUE]
-
-# S3 method for class 'RLum.Data.Spectrum'
-x[y, z, drop = TRUE]
-
-# S3 method for class 'RLum.Data.Image'
+# S3 method for class 'RLum.Data'
 x[y, z, drop = TRUE]
 
 # S3 method for class 'RLum.Analysis'
@@ -198,7 +77,7 @@ x[[i]]
 # S3 method for class 'RLum.Results'
 x[[i]]
 
-# S3 method for class 'RLum.Data.Curve'
+# S3 method for class 'RLum.Data'
 x$i
 
 # S3 method for class 'RLum.Analysis'
@@ -225,11 +104,6 @@ x$i
 - ...:
 
   further arguments that can be passed to the method
-
-- object:
-
-  [RLum](https://r-lum.github.io/Luminescence/reference/RLum-class.md)
-  (**required**): input object
 
 - subset:
 
@@ -315,12 +189,10 @@ mostly just surrogates for existing functions in the package.
 ## Examples
 
 ``` r
-
 ##load example data
 data(ExampleData.RLum.Analysis, envir = environment())
 
-
-##combine curve is various ways
+## combine curves in various ways
 curve1 <- IRSAR.RF.Data[[1]]
 curve2 <-  IRSAR.RF.Data[[1]]
 curve1 + curve2
@@ -359,7 +231,6 @@ curve1 * curve2
 #>   .. range of x-values: 0.1747448 6.311132
 #>   .. range of y-values: 2025356 2067269 
 #>   additional info elements: 0 
-
 
 ##`$` access curves
 IRSAR.RF.Data$RF

@@ -14,10 +14,9 @@ combine_De_Dr(
   int_OD,
   Age_range = c(1, 300),
   outlier_threshold = 0.05,
-  outlier_method = "default",
+  outlier_method = c("default", "RousseeuwCroux1993"),
   outlier_analysis_plot = FALSE,
   method_control = list(),
-  par_local = TRUE,
   verbose = TRUE,
   plot = TRUE,
   ...
@@ -34,18 +33,18 @@ combine_De_Dr(
 - s:
 
   [numeric](https://rdrr.io/r/base/numeric.html) (**required**): a
-  vector of measurement errors on the equivalent dose
+  vector of measurement errors on the equivalent dose.
 
 - Dr:
 
   [numeric](https://rdrr.io/r/base/numeric.html) (**required**): a dose
-  rate sample
+  rate sample.
 
 - int_OD:
 
   [numeric](https://rdrr.io/r/base/numeric.html) (**required**): the
   intrinsic overdispersion, typically the standard deviation
-  characterizing a dose-recovery test distribution
+  characterizing a dose-recovery test distribution.
 
 - Age_range:
 
@@ -58,9 +57,9 @@ combine_De_Dr(
 
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*): the
   required significance level used for the outlier detection. If set to
-  `1`, no outliers are removed. If
+  1, no outliers are removed. If
   `outlier_method = "RousseeuwCroux1993"`, the median distance is used
-  as outlier threshold. Please see details for further information.
+  as outlier threshold. See details for further information.
 
 - outlier_method:
 
@@ -78,9 +77,9 @@ combine_De_Dr(
 
   [list](https://rdrr.io/r/base/list.html) (*with default*): named
   [list](https://rdrr.io/r/base/list.html) of parameters to control
-  [rjags::jags.model](https://rdrr.io/pkg/rjags/man/jags.model.html).
-  This can be used to set the random seed for the MCMC chains (four by
-  default):
+  [rjags::jags.model](https://rdrr.io/pkg/rjags/man/jags.model.html)
+  (see details). This can be used to set the random seed for the MCMC
+  chains (four by default):
 
       method_control = list(inits = list(
         list(.RNG.name = "base::Wichmann-Hill", .RNG.seed = 1),
@@ -88,13 +87,6 @@ combine_De_Dr(
         list(.RNG.name = "base::Wichmann-Hill", .RNG.seed = 3),
         list(.RNG.name = "base::Wichmann-Hill", .RNG.seed = 4))
       )
-
-- par_local:
-
-  [logical](https://rdrr.io/r/base/logical.html) (*with default*): if
-  set to `TRUE` the function uses its own
-  [graphics::par](https://rdrr.io/r/graphics/par.html) settings (which
-  will end in two plots next to each other)
 
 - verbose:
 
@@ -108,13 +100,13 @@ combine_De_Dr(
 
 - ...:
 
-  a few further arguments to fine-tune the plot output such as
+  further arguments to fine-tune the plot output such as
   `cdf_ADr_quantiles` (`TRUE`/`FALSE`), `legend.pos`, `legend`
-  (`TRUE`/`FALSE`)
+  (`TRUE`/`FALSE`).
 
 ## Value
 
-The function returns a plot if `plot = TRUE` and an
+The function produces a plot if `plot = TRUE`, and returns an
 [RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md)
 object with the following slots:
 
@@ -124,24 +116,24 @@ the modelled ages to be further analysed or visualised
 `.. $Ages_stats`: a [data.frame](https://rdrr.io/r/base/data.frame.html)
 with sum HPD, CI 68% and CI 95% for the ages  
 `.. $outliers_index`: the index with the detected outliers  
-`.. $cdf_ADr_mean` : empirical cumulative density distribution A \* Dr
+`.. $cdf_ADr_mean`: empirical cumulative density distribution A \* Dr
 (mean)  
-`.. $cdf_ADr_quantiles` : empirical cumulative density distribution A \*
+`.. $cdf_ADr_quantiles`: empirical cumulative density distribution A \*
 Dr (quantiles .025,.975)  
-`.. $cdf_De_no_outlier` : empirical cumulative density distribution of
+`.. $cdf_De_no_outlier`: empirical cumulative density distribution of
 the De with no outliers  
-`.. $cdf_De_initial` : empirical cumulative density distribution of the
+`.. $cdf_De_initial`: empirical cumulative density distribution of the
 initial De  
-`.. $mcmc_IAM` : the MCMC list of the Individual Age Model, only of
+`.. $mcmc_IAM`: the MCMC list of the Individual Age Model, only if
 `method_control = list(return_mcmc = TRUE)` otherwise `NULL`  
-`.. $mcmc_BCAM` : the MCMC list of the Bayesian Central Age Model, only
-of `method_control = list(return_mcmc = TRUE)` otherwise `NULL`  
+`.. $mcmc_BCAM`: the MCMC list of the Bayesian Central Age Model, only
+if `method_control = list(return_mcmc = TRUE)` otherwise `NULL`  
 
 `@info`  
 `.. $call`: the original function call  
-`.. $model_IAM`: the BUGS model used to derive the individual age  
-`.. $model_BCAM`: the BUGS model used to calculate the Bayesian Central
-Age  
+`.. $model_IAM`: the JAGS model used to derive the individual age  
+`.. $model_BCAM`: the JAGS model used to calculate the bayesian central
+age  
 
 ## Details
 
@@ -155,7 +147,7 @@ are given in the cited literature).
     equivalent doses. If the corresponding quantile in the corresponding
     posterior distribution is larger than the quantile in the prior
     distribution, the value is marked as outlier (cf. Galharret et al.,
-    preprint)
+    2021).
 
 2.  The alternative method employs the method suggested by Rousseeuw and
     Croux (1993) using the absolute median distance.
@@ -164,39 +156,39 @@ are given in the cited literature).
 
 The parameters listed below are used to granular control Bayesian
 modelling using
-[rjags::rjags](https://rdrr.io/pkg/rjags/man/rjags-package.html).
-Internally the functions `.calc_IndividualAgeModel()` and
-`.calc_BayesianCentraAgelModel()`. The parameter settings affect both
-models. Note: `method_control` expects a **named** list of parameters
+[rjags::rjags](https://rdrr.io/pkg/rjags/man/rjags-package.html) in the
+internal functions `.calc_IndividualAgeModel()` and
+`.calc_BayesianCentralAgeModel()`. The parameter settings affect both
+models. Note: `method_control` expects a **named** list of parameters.
 
 |  |  |  |  |
 |----|----|----|----|
 | **PARAMETER** | **TYPE** | **DEFAULT** | **REMARKS** |
-| `variable.names_IAM` | [character](https://rdrr.io/r/base/character.html) | `c('A', 'a', 'sig_a')` | variables names to be monitored in the modelling process using the internal function `.calc_IndividualAgeModel()` |
-| `variable.names_BCAM` | [character](https://rdrr.io/r/base/character.html) | `c('A', 'D_e')` | variables names to be monitored in the modelling process using the internal function `.calc_BayesianCentraAgelModel()` |
+| `variable.names_IAM` | [character](https://rdrr.io/r/base/character.html) | `c('A', 'a', 'sig_a')` | variables names to monitor in the Individual Age model |
+| `variable.names_BCAM` | [character](https://rdrr.io/r/base/character.html) | `c('A', 'D_e')` | variables names to monitor in the Bayesian Central Age model |
 | `n.chains` | [integer](https://rdrr.io/r/base/integer.html) | `4` | number of MCMC chains |
 | `n.adapt` | [integer](https://rdrr.io/r/base/integer.html) | `1000` | number of iterations for the adaptation |
 | `n.iter` | [integer](https://rdrr.io/r/base/integer.html) | `5000` | number of iterations to monitor cf. [rjags::coda.samples](https://rdrr.io/pkg/rjags/man/coda.samples.html) |
 | `thin` | [numeric](https://rdrr.io/r/base/numeric.html) | `1` | thinning interval for the monitoring cf. [rjags::coda.samples](https://rdrr.io/pkg/rjags/man/coda.samples.html) |
 | `diag` | [logical](https://rdrr.io/r/base/logical.html) | `FALSE` | additional terminal convergence diagnostic. `FALSE` if `verbose = FALSE` |
-| `progress.bar` | [logical](https://rdrr.io/r/base/logical.html) | `FALSE` | enable/disable progress bar. `FALSE` if `verbose = FALSE` |
-| `quiet` | [logical](https://rdrr.io/r/base/logical.html) | `TRUE` | silence terminal output. Set to `TRUE` if `verbose = FALSE` |
+| `progress.bar` | [character](https://rdrr.io/r/base/character.html) | `'none'` | either `'text'` or `'none'` to enable/disable progress bar |
+| `quiet` | [logical](https://rdrr.io/r/base/logical.html) | `TRUE` | silence output to the terminal |
 | `return_mcmc` | [logical](https://rdrr.io/r/base/logical.html) | `FALSE` | return additional MCMC diagnostic information |
 
 ## Function version
 
-0.1.0
+0.1.1
 
 ## How to cite
 
 Philippe, A., Galharret, J., Mercier, N., Kreutzer, S., 2026.
 combine_De_Dr(): Combine Dose Rate and Equivalent Dose Distribution.
-Function version 0.1.0. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
+Function version 0.1.1. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs,
 M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N., Philippe,
 A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J., Galharret,
 J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A., 2026.
 Luminescence: Comprehensive Luminescence Dating Data Analysis. R package
-version 1.3.1. https://r-lum.github.io/Luminescence/
+version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -231,11 +223,12 @@ Chemistry 36, 221–242.
 
 ## Author
 
-Anne Philippe, Université de Nantes (France), Jean-Michel Galharret,
-Université de Nantes (France), Norbert Mercier, IRAMAT-CRP2A, Université
-Bordeaux Montaigne (France), Sebastian Kreutzer, F2.1 Geophysical
-Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics
-(Germany) , RLum Developer Team
+Anne Philippe, Université de Nantes (France)  
+Jean-Michel Galharret, Université de Nantes (France)  
+Norbert Mercier, IRAMAT-CRP2A, Université Bordeaux Montaigne (France)  
+Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## Examples
 
@@ -249,14 +242,14 @@ s <- stats::rnorm(50, 10, 2)
 ## note: modify parameters for more realistic results
 if (FALSE) { # \dontrun{
 results <- combine_De_Dr(
- Dr = Dr,
- int_OD = 0.1,
- De,
- s,
- Age_range = c(0,100),
- method_control = list(
-  n.iter = 100,
-  n.chains = 1))
+  Dr = Dr,
+  int_OD = 0.1,
+  De,
+  s,
+  Age_range = c(0,100),
+  method_control = list(
+    n.iter = 100,
+    n.chains = 1))
 
 ## show models used
 writeLines(results@info$model_IAM)

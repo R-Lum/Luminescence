@@ -31,11 +31,11 @@ plot_AbanicoPlot(
   bar = NULL,
   bar.col = NULL,
   polygon.col = NULL,
+  grid.col = NULL,
   line = NULL,
   line.col = NULL,
   line.lty = NULL,
   line.label = NULL,
-  grid.col = NULL,
   frame = 1,
   interactive = FALSE,
   ...
@@ -232,15 +232,24 @@ plot_AbanicoPlot(
 
   [character](https://rdrr.io/r/base/character.html) or
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  colour of the dispersion bar. Default is `"grey60"`.
+  colour of the dispersion bar (`"grey60"` by default).
 
 - polygon.col:
 
   [character](https://rdrr.io/r/base/character.html) or
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  colour of the polygon showing the data scatter. Sometimes this polygon
-  may be omitted for clarity. To disable it use `FALSE` or
-  `polygon = FALSE`. Default is `"grey80"`.
+  colour of the polygon showing the data scatter (`"grey80"` by
+  default). Sometimes this polygon may be omitted for clarity, which can
+  be achieved by setting it to `NA`.
+
+- grid.col:
+
+  [character](https://rdrr.io/r/base/character.html) or
+  [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
+  colour of the grid lines (originating at `[0,0]` and stretching to the
+  z-scale) (`"grey80"` by default). A vector of length 2 can be used to
+  specify different colours for the major and minor grid lines. To
+  disable grid lines, set it to `NA`.
 
 - line:
 
@@ -265,13 +274,6 @@ plot_AbanicoPlot(
 
   [character](https://rdrr.io/r/base/character.html): labels for the
   additional lines.
-
-- grid.col:
-
-  [character](https://rdrr.io/r/base/character.html) or
-  [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
-  colour of the grid lines (originating at `[0,0]` and stretching to the
-  z-scale). To disable grid lines use `FALSE`. Default is `"grey"`.
 
 - frame:
 
@@ -415,17 +417,17 @@ documentation of `axis`. Specifying tick positions manually overrides a
 
 ## Function version
 
-0.1.25
+0.1.27
 
 ## How to cite
 
 Dietze, M., Kreutzer, S., Colombo, M., 2026. plot_AbanicoPlot():
-Function to create an abanico plot. Function version 0.1.25. In:
+Function to create an abanico plot. Function version 0.1.27. In:
 Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -438,7 +440,7 @@ Instrumentation. Part D. Nuclear Tracks and Radiation Measurements 17
 Dietze, M., Kreutzer, S., Burow, C., Fuchs, M.C., Fischer, M., Schmidt,
 C., 2015. The abanico plot: visualising chronometric data with
 individual standard errors. Quaternary Geochronology.
-doi:10.1016/j.quageo.2015.09.003
+[doi:10.1016/j.quageo.2015.09.003](https://doi.org/10.1016/j.quageo.2015.09.003)
 
 ## See also
 
@@ -459,7 +461,6 @@ Developer Team
 ## Examples
 
 ``` r
-
 ## load example data and recalculate to Gray
 data(ExampleData.DeValues, envir = environment())
 ExampleData.DeValues <- ExampleData.DeValues$CA1
@@ -672,7 +673,7 @@ plot_AbanicoPlot(data = ExampleData.DeValues,
 ## now without 2-sigma bar, polygon, grid lines and central value line
 plot_AbanicoPlot(data = ExampleData.DeValues,
                  bar.col = FALSE,
-                 polygon.col = FALSE,
+                 polygon.col = NA,
                  grid.col = FALSE,
                  y.axis = FALSE,
                  lwd = 0)

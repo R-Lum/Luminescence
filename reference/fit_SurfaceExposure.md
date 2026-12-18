@@ -209,13 +209,13 @@ Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich,
 J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass,
 D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 Sohbati, R., Murray, A.S., Chapot, M.S., Jain, M., Pederson, J., 2012a.
 Optically stimulated luminescence (OSL) as a chronometer for surface
-exposure dating. Journal of Geophysical Research 117, B09202. doi:
+exposure dating. Journal of Geophysical Research 117, B09202.
 [doi:10.1029/2012JB009383](https://doi.org/10.1029/2012JB009383)
 
 Sohbati, R., Jain, M., Murray, A.S., 2012b. Surface exposure dating of
@@ -229,12 +229,12 @@ method. Icarus 221, 160-166.
 
 ## Author
 
-Christoph Burow, University of Cologne (Germany) , RLum Developer Team
+Christoph Burow, University of Cologne (Germany)  
+, RLum Developer Team
 
 ## Examples
 
 ``` r
-
 ## Load example data
 data("ExampleData.SurfaceExposure")
 

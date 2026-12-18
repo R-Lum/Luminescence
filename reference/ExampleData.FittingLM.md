@@ -26,8 +26,7 @@ south-eastern coast of Norway. Quaternary Geochronology 10, 195-200.
 ## Examples
 
 ``` r
-
-##show LM data
+## show LM data
 data(ExampleData.FittingLM, envir = environment())
 plot(values.curve,log="x")
 

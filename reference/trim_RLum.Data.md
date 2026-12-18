@@ -1,4 +1,4 @@
-# Trim Channels of RLum.Data-class Objects
+# Trim channels of RLum.Data-class objects
 
 Trim off the number of channels of
 [RLum.Data](https://r-lum.github.io/Luminescence/reference/RLum.Data-class.md)
@@ -16,8 +16,8 @@ trim_RLum.Data(object, recordType = NULL, trim_range = NULL)
 
 - object:
 
+  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md),
   [RLum.Data](https://r-lum.github.io/Luminescence/reference/RLum.Data-class.md)
-  [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md)
   (**required**): input object, can be a
   [list](https://rdrr.io/r/base/list.html) of objects. Please note that
   in the latter case the function works only isolated on each element of
@@ -26,15 +26,17 @@ trim_RLum.Data(object, recordType = NULL, trim_range = NULL)
 - recordType:
 
   [character](https://rdrr.io/r/base/character.html) (*optional*): type
-  of the record where the trim should be applied. If not set, the types
-  are determined automatically and applied for each record type classes.
-  Can be provided as [list](https://rdrr.io/r/base/list.html).
+  of the record where the trim should be applied. It can be a
+  [list](https://rdrr.io/r/base/list.html) if `object` is a list. If not
+  set, the types are determined automatically and applied for each
+  record type classes.
 
 - trim_range:
 
-  [numeric](https://rdrr.io/r/base/numeric.html) (*optional*): sets the
-  range of indices to keep. If only one value is given, this is taken to
-  be the minimum; if two values are given, then the range is defined
+  [numeric](https://rdrr.io/r/base/numeric.html) (*optional*): range of
+  indices to keep. It can be a [list](https://rdrr.io/r/base/list.html)
+  if `object` is a list. If only one value is given, this is taken to be
+  the minimum; if two values are given, then the range is defined
   between the two values (inclusive). Any value beyond the second is
   silently ignored. If nothing is set (default), then all curves are
   trimmed to the same maximum length.
@@ -42,7 +44,7 @@ trim_RLum.Data(object, recordType = NULL, trim_range = NULL)
 ## Value
 
 A trimmed object or [list](https://rdrr.io/r/base/list.html) of such
-objects similar to the input objects
+objects similar to the input objects.
 
 ## Details
 
@@ -77,17 +79,18 @@ The function has two modes of operation:
 ## Author
 
 Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation,
-LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
+LIAG - Institute for Applied Geophysics (Germany)  
+, RLum Developer Team
 
 ## How to cite
 
-Kreutzer, S., 2026. trim_RLum.Data(): Trim Channels of RLum.Data-class
-Objects. Function version 0.2. In: Kreutzer, S., Burow, C., Dietze, M.,
+Kreutzer, S., 2026. trim_RLum.Data(): Trim channels of RLum.Data-class
+objects. Function version 0.2. In: Kreutzer, S., Burow, C., Dietze, M.,
 Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J., Mercier, N.,
 Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D., Gray, H.J.,
 Galharret, J., Colombo, M., Steinbuch, L., de Boer, A., Bluszcz, A.,
 2026. Luminescence: Comprehensive Luminescence Dating Data Analysis. R
-package version 1.3.1. https://r-lum.github.io/Luminescence/
+package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## Examples
 
@@ -101,7 +104,7 @@ object = temp,
 recordType = "TL",
 trim_range = c(10,20))
 
-plot_RLum.Analysis(
+plot_RLum(
 object = c,
 combine = TRUE,
 subset = list(recordType = "TL"))
@@ -115,5 +118,4 @@ temp@records[[2]]@data <- temp@records[[2]]@data[-nrow(temp[[2]]@data),]
 c <- trim_RLum.Data(object = temp)
 nrow(c@records[[4]]@data)
 #> [1] 999
-
 ```

@@ -155,17 +155,17 @@ the following elements:
 
 ## Function version
 
-0.1.2
+0.1.3
 
 ## How to cite
 
 King, G.E., Durcan, J., Burow, C., Colombo, M., 2026. calc_FastRatio():
-Calculate the Fast Ratio for CW-OSL curves. Function version 0.1.2. In:
+Calculate the Fast Ratio for CW-OSL curves. Function version 0.1.3. In:
 Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt, C., Fischer,
 M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S., Autzen, M.,
 Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L.,
 de Boer, A., Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence
-Dating Data Analysis. R package version 1.3.1.
+Dating Data Analysis. R package version 1.4.0.
 https://r-lum.github.io/Luminescence/
 
 ## References
@@ -190,8 +190,7 @@ Geochronology 4, 353-362.
 [fit_CWCurve](https://r-lum.github.io/Luminescence/reference/fit_CWCurve.md),
 [get_RLum](https://r-lum.github.io/Luminescence/reference/get_RLum.md),
 [RLum.Analysis](https://r-lum.github.io/Luminescence/reference/RLum.Analysis-class.md),
-[RLum.Results](https://r-lum.github.io/Luminescence/reference/RLum.Results-class.md),
-[RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md)
+\[[RLum.Data.Curve](https://r-lum.github.io/Luminescence/reference/RLum.Data.Curve-class.md)
 
 ## Author
 

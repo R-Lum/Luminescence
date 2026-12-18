@@ -112,7 +112,7 @@ Dietze, M., Fuchs, M.C., Schmidt, C., Fischer, M., Friedrich, J.,
 Mercier, N., Philippe, A., Riedesel, S., Autzen, M., Mittelstrass, D.,
 Gray, H.J., Galharret, J., Colombo, M., Steinbuch, L., de Boer, A.,
 Bluszcz, A., 2026. Luminescence: Comprehensive Luminescence Dating Data
-Analysis. R package version 1.3.1. https://r-lum.github.io/Luminescence/
+Analysis. R package version 1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
@@ -135,13 +135,19 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ``` r
 ##load example dataset
 file <- system.file("extdata/BINfile_V8.binx", package = "Luminescence")
-temp <- read_BIN2R(file)
+temp <- read_BIN2R(file, fastForward = FALSE)
 #> 
 #> [read_BIN2R()] Importing ...
 #>  path:  /home/runner/work/_temp/Library/Luminescence/extdata
 #>  file:  BINfile_V8.binx
 #>  n_rec: 2
-#>   |                                                                              |                                                                      |   0%  |                                                                              |===================================                                   |  50%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |===================================                                   |  50%
+  |                                                                            
+  |======================================================================| 100%
 #>   >> 2 records read successfully
 
 ##create temporary file path
@@ -152,9 +158,13 @@ temp_file <- tempfile(pattern = "output", fileext = ".binx")
 write_R2BIN(temp, file = temp_file)
 #> 
 #> [write_R2BIN()] Exporting ...
-#>  path:  /tmp/RtmptKh8Y0
-#>  file:  output1afe635b274c.binx
+#>  path:  /tmp/RtmpXEVve1
+#>  file:  outputae1a6c89752.binx
 #>  n_rec: 2
-#>   |                                                                              |                                                                      |   0%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |======================================================================| 100%
 #>   >> 2 records written successfully
 ```

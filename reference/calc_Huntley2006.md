@@ -137,7 +137,7 @@ calc_Huntley2006(
   [numeric](https://rdrr.io/r/base/numeric.html) (*with default*):
   number of cores allocated for parallel processing of the Monte-Carlo
   runs. The default value corresponds to single-threaded computation;
-  the recommended values is `NULL`, which assigns all but two of the
+  the recommended value is `NULL`, which assigns all but two of the
   available logical CPU cores.
 
 - summary:
@@ -281,7 +281,7 @@ in `rprime = seq(0.01, 3, length.out = 1000)` (the default).
 Uncertainties are reported at \\1\sigma\\ and are assumed to be normally
 distributed and are estimated using Monte-Carlo re-sampling
 (`n.MC = 10000` by default) of \\\rho\\' and \\\frac{L_x}{T_x}\\ during
-dose response curve fitting, and of \\\rho\\' \#' in the derivation of
+dose response curve fitting, and of \\\rho\\' in the derivation of
 (\\n/N\\) and (n/N)\_SS.
 
 **Age calculated from 2D0 of the simulated natural DRC**
@@ -302,25 +302,25 @@ Please verify your results carefully.
 
 ## Function version
 
-0.4.8
+0.4.10
 
 ## How to cite
 
 King, G.E., Burow, C., Kreutzer, S., Colombo, M., 2026.
 calc_Huntley2006(): Apply the Huntley (2006) model. Function version
-0.4.8. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt,
+0.4.10. In: Kreutzer, S., Burow, C., Dietze, M., Fuchs, M.C., Schmidt,
 C., Fischer, M., Friedrich, J., Mercier, N., Philippe, A., Riedesel, S.,
 Autzen, M., Mittelstrass, D., Gray, H.J., Galharret, J., Colombo, M.,
 Steinbuch, L., de Boer, A., Bluszcz, A., 2026. Luminescence:
 Comprehensive Luminescence Dating Data Analysis. R package version
-1.3.1. https://r-lum.github.io/Luminescence/
+1.4.0. https://r-lum.github.io/Luminescence/
 
 ## References
 
 Kars, R.H., Wallinga, J., Cohen, K.M., 2008. A new approach towards
 anomalous fading correction for feldspar IRSL dating-tests on samples in
 field saturation. Radiation Measurements 43, 786-790.
-doi:10.1016/j.radmeas.2008.01.021
+[doi:10.1016/j.radmeas.2008.01.021](https://doi.org/10.1016/j.radmeas.2008.01.021)
 
 Guralnik, B., Li, B., Jain, M., Chen, R., Paris, R.B., Murray, A.S., Li,
 S.-H., Pagonis, P., Herman, F., 2015. Radiation-induced growth and
@@ -329,11 +329,12 @@ Radiation Measurements 81, 224-231.
 
 Huntley, D.J., 2006. An explanation of the power-law decay of
 luminescence. Journal of Physics: Condensed Matter 18, 1359-1365.
-doi:10.1088/0953-8984/18/4/020
+[doi:10.1088/0953-8984/18/4/020](https://doi.org/10.1088/0953-8984/18/4/020)
 
 King, G.E., Herman, F., Lambert, R., Valla, P.G., Guralnik, B., 2016.
 Multi-OSL-thermochronometry of feldspar. Quaternary Geochronology 33,
-76-87. doi:10.1016/j.quageo.2016.01.004
+76-87.
+[doi:10.1016/j.quageo.2016.01.004](https://doi.org/10.1016/j.quageo.2016.01.004)
 
 **Further reading**
 
@@ -353,7 +354,6 @@ RLum Developer Team
 ## Examples
 
 ``` r
-
 ## Load example data (sample UNIL/NB123, see ?ExampleData.Fading)
 data("ExampleData.Fading", envir = environment())
 
@@ -388,24 +388,24 @@ kars <- calc_Huntley2006(
 #> 
 #> [calc_Huntley2006()]
 #> 
-#>  -------------------------------
-#>  (n/N) [-]:      0.15 ± 0.02
-#>  (n/N)_SS [-]:   0.37 ± 0.08
+#>  ----------------------------------------------
+#>  (n/N) [-]:                 0.14 ± 0.02
+#>  (n/N)_SS [-]:              0.33 ± 0.04
 #> 
-#>  ---------- Measured -----------
-#>  DE [Gy]:        122.68 ± 12.92
-#>  D0 [Gy]:        488.72 ± 14.46
-#>  Age [ka]:       17.53 ± 2.04
+#>  ------------  Measured  ----------------------
+#>  DE [Gy]:                   122.68 ± 14.03
+#>  D0 [Gy]:                   488.72 ± 13.06
+#>  Age [ka]:                  17.53 ± 2.19
 #> 
-#>  ---------- Un-faded -----------
-#>  D0 [Gy]:        636.41 ± 13.34
+#>  ------------  Un-faded  ----------------------
+#>  D0 [Gy]:                   640.01 ± 13.41
 #> 
-#>  ---------- Simulated ----------
-#>  DE [Gy]:        232.64 ± 38.59
-#>  D0 [Gy]:        605.89 ± 6.89
-#>  Age [ka]:       33.23 ± 5.76
-#>  Age @2D0 [ka]:  173.11 ± 8.88
-#>  -------------------------------
+#>  ------------  Simulated  ---------------------
+#>  DE [Gy]:                   248.08 ± 40.82
+#>  D0 [Gy]:                   607.75 ± 4.31
+#>  Age [ka]:                  35.44 ± 6.1
+#>  Age @2D0 [ka]:             173.64 ± 8.77
+#>  ----------------------------------------------
 #> 
 
 if (FALSE) { # \dontrun{

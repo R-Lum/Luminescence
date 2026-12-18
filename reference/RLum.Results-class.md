@@ -39,7 +39,6 @@ LIAG - Institute for Applied Geophysics (Germany) , RLum Developer Team
 ## Examples
 
 ``` r
-
 showClass("RLum.Results")
 #> Class "RLum.Results" [package "Luminescence"]
 #> 
