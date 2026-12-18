@@ -841,7 +841,8 @@ analyse_IRSAR.RF<- function(
     ##start fitting loop for MC runs
     fit.MC.results <- lapply(seq_len(n.MC), \(i) {
       start.MC["lambda"] <- lambda.MC[i]
-      fit.MC <- try(minpack.lm::nlsLM(
+      tryCatch(
+      coef(minpack.lm::nlsLM(
         formula = fit.function,
         trace = FALSE,
         data = list(x = RF_reg.x, y = RF_reg.y),
@@ -849,25 +850,22 @@ analyse_IRSAR.RF<- function(
           maxiter = 100),
         start = start.MC,
         lower = lower,
-        upper = upper),
-      silent = TRUE)
-
-      if (!inherits(fit.MC, "try-error"))
-        return(coef(fit.MC))
-
-      NULL
+        upper = upper)),
+      error = function(e) NULL)
     })
 
     ## combine results, a little bit traditionally
     fit.MC.results <- .rm_NULL_elements(fit.MC.results)
     fit.MC.results <- do.call(rbind, fit.MC.results)
 
+    fit <- NULL
     if (length(fit.MC.results) != 0) {
       ##choose median as final fit version
       fit.MC.results <- apply(fit.MC.results, MARGIN = 2, FUN = median)
 
       ##try final fitting
-      fit <- try(minpack.lm::nlsLM(
+      fit <- tryCatch(
+        minpack.lm::nlsLM(
         formula = fit.function,
         data = data.frame(x = RF_reg.x, y = RF_reg.y),
         trace = method_control.settings$trace,
@@ -878,17 +876,13 @@ analyse_IRSAR.RF<- function(
         start = fit.MC.results,
         lower = lower,
         upper = upper),
-      silent = TRUE
-      )
-    } else {
-      fit <- NA
-      class(fit) <- "try-error"
+        error = function(e) NULL)
     }
 
     # get parameters ----------------------------------------------------------
     # and with that the final De
     fit.parameters.results <- NA
-    if (!inherits(fit,"try-error")) {
+    if (!is.null(fit)) {
       fit.parameters.results <- stats::coef(fit)
       residuals <- stats::residuals(fit)
     }
@@ -1270,8 +1264,10 @@ analyse_IRSAR.RF<- function(
 
   ##(4) decay parameter
   ##TP$lambda
+  fit.lambda <- NULL
   if (all(c("lambda", "beta", "delta.phi") %in% names(TP))) {
-    fit.lambda <- try(minpack.lm::nlsLM(
+    fit.lambda <- tryCatch(
+      minpack.lm::nlsLM(
         fit.function,
         data = data.frame(x = RF_reg.x, y = RF_reg.y),
         algorithm = "LM",
@@ -1280,10 +1276,10 @@ analyse_IRSAR.RF<- function(
           maxiter = 100),
         lower = lower,
         upper = upper),
-    silent = TRUE
+      error = function(e) NULL
     )
 
-    if(!inherits(fit.lambda, "try-error")){
+    if (!is.null(fit.lambda)) {
        temp.coef <- coef(fit.lambda)
 
        TP$lambda$VALUE <- temp.coef["lambda"]
@@ -1294,9 +1290,6 @@ analyse_IRSAR.RF<- function(
        .check_threshold("beta", "<=")
        .check_threshold("delta.phi", "<=")
     }
-  } else {
-    fit.lambda <- NA
-    class(fit.lambda) <- "try-error"
   }
 
   ##(99) check whether after sliding the
@@ -1453,7 +1446,7 @@ analyse_IRSAR.RF<- function(
     ##Add fitted curve, if possible. This is a graphical control that might be considered
     ##as useful before further analysis will be applied
     if (method_control.settings$show_fit) {
-      if (!inherits(fit.lambda, "try-error")) {
+      if (!is.null(fit.lambda)) {
         .draw_fit_curve(coef(fit.lambda),
                         from = min(RF_reg[, 1]),
                         to = max(RF_reg[, 1]),
@@ -1746,7 +1739,7 @@ analyse_IRSAR.RF<- function(
   )
 
   if (method != "FIT") {
-    fit  <- if (!inherits(fit.lambda, "try-error")) fit.lambda else list()
+    fit  <- fit.lambda %||% list()
   }
   if (!is.null(TP.data.frame)) {
     TP.data.frame$UID <- UID
