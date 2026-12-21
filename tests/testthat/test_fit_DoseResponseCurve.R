@@ -346,6 +346,7 @@ test_that("additional interpolation tests", {
                                    verbose = FALSE, n.MC = 10)
   expect_equal(round(fit_QDR$De[[1]], digits = 1), 1646.8)
   expect_equal(round(sum(fit_QDR$De.MC, na.rm = TRUE), digits = 0), 13309)
+  expect_equal(sum(is.na(fit_QDR$De.MC)), 2)
 
   fit_GOK <- fit_DoseResponseCurve(LxTxData, fit.method = "GOK",
                                    fit.bounds = FALSE, verbose = FALSE, n.MC = 10)
