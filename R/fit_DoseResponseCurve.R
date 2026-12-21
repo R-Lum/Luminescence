@@ -861,6 +861,7 @@ fit_DoseResponseCurve <- function(
     else
       .report_fit_failure(fit.method, mode) # nocov
 
+    if (!alternate) {
     ##set progressbar
     if(txtProgressBar){
       cat("\n\t Run Monte Carlo loops for error estimation of the QDR fit\n")
@@ -877,6 +878,7 @@ fit_DoseResponseCurve <- function(
     }, numeric(1))
 
     if(txtProgressBar) close(pb)
+  }
   }
 
   ## SSE --------------------------------------------------------------------
@@ -1017,6 +1019,7 @@ fit_DoseResponseCurve <- function(
       De <- res$De
       .report_fit(De)
 
+      if (!alternate) {
       ## Monte Carlo Error estimation
       x.natural <- vapply(1:n.MC, function(i) {
         .fit_lin_model(
@@ -1024,6 +1027,7 @@ fit_DoseResponseCurve <- function(
           data = list(x = xy$x, y = data.MC[, i]),
           y = data.MC.De[i])$De
       }, numeric(1))
+      }
 
       #correct for fit.method
       fit.method <- "LIN"

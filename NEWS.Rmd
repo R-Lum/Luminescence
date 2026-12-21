@@ -18,3 +18,7 @@ header-includes:
 
 ## Bugfixes and changes
 
+### `fit_DoseResponseCurve()`
+
+* The Monte Carlo computation is no longer performed unnecessarily for
+`mode = alternate` when `fit.method` is `"LIN"` or `"QDR"` (#1896).
