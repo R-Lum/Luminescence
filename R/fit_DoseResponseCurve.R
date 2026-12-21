@@ -673,29 +673,29 @@ fit_DoseResponseCurve <- function(
   ## to fit, the nls() function gets trapped in an infinite loop
   if (fit.method != "LIN" && nrow(data) < num.params) {
     fit.method <- "LIN"
-    msg <- paste0("Fitting a non-linear least-squares model requires at least ",
+    .throw_warning("Fitting a non-linear least-squares model requires at least ",
                   num.params, " dose points",
                   if (interpolation) " besides the natural",
                   ", 'fit.method' changed to 'LIN'")
-    .throw_warning(msg)
-    if (verbose)
-      .throw_message(msg, error = FALSE)
   }
 
-  ## helper to report the fit: this assigns the
+  ## helper to report the fit
   fit_message <- ""
+  .report <- function(message) {
+    fit_message <<- message
+    if (verbose)
+      writeLines(paste("[fit_DoseResponseCurve()]", fit_message))
+  }
+
+  ## helper to report a successful fit
   .report_fit <- function(De, ...) {
-      fit_message <<- paste0(sprintf("Fit: %6s (%s) | De = %.2f",
-                                     fit.method, mode, abs(De)), ...)
-      if (verbose)
-        writeLines(paste("[fit_DoseResponseCurve()]", fit_message))
+    .report(paste0(sprintf("Fit: %6s (%s) | De = %.2f",
+                           fit.method, mode, abs(De)), ...))
   }
 
   ## helper to report a failure in the fit
   .report_fit_failure <- function(method, mode, ...) {
-    fit_message <<- sprintf("Fit failed for %s (%s)", method, mode)
-    if (verbose)
-      writeLines(paste("[fit_DoseResponseCurve()]", fit_message))
+    .report(sprintf("Fit failed for %s (%s)", method, mode))
   }
 
   ## helper to run a generic Monte Carlo fitting loop
@@ -880,7 +880,7 @@ fit_DoseResponseCurve <- function(
   }
 
   ## SSE --------------------------------------------------------------------
-  if (fit.method %in% c("SSE", "SSE OR LIN", "LIN")) {
+  else if (fit.method %in% c("SSE", "SSE OR LIN", "LIN")) {
     if(fit.method != "LIN"){
       if (anyNA(c(a, b, c))) {
         .throw_message("Fit ", fit.method, " (", mode,
@@ -1135,7 +1135,7 @@ fit_DoseResponseCurve <- function(
         start = list(N = N, D0 = D0, Di = Di, g = g),
         lower = lower)
 
-        if (!is.null(mc) && !alternate) {
+        if (!is.null(mc)) {
           ## analytically it is not easy to calculate x, use uniroot to find it
           for (j in seq_len(nrow(mc))) {
             x.natural[mc$i[j]] <- .solve_De(

@@ -183,14 +183,15 @@ test_that("additional tests", {
 
   ## only two valid points provided
   SW({
-  warnings <- capture_warnings(expect_message(plot_GrowthCurve(
+  warnings <- capture_warnings(plot_GrowthCurve(
     data.frame(
         dose = c(0, 1388.88888888889, NA),
         LxTx = c(1.54252220145258, 4.43951568403849, NA),
         LxTx_X = c(0.130074482379272, 2.59694106608, NA)),
-    verbose = TRUE, NumberIterations.MC = 10),
-    "'fit.method' changed to 'LIN'"))
+    verbose = TRUE, NumberIterations.MC = 10))
   })
+  expect_match(warnings, "'fit.method' changed to 'LIN'",
+               all = FALSE, fixed = TRUE)
   expect_match(warnings, "1 NA values removed",
                all = FALSE, fixed = TRUE)
   expect_match(warnings, "Fitting a non-linear least-squares model requires",
