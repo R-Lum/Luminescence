@@ -822,7 +822,6 @@ fit_DoseResponseCurve <- function(
       fit <- stats::lm(model, data = data, weights = fit.weights)
 
       ## solve and get De
-      success <- TRUE
       if (!alternate) {
         De.fs <- function(fit, x, y) {
           stats::predict(fit, newdata = data.frame(x)) - y
@@ -841,25 +840,20 @@ fit_DoseResponseCurve <- function(
           value.lower <- temp
         }
 
-        De.uniroot <- try(stats::uniroot(De.fs, fit = fit, y = y,
-                                  lower = lower, upper = upper),
-                          silent = TRUE)
-
-        success <- !inherits(De.uniroot, "try-error")
-        if (success) {
-          De <- De.uniroot$root
-        }
+        De <- tryCatch(stats::uniroot(De.fs, fit = fit, y = y,
+                                      lower = lower, upper = upper)$root,
+                       error = function(e) NA_real_)
       }
-      return(list(fit = fit, De = De, success = success))
+      return(list(fit = fit, De = De))
     }
 
     res <- .fit_qdr_model(model.qdr, data, LnTn)
     fit <- res$fit
     De <- res$De
-    if (res$success)
+    if (!is.na(De))
       .report_fit(De)
     else
-      .report_fit_failure(fit.method, mode) # nocov
+      .report_fit_failure(fit.method, mode)
 
     if (!alternate) {
     ##set progressbar
