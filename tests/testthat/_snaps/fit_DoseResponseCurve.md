@@ -1931,7 +1931,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [73.57163835]
+                  "value": [73.57110619]
                 },
                 {
                   "type": "double",
@@ -1941,7 +1941,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [481.91555449]
+                  "value": [481.89752634]
                 },
                 {
                   "type": "double",
@@ -1951,7 +1951,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [4255604.05497982]
+                  "value": [3437519.65565025]
                 },
                 {
                   "type": "double",
@@ -2021,7 +2021,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1806.53555799]
+                  "value": [1806.53482553]
                 },
                 {
                   "type": "character",
@@ -2036,22 +2036,22 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1728.22011062]
+                  "value": [1728.21849425]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1901.58089985]
+                  "value": [1901.5764347]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1654.43064649]
+                  "value": [1654.43024268]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1950.4775327]
+                  "value": [1950.47226406]
                 },
                 {
                   "type": "double",
@@ -2068,7 +2068,7 @@
             {
               "type": "double",
               "attributes": {},
-              "value": [1837.82565714, 1745.07026688, 1825.72521159, 1903.37661826, 1705.85914813, 1795.34811878, 1699.75350156, 1891.65489943, 1784.72726592, 1876.01489223]
+              "value": [1837.82403432, 1745.07026882, 1825.72521099, 1903.37097059, 1705.85914816, 1795.34811878, 1699.75350599, 1891.65714014, 1784.72491021, 1876.01494728]
             },
             {
               "type": "list",
@@ -2246,7 +2246,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [53.01782081]
+                  "value": [59.89068983]
                 },
                 {
                   "type": "logical",
@@ -2336,7 +2336,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1655.54591713]
+                  "value": [1657.72387953]
                 },
                 {
                   "type": "character",
@@ -2351,22 +2351,22 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1605.32851697]
+                  "value": [1601.22722402]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1718.99301834]
+                  "value": [1733.04993868]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1547.33642444]
+                  "value": [1535.66095232]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1757.26779941]
+                  "value": [1771.69953042]
                 },
                 {
                   "type": "double",
@@ -2383,7 +2383,7 @@
             {
               "type": "double",
               "attributes": {},
-              "value": [1730.62465879, 1633.57649191, 1683.31636233, 1646.83406752, 1612.23228822, 1676.95644799, 1557.65216857, 1646.83406752, 1634.9785863, 1732.45403214]
+              "value": [1730.62465879, 1633.57649191, 1683.31636233, "NA", 1612.23228822, 1676.95644799, 1557.65216857, "NA", 1634.9785863, 1732.45403214]
             },
             {
               "type": "list",
@@ -2556,22 +2556,22 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1786.11502186]
+                  "value": [1786.11496373]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [62.85942536]
+                  "value": [62.92530802]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [29785.5408083]
+                  "value": [29784.07898785]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [795897.86108441]
+                  "value": [688085.39201047]
                 },
                 {
                   "type": "logical",
@@ -2646,12 +2646,12 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [0.54984262]
+                  "value": [0.54984259]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1797.99844933]
+                  "value": [1798.06675338]
                 },
                 {
                   "type": "character",
@@ -2666,39 +2666,39 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1736.91376928]
+                  "value": [1736.36240936]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1882.74619385]
+                  "value": [1882.41060106]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1663.997557]
+                  "value": [1664.09898118]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1917.68521224]
+                  "value": [1918.16198132]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1786.11502186]
+                  "value": [1786.11496373]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1786.11502186]
+                  "value": [1786.11496373]
                 }
               ]
             },
             {
               "type": "double",
               "attributes": {},
-              "value": [1833.21574979, 1755.70079762, 1819.93509424, 1846.7347634, 1705.58599224, 1795.94679225, 1703.35356069, 1879.08875242, 1772.19290846, 1868.23008221]
+              "value": [1833.21574378, 1755.70089337, 1819.93811951, 1846.72954159, 1705.69441221, 1795.94679475, 1703.35189355, 1879.66973661, 1772.19015812, 1868.23024035]
             },
             {
               "type": "list",
@@ -2812,7 +2812,7 @@
             {
               "type": "character",
               "attributes": {},
-              "value": ["Fit:    GOK (interpolation) | De = 1786.12 | D01 = 29785.54 | c = 29.23"]
+              "value": ["Fit:    GOK (interpolation) | De = 1786.11 | D01 = 29784.08 | c = 29.23"]
             }
           ]
         },
@@ -4446,12 +4446,12 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2469.79073458]
+                  "value": [2468.82718673]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [101.84512925]
+                  "value": [102.05207888]
                 },
                 {
                   "type": "logical",
@@ -4476,22 +4476,22 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-0.00001778]
+                  "value": [-0.00001468]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-0.00001695]
+                  "value": [-0.00001565]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-0.00001371]
+                  "value": [-0.00001372]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [64602970.19914806]
+                  "value": [94867748.02807574]
                 },
                 {
                   "type": "double",
@@ -4506,42 +4506,42 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [23708562.824983]
+                  "value": [34815581.98968669]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [28234254.93519216]
+                  "value": [29824908.85952491]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [42232928.11714906]
+                  "value": [41709776.32497975]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [52120858.22159222]
+                  "value": [76538334.38643974]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [62070093.2878794]
+                  "value": [65566919.28301419]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [92844510.91084519]
+                  "value": [91694419.22949463]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [0.95322472]
+                  "value": [0.9526614]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2500.09790399]
+                  "value": [2499.98452036]
                 },
                 {
                   "type": "character",
@@ -4556,39 +4556,39 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2409.13649184]
+                  "value": [2409.58396399]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2625.81771921]
+                  "value": [2626.2707102]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2279.37259296]
+                  "value": [2277.36832223]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2693.1480441]
+                  "value": [2692.37853108]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2469.79073458]
+                  "value": [2468.82718673]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2469.79073458]
+                  "value": [2468.82718673]
                 }
               ]
             },
             {
               "type": "double",
               "attributes": {},
-              "value": [2637.00824983, 2449.89818025, 2536.24493265, 2494.64651043, 2405.44321941, 2527.50744005, 2304.9076941, 2574.23997216, 2449.13670212, 2621.94613886]
+              "value": [2636.8592941, 2449.6921381, 2536.16630968, 2496.13763952, 2405.16096746, 2526.69284159, 2303.50630548, 2574.13557328, 2449.78525661, 2621.70887781]
             },
             {
               "type": "list",
@@ -4707,7 +4707,7 @@
             {
               "type": "character",
               "attributes": {},
-              "value": ["Fit:  OTORX (interpolation) | De = 2469.79 | R = -0.00 | D63 = 23708562.82"]
+              "value": ["Fit:  OTORX (interpolation) | De = 2468.83 | R = -0.00 | D63 = 34815581.99"]
             }
           ]
         },
@@ -4776,12 +4776,12 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [1.71845083]
+                  "value": [1.71936244]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2.29969783]
+                  "value": [2.31685605]
                 },
                 {
                   "type": "logical",
@@ -4841,7 +4841,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [2.76498739]
+                  "value": [2.76645416]
                 },
                 {
                   "type": "double",
@@ -4856,7 +4856,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-1.10350764]
+                  "value": [-1.10381255]
                 },
                 {
                   "type": "double",
@@ -4876,22 +4876,22 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-10.90983113]
+                  "value": [-10.89493571]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [0.56204461]
+                  "value": [0.6398425]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-16.43332686]
+                  "value": [-16.38768725]
                 },
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [3.59693237]
+                  "value": [3.69137113]
                 },
                 {
                   "type": "logical",
@@ -4901,7 +4901,7 @@
                 {
                   "type": "double",
                   "attributes": {},
-                  "value": [-4.20564749]
+                  "value": [-4.2075629]
                 }
               ]
             },
