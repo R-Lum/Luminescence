@@ -14,4 +14,4 @@
   `mode = alternate` when `fit.method` is `"LIN"` or `"QDR"` (#1896).
 
 - Failed Monte Carlo fits for `fit.method = "QDR"` now return `NA`
-  instead of incorrectly return the De from the main fit (#1898).
+  instead of incorrectly returning the De from the main fit (#1898).
