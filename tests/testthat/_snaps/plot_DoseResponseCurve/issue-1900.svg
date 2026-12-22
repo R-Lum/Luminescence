@@ -74,23 +74,23 @@
 <text x='371.52' y='21.24' text-anchor='middle' style='font-size: 11.52px; font-weight: bold; font-family: sans;' textLength='109.52px' lengthAdjust='spacingAndGlyphs'>Dose-response curve</text>
 </g>
 <g clip-path='url(#cpMjAyLjU2fDU0MC40OHwzNC41NnwzNDkuNDQ=)'>
+<polyline points='202.56,333.06 205.97,326.43 209.39,319.96 212.80,313.63 215.08,309.49 216.21,307.44 219.63,301.40 223.04,295.49 226.45,289.71 229.87,284.07 233.28,278.55 236.69,273.16 240.11,267.89 243.52,262.74 246.93,257.71 250.35,252.79 253.76,247.98 257.17,243.28 260.59,238.69 264.00,234.20 267.41,229.81 270.83,225.53 274.24,221.34 277.65,217.24 281.07,213.24 284.48,209.33 287.89,205.50 291.31,201.77 294.72,198.11 298.13,194.54 301.55,191.06 304.96,187.65 308.37,184.31 311.79,181.06 315.20,177.87 318.61,174.76 322.03,171.72 325.44,168.75 328.85,165.85 332.27,163.01 335.68,160.23 339.09,157.52 342.51,154.87 345.92,152.28 349.33,149.75 352.75,147.27 356.16,144.86 359.57,142.49 362.99,140.18 366.40,137.93 369.81,135.72 373.23,133.56 376.64,131.46 380.05,129.40 383.47,127.38 386.88,125.41 390.29,123.49 393.71,121.61 397.12,119.78 400.53,117.98 403.95,116.23 407.36,114.51 410.77,112.83 414.19,111.20 417.60,109.60 421.01,108.03 424.43,106.50 427.84,105.01 431.25,103.55 434.67,102.12 438.08,100.72 441.49,99.36 444.91,98.03 448.32,96.72 451.73,95.45 455.15,94.21 458.56,92.99 461.97,91.80 465.39,90.64 468.80,89.50 472.21,88.39 475.63,87.31 479.04,86.25 482.45,85.21 485.87,84.20 489.28,83.21 492.69,82.24 496.11,81.30 499.52,80.38 502.93,79.47 506.35,78.59 509.76,77.73 513.17,76.88 516.59,76.06 520.00,75.26 523.41,74.47 526.83,73.70 530.24,72.95 533.65,72.21 537.07,71.49 540.48,70.79 ' style='stroke-width: 0.75;' />
 <line x1='222.53' y1='299.34' x2='222.53' y2='293.40' style='stroke-width: 0.75;' />
 <line x1='229.98' y1='286.86' x2='229.98' y2='280.92' style='stroke-width: 0.75;' />
 <line x1='244.87' y1='263.70' x2='244.87' y2='257.76' style='stroke-width: 0.75;' />
 <line x1='274.67' y1='223.78' x2='274.67' y2='217.84' style='stroke-width: 0.75;' />
 <line x1='334.27' y1='164.34' x2='334.27' y2='158.40' style='stroke-width: 0.75;' />
 <line x1='453.47' y1='97.79' x2='453.47' y2='91.84' style='stroke-width: 0.75;' />
-<polyline points='202.56,309.49 215.08,309.49 ' style='stroke-width: 0.94; stroke: #FF3000; stroke-dasharray: 5.00,5.00;' />
-<polyline points='215.08,349.44 215.08,309.49 ' style='stroke-width: 0.94; stroke: #FF3000; stroke-dasharray: 5.00,5.00;' />
-<circle cx='215.08' cy='309.49' r='2.38' style='stroke-width: 0.75; fill: #FF3000;' />
+<polyline points='202.56,309.49 691.86,309.49 ' style='stroke-width: 0.94; stroke: #FF3000; stroke-dasharray: 5.00,5.00;' />
 </g>
 <g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw1NzYuMDA=)'>
-<text x='323.96' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='5.55px' lengthAdjust='spacingAndGlyphs'>D</text>
-<text x='329.51' y='32.05' style='font-size: 5.38px; font-family: sans;' textLength='2.99px' lengthAdjust='spacingAndGlyphs'>e</text>
-<text x='334.28' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='5.96px' lengthAdjust='spacingAndGlyphs'>=</text>
-<text x='342.02' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='77.06px' lengthAdjust='spacingAndGlyphs'>0.00 ± NA  |  fit: OTOR</text>
+<text x='326.10' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='5.55px' lengthAdjust='spacingAndGlyphs'>D</text>
+<text x='331.65' y='32.05' style='font-size: 5.38px; font-family: sans;' textLength='2.99px' lengthAdjust='spacingAndGlyphs'>e</text>
+<text x='336.41' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='5.96px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='344.15' y='30.63' style='font-size: 7.68px; font-family: sans;' textLength='72.79px' lengthAdjust='spacingAndGlyphs'>NA ± NA  |  fit: OTOR</text>
 </g>
 <g clip-path='url(#cpMjAyLjU2fDU0MC40OHwzNC41NnwzNDkuNDQ=)'>
+<text x='222.53' y='337.78' style='font-size: 7.68px; fill: #FF3000; font-family: sans;' textLength='113.99px' lengthAdjust='spacingAndGlyphs'>Error: De could not be calculated!</text>
 <circle cx='208.61' cy='42.62' r='1.51' style='stroke-width: 0.75; fill: #000000;' />
 <circle cx='208.61' cy='50.69' r='1.51' style='stroke-width: 0.75;' />
 <polygon points='208.61,56.40 210.64,59.93 206.57,59.93 ' style='stroke-width: 0.75; fill: none;' />

@@ -645,7 +645,10 @@ fit_DoseResponseCurve <- function(
     a * (d - (1 + (1 / D0) * x * c)^(-1 / c))
 
   ### OTOR -------------
-  fit.functionOTOR <- function(R, Dc, N, Di, x) (1 + (lamW::lambertW0((R - 1) * exp(R - 1 - ((x + Di) / Dc ))) / (1 - R))) * N
+  fit.functionOTOR <- function(R, Dc, N, Di, x)
+    N * (1 + ifelse(abs(R - 1) < 1e-8 + 0 * x,
+                    -exp(-(x + Di) / Dc),
+                    lamW::lambertW0((R - 1) * exp(R - 1 - (x + Di) / Dc)) / (1 - R)))
 
   ### OTORX -------------
   fit.functionOTORX <- function(x, Q, D63, c, Di) .D2nN(x + Di, Q, D63) * c / .D2nN(TEST_DOSE + Di, Q, D63)
