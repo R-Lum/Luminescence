@@ -30,3 +30,8 @@ incorrectly returning the De from the main fit (#1898).
 analytically equivalent way that avoids the appearance of `NaN` values, as
 that would result in the dose response curve not to be plotted by
 `plot_DoseResponseCurve()` (#1900).
+
+### S3/S4 methods
+
+* `length()` on an empty `RLum.Data.Spectrum()` object returned warning
+and `Inf`. Now it correctly returns `0` (#1902).

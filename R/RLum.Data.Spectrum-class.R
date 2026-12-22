@@ -204,8 +204,12 @@ setMethod("get_RLum",
 #' value of the spectrum.
 setMethod("length",
           "RLum.Data.Spectrum",
-          function(x) max(as.numeric(colnames(x@data))))
-
+          function(x) {
+          if(length(colnames(x@data)) > 0)           
+            max(as.numeric(colnames(x@data)))
+          else
+            0
+})
 
 ## bin_RLum() ---------------------------------------------------------------
 #' @describeIn bin_RLum
