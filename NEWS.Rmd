@@ -25,3 +25,8 @@ header-includes:
 
 * Failed Monte Carlo fits for `fit.method = "QDR"` now return `NA` instead of
 incorrectly returning the De from the main fit (#1898).
+
+* The expression fitted for the OTOR model treats the case when `R = 1` in an
+analytically equivalent way that avoids the appearance of `NaN` values, as
+that would result in the dose response curve not to be plotted by
+`plot_DoseResponseCurve()` (#1900).

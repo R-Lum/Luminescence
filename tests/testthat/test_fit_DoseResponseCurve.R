@@ -765,6 +765,18 @@ test_that("regression tests", {
   expect_output(fit <- fit_DoseResponseCurve(df, fit.method = "DSE"),
                 "Fit failed for DSE")
   expect_true(all(is.na(fit$De[1:10])))
+
+  ## issue 1900
+  Dose <- c(0, 5, 10, 20, 40, 80, 160)
+  df <- data.frame(Dose = Dose,
+                   LxTx = 1 - exp(-(Dose + 10) / 100),
+                   LxTx.Error = 0.01)
+  set.seed(1)
+  fit <- fit_DoseResponseCurve(df, fit.method = "OTOR",
+                               n.MC = 1, verbose = FALSE)
+  x <- seq(0, 160, by = 20)
+  expect_equal(eval(fit$Formula), 1 - exp(-(x + 10) / 100),
+               tolerance = 1e-6)
 })
 
 test_that("test internal functions", {
