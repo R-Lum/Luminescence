@@ -18,3 +18,11 @@
       info elements:  0 
       └─ data:    (empty)
 
+---
+
+    
+     [RLum.Results-class]
+      originator:     (not set) 
+      info elements:  0 
+      └─ data:    (empty)
+
