@@ -114,6 +114,19 @@ test_that("graphical snapshot tests", {
                                   plot_extended = FALSE))
   })
 
+  ## OTOR fit with R = 1
+  Dose <- c(0, 5, 10, 20, 40, 80, 160)
+  df <- data.frame(Dose = Dose,
+                   LxTx = 1 - exp(-(Dose + 10) / 100),
+                   LxTx.Error = 0.01)
+  set.seed(1)
+  SW({
+  vdiffr::expect_doppelganger("issue 1900",
+                              plot_DoseResponseCurve(
+                                  fit_DoseResponseCurve(df, n.MC = 1,
+                                                        fit.method = "OTOR")))
+  })
+
   ## graphical snapshots that also check numerical correctness
   data(ExampleData.LxTxData, envir = environment())
   LxTxData$LxTx.Error[[5]] <- 0.8
