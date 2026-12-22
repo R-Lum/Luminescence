@@ -149,6 +149,7 @@ test_that("test RLum.Data.Spectrum S3 methods", {
   expect_snapshot_output(summary(spectrum))
   expect_equal(dim(spectrum), c(1024, 24))
   expect_length(rep(spectrum, 2), 2)
+  expect_equal(length(set_RLum("RLum.Data.Spectrum")), 0)
   expect_equal(names(spectrum)[1:3], c("state", "parentID", "startDate"))
   expect_type(row.names(spectrum), "character")
   expect_s3_class(as.data.frame(spectrum), "data.frame")
