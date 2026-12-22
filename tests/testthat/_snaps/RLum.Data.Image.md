@@ -40,3 +40,17 @@
          ├─ y dimension [px]: 5 
          └─ pixel value range: 1 : 1
 
+---
+
+    
+     [RLum.Data.Image-class]
+      recordType:     NA 
+      curveType:      NA 
+      info elements:  0 
+      └─ data:    5 x 5 x 2 array 
+         ├─ recorded frames: 2 
+         ├─ pixel per frame: 25 
+         ├─ x dimension [px]: 5 
+         ├─ y dimension [px]: 5 
+         └─ pixel value range: 1 : 1 (contains NA values)
+

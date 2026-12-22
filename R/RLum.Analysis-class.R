@@ -231,7 +231,7 @@ setMethod("show",
               
               if (any(same_class)) {
                 pid <- vapply(records, function(x) {
-                  p <- if (inherits(x, "RLum")) x@info[["parentID"]] else NULL
+                  p <- x@info[["parentID"]]
                   
                   if (is.null(p)) NA_character_ else paste(p, collapse = "\u0001")
                 }, character(1))

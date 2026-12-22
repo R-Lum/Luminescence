@@ -73,5 +73,6 @@ test_that("snapshot tests", {
   SW({
   expect_snapshot_output(show(obj))
   expect_snapshot_output(show(empty))
+
   })
 })
