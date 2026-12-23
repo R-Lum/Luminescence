@@ -50,8 +50,9 @@ test_that("check functionality", {
                                            "median", "sd.rel")))
 
   ## interactive
-  expect_silent(plot_Histogram(df, interactive = TRUE,
-                               normal_curve = TRUE, se = TRUE))
+  expect_s3_class(plot_Histogram(df, interactive = TRUE,
+                                 normal_curve = TRUE, se = TRUE),
+                  "plotly")
 
   ## missing values
   df.na <- df

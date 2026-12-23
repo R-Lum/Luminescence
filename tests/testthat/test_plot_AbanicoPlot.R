@@ -254,7 +254,8 @@ test_that("Test examples from the example page", {
                          output = TRUE), "list")
 
   ## interactive mode
-  expect_silent(plot_AbanicoPlot(ExampleData.DeValues, interactive = TRUE))
+  expect_s3_class(plot_AbanicoPlot(ExampleData.DeValues, interactive = TRUE),
+                  "plotly")
 })
 
 test_that("more coverage", {
