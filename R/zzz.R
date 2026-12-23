@@ -21,6 +21,13 @@ assign("fn_stack", list("<>"),
        pos = ".LuminescenceEnv",
        envir = .LuminescenceEnv)
 
+## set terminal tree output parameters for tree plots
+.tout_tree <- if (isTRUE(l10n_info()[["UTF-8"]])) {
+  c(rule = "\u2500", branch = "\u251C\u2500", last = "\u2514\u2500", times = "\u00D7")
+} else {
+  c(rule = "-", branch = "+-", last = "\\-", times = "x")
+}
+  
 ## Numeric constants --------------------------------------------------------
 ## Values were taken from https://physics.nist.gov/cuu/Constants/
 .const <- list(

@@ -12,7 +12,6 @@ header-includes:
 
 ## Breaking changes
 
-
 ## New functions
 
 
@@ -35,3 +34,8 @@ that would result in the dose response curve not to be plotted by
 
 * `length()` on an empty `RLum.Data.Spectrum()` object returned warning
 and `Inf`. Now it correctly returns `0` (#1902).
+
+* The show methods for `RLum.Data.Curve-class`, `RLum.Data.Spectrum-class`, `RLum.Data.Image-class`,
+`RLum.Results-class`, and `RLum.Analysis-class` objects have all been AI-assisted re-factored to 
+provide a better and more coherent terminal feedback, in particular if UTF-8 characters are available.
+Although the terminal feedback appears considerably different, we do not expect scripts to break.

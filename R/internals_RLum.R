@@ -2002,3 +2002,90 @@ SW <- function(expr) {
     (x - range_old[1]) * (range_new[2] - range_new[1]) /
     (range_old[2] - range_old[1])
 }
+
+# Terminal output control -------------------------------------------------
+#'@title Consistent Terminal Output Field Formatting 
+#'
+#'@description A tabulated like output with fixed distances
+#'
+#'@param label [character]: the label to show
+#'
+#'@param value [numeric] [character]: the value of the label
+#'
+#'@param lnb [character]: a line break character
+#'
+#'@return terminal output
+#'
+#'@examples 
+#'
+#'.tout_field("test", 2)
+#'
+#'@noRd
+.tout_field <- function(label, value, lnb = "") {
+   paste0(lnb[1L],"  ", sprintf("%-16s", paste0(label, ": ")), value)
+}
+
+#' @title Draw a Sparline on the Terminal
+#' 
+#' @description
+#' Renders the terminal output a little bit more fancy by drawing 
+#' a sparkline with UTF-8 characters
+#' 
+#' @param y [numeric] (**required**): numeric values for which we desire the 
+#' spark line
+#' 
+#' @param width [integer] (*with default*): specifies the output width 
+#' in the terminal
+#' 
+#' @return terminal output; a sparkline
+#' 
+#' @examples
+#' .tout_sparkline(dnorm(seq(-3,3,0.1)))
+#'
+#'@noRd
+.tout_sparkline <- function(y, width = 40L, barcode = FALSE) {
+  ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-22
+  ##              ChatGPT, 6.2 for additional optimisation
+  
+  ## we always remove NA values
+  y <- y[!is.na(y)]
+  
+  ## get length of y
+  n <- length(y)
+  
+  ## return nothing if nothing is to be shown
+  if (!length(y)) 
+    return("")
+  
+  if (n > width) {
+    bins <- ((seq_len(n) - 1) * width) %/% n + 1L
+    y <- drop(rowsum(y, bins, reorder = FALSE)) / tabulate(bins)
+  }
+  
+  ## calculate range and span
+  rng <- range(y)
+  span <- rng[2L] - rng[1L]
+  
+  ## return a single value of 
+  if (span == 0) 
+    return(strrep("\u2581", length(y)))
+  
+  if(barcode) {
+    lvl <- pmin.int(
+      8L, 
+      pmax.int(1L,
+               ceiling((y - rng[1L]) / span * 8)))
+    
+    lvl[is.na(lvl)] <- 1L
+    intToUtf8(0x2590L - lvl)
+  } else {
+    
+    ## calculate height and print
+    lvl <- pmax.int(
+      1L, 
+      ceiling((y - rng[1L]) / span * 8))
+    intToUtf8(0x2580L + lvl)
+    
+  }
+  
+}
