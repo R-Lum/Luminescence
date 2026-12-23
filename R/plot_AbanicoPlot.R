@@ -2119,7 +2119,7 @@ plot_AbanicoPlot <- function(
 
     ### show and return interactive plot ----
     if(is.null(list(...)$.shiny))
-      print(IAP)
+      suppressWarnings(print(IAP))
 
     return(IAP)
   }
