@@ -176,7 +176,7 @@ setMethod("show",
                 prefix,
                 header,
                 strrep(.tout_tree[["rule"]],
-                       max(1L, width - nchar(header, type = "width")))
+                       max(1L, width - 2 * nchar(header, type = "width")))
               ),
               .tout_field("originator",
                     if (is.na(originator) || !nzchar(originator))

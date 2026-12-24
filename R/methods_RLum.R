@@ -292,6 +292,22 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
 
 #' @rdname methods_RLum
 #' @export
+`[.RLum.list` <- function(x, i, drop = FALSE) {
+  if (is.character(i)) {
+    ## character index: filter by class, as in get_RLum()
+    get_RLum(x, class = i, drop = drop)
+  } else {
+    y <- as(x, "list")[i]
+    if (drop)
+      y
+    else
+      set_RLum(class = "RLum.list", .Data = y, originator = x@originator,
+               info = x@info, .pid = x@.pid)
+  }
+}
+
+#' @rdname methods_RLum
+#' @export
 `[.RLum.Analysis` <- function(x, i, drop = FALSE) {
   if (is.character(i)) {
     get_RLum(x, recordType = i, drop = drop)
@@ -304,7 +320,6 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
 #' @export
 `[.RLum.Results` <- function(x, i, drop = TRUE) {get_RLum(x, data.object = i, drop = drop)}
 
-
 ## `[<-` --------------------------------------------------------------------
 
 #' @rdname methods_RLum
@@ -314,8 +329,54 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
   return(x)
 }
 
+#' @rdname methods_RLum
+#' @export
+`[<-.RLum.list` <- function(x, i, value) {
+  ## replacement bypasses the validity check for NULL values, so guard
+  ## explicitly: only RLum-class objects may enter the list
+  if (!all(vapply(value, function(el) !is.null(el) && inherits(el, "RLum"),
+                  logical(1)))) {
+    .throw_error("Only objects of class 'RLum' can be added to an ",
+                 "'RLum.list' (NULL and other objects are not allowed)")
+  }
+  d <- slot(x, ".Data")
+  d[i] <- value
+  slot(x, ".Data") <- d
+  x
+}
 
 ## `[[` ---------------------------------------------------------------------
+
+#' @rdname methods_RLum
+#' @export
+`[[.RLum.Results` <- function(x, i) {get_RLum(x, data.object = i)}
+
+#' @rdname methods_RLum
+#' @export
+`[[.RLum.list` <- function(x, i) {
+  if (is.character(i)) {
+    ## character index: filter by class, return the first match
+    y <- get_RLum(x, class = i, drop = TRUE)
+    if (length(y) == 0L)
+      return(NULL)
+    y[[1L]]
+  } else {
+    as(x, "list")[[i]]
+  }
+}
+
+#' @rdname methods_RLum
+#' @export
+`[[<-.RLum.list` <- function(x, i, value) {
+  ## `[[<-` with NULL silently removes the element without running the
+  ## validity check, so guard explicitly: only RLum-class objects allowed
+  if (is.null(value) || !inherits(value, "RLum")) {
+    .throw_error("Only objects of class 'RLum' can be added to an ",
+                 "'RLum.list' (NULL and other objects are not allowed)")
+  }
+  slot(x, ".Data")[[i]] <- value
+  x
+}
 
 #' @rdname methods_RLum
 #' @export
@@ -333,6 +394,10 @@ unlist.RLum.Analysis <- function(x, recursive = TRUE, ...){
 
 
 ## `$` ----------------------------------------------------------------------
+
+#' @rdname methods_RLum
+#' @export
+`$.RLum.list` <- function(x, i) `[[.RLum.list`(x, i)
 
 #' @rdname methods_RLum
 #' @export
