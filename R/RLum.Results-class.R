@@ -17,7 +17,7 @@
 #' @section Objects from the Class:
 #' Objects can be created by calls of the form `new("RLum.Results", ...)`.
 #'
-#' @section Class version: 0.5.2
+#' @section Class version: 0.6.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -100,20 +100,60 @@ setAs("RLum.Results", "list",
 setMethod("show",
           signature(object = "RLum.Results"),
           function(object) {
-            ##data elements
-            temp.names <- names(object@data)
 
-            data_list <- if (length(object) > 0) object@data else list(object@data)
-            temp.type <- paste0("\t .. $", temp.names, " : ",
-                                vapply(data_list, function(x) is(x)[1], character(1)))
-            temp.type <- paste(temp.type, collapse = "\n")
+            ## Re-factored
+            ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-22
+            
+            fmt <- function(v) format(v, digits = 4, trim = TRUE)
+            rng <- function(v) if (length(v) == 0L) "(empty)" else
+              paste(fmt(suppressWarnings(range(v, na.rm = TRUE))), collapse = " : ")
 
-            ##print information
+            ## one-line summary per element of the data slot
+            summarize <- function(x) {
+              if (is.null(x))
+                return("<NULL>")
+              cls <- is(x)[1L]
+              if (inherits(x, "RLum.Data.Curve"))
+                return(paste0(cls, " (", nrow(x@data), " values)"))
+              if (is.data.frame(x))
+                return(paste0(cls, " [", nrow(x), .tout_tree["times"], ncol(x), "]"))
+              if (is.numeric(x))
+                return(paste0(cls, " [", length(x), " values, range ", rng(x),
+                              if (anyNA(x)) ", contains NA" else "", "]"))
+              if (is.list(x))
+                return(paste0(cls, " (", length(x), " elements)"))
+              paste0(cls, " [length ", length(x), "]")
+            }
+
+            data <- object@data
+            n <- length(data)
+            nm <- names(data)
+            if (is.null(nm))
+              nm <- rep("", n)
+            unnamed <- !nzchar(nm)
+            nm[unnamed] <- paste0("<unnamed #", which(unnamed), ">")
+
+            originator <- object@originator
+            if (length(originator) == 0L || is.na(originator) || !nzchar(originator))
+              originator <- "(not set)"
+            else
+              originator <- paste0(originator, "()")
+
+            label <- c("originator", "info elements", paste0(.tout_tree["last"], " data"))
+            value <- c(originator,
+                       length(object@info),
+                       if (n == 0L) "(empty)" else paste(n, "element(s)"))
+
+            if (n > 0L) {
+              branch <- c(rep(.tout_tree["branch"], n - 1L), .tout_tree["last"])
+              label <- c(label, paste0("   ", branch, " $", nm))
+              value <- c(value, vapply(data, summarize, character(1L)))
+            }
+
+            ## print information
             cat("\n [RLum.Results-class]")
-            cat("\n\t originator: ", object@originator, "()", sep = "")
-            cat("\n\t data:", length(object@data))
-            cat("\n", temp.type)
-            cat("\n\t additional info elements: ", length(object@info),"\n")
+            suppressWarnings(cat(.tout_field(label, value, lnb = "\n")))
+            cat("\n")
           })
 
 

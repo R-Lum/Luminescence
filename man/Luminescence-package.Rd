@@ -152,6 +152,7 @@ Other contributors:
   \item Guillaume Guérin (\href{https://orcid.org/0000-0001-6298-5579}{ORCID}) [contributor]
   \item Pierre Guibert (\href{https://orcid.org/0000-0001-8969-8684}{ORCID}) [contributor]
   \item Markus Fuchs (\href{https://orcid.org/0000-0003-4669-6528}{ORCID}) [thesis advisor]
+  \item Mistral AI (...AI-assisted (Mistral Large via Posit Assistant)) [contributor]
 }
 
 }

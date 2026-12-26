@@ -28,7 +28,7 @@
 #' @section Objects from the Class:
 #' Objects can be created by calls of the form `set_RLum("RLum.Data.Spectrum", ...)`.
 #'
-#' @section Class version: 0.5.2
+#' @section Class version: 0.6.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -147,24 +147,52 @@ setMethod("show",
           signature(object = "RLum.Data.Spectrum"),
           function(object){
 
-            ## get dimension
-            dim <- dim(object@data)
-            x.range <- suppressWarnings(range(as.numeric(rownames(object@data))))
-            y.range <- suppressWarnings(range(as.numeric(colnames(object@data))))
-            z.range <- suppressWarnings(range(object@data))
-
-            ##print information
+            ## Re-factored
+            ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-22
+            
+            d <- object@data
+            has_data <- length(d) > 0L
+            nframes  <- if (has_data) ncol(d) else 0L
+            nvals    <- if (has_data) nrow(d) else 0L
+            fmt <- function(v) format(v, digits = 4, trim = TRUE)
+            rng <- function(v) if (length(v) == 0L) "(empty)" else
+              paste(fmt(suppressWarnings(range(v, na.rm = TRUE))), collapse = " : ")
+            xr <- if (has_data)
+              suppressWarnings(range(as.numeric(rownames(d)), na.rm = TRUE))
+            yr <- if (has_data)
+              suppressWarnings(range(as.numeric(colnames(d)), na.rm = TRUE))
+            
+            ## print information
             cat("\n [RLum.Data.Spectrum-class]")
-            cat("\n\t recordType:", object@recordType)
-            cat("\n\t curveType:",  object@curveType)
-            cat("\n\t .. recorded frames:", (dim[1] > 0) * dim[2])
-            cat("\n\t .. .. measured values per frame:", dim[1])
-            cat("\n\t .. .. range wavelength/pixel:", x.range)
-            cat("\n\t .. .. range time/temp.:", y.range)
-            cat("\n\t .. .. range count values:", z.range)
-            cat("\n\t additional info elements:", length(object@info))
-            #cat("\n\t\t >> names:", names(object@info))
-            cat("\n")
+            suppressWarnings(cat(.tout_field(
+              label = c(
+                "recordType",
+                "curveType",
+                "info elements",
+                paste0(.tout_tree["last"], " data"),
+                paste0("   ", .tout_tree["branch"], " recorded frames"),
+                paste0("   ", .tout_tree["branch"], " values per frame"),
+                paste0("   ", .tout_tree["branch"], " wavelength/pixel"),
+                paste0("   ", .tout_tree["branch"], " time/temp."),
+                paste0("   ", .tout_tree["last"], " count values")),
+              value = c(
+                format(object@recordType),
+                format(object@curveType),
+                length(object@info),
+                if (has_data) paste(nrow(d), "x", ncol(d), "matrix") else "(empty)",
+                nframes,
+                nvals,
+                rng(xr),
+                rng(yr),
+                paste0(rng(d), if (anyNA(d)) " (contains NA values)" else "")),
+              lnb = "\n")))
+            
+            ## barcode of summed counts along wavelength, only on UTF-8 terminals
+            if (isTRUE(l10n_info()[["UTF-8"]]) && has_data) 
+              cat("\n       ", 
+                  .tout_sparkline(matrixStats::rowSums2(d, na.rm = TRUE), width = 30L, 
+                                 barcode = TRUE))
+             
           }
 )
 

@@ -942,7 +942,7 @@ setGeneric("set_Risoe.BINfileData", function(METADATA = data.frame(),
 #' @return
 #' An object of the specified [Luminescence::RLum-class] class.
 #'
-#' @section Function version: 0.3.0
+#' @section Function version: 0.4.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -960,6 +960,7 @@ setGeneric("set_Risoe.BINfileData", function(METADATA = data.frame(),
 #' set_RLum(class = "RLum.Data.Spectrum")
 #' set_RLum(class = "RLum.Analysis")
 #' set_RLum(class = "RLum.Results")
+#' set_RLum(class = "RLum.list")
 #'
 #' ## produce a curve object with arbitrary curve values
 #' object <- set_RLum(
