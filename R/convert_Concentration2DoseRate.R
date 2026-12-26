@@ -32,7 +32,7 @@
 #'`U_SE` \tab `numeric` \tab error on U nuclide content in ppm\cr
 #'`GrainSize` \tab `numeric` \tab average grain size in µm\cr
 #'`WaterContent` \tab `numeric` \tab mean water content in %\cr
-#'`WaterContent_SE` \tab `numeric` \tab relative error on water content
+#'`WaterContent_SE` \tab `numeric` \tab error on water content in %
 #'}
 #'
 #'**Water content**
@@ -259,7 +259,7 @@ convert_Concentration2DoseRate <- function(
           InfDRG[j,i] <- InfDR[j,i]/(1 + k*WC)
         } else if (Remain == 0){
           Temp <- (InfDR[j,i]/(1 + k*WC)) - (InfDR[j,i]/(1+k*(WC+WCerr)))
-          InfDRG[j,i] <- InfDRG[j,i-1]*sqrt(InfDR[j,i]^2+(Temp/InfDR[j,i-1])^2)
+          InfDRG[j,i] <- InfDRG[j,i-1] * sqrt(InfDR[j,i]^2+(Temp/InfDR[j,i-1])^2)
         }
       }
     }

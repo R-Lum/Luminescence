@@ -61,7 +61,7 @@ COLUMN \tab DATA TYPE \tab DESCRIPTION\cr
 \code{U_SE} \tab \code{numeric} \tab error on U nuclide content in ppm\cr
 \code{GrainSize} \tab \code{numeric} \tab average grain size in µm\cr
 \code{WaterContent} \tab \code{numeric} \tab mean water content in \%\cr
-\code{WaterContent_SE} \tab \code{numeric} \tab relative error on water content
+\code{WaterContent_SE} \tab \code{numeric} \tab error on water content in \%
 }
 
 \strong{Water content}
