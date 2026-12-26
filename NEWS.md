@@ -38,7 +38,8 @@
   `read_`). However, because the new class is fully compatible with the
   base R `list` structure, we do not expect any scripts to break.
   Moreover, this particular feature enables all `list` and `RLum-class`
-  methods that would work on a `list` of such objects out of the box.
+  methods that would work on a `list` of such objects out of the box (PR
+  \#1907).
 
 - `length()` on an empty `RLum.Data.Spectrum()` object returned warning
   and `Inf`. Now it correctly returns `0` (#1902).
