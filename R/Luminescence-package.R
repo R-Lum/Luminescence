@@ -77,7 +77,7 @@
 #' @references
 #' Dietze, M., Kreutzer, S., Fuchs, M.C., Burow, C., Fischer, M.,
 #' Schmidt, C., 2013. A practical guide to the R package Luminescence.
-#' Ancient TL 31 (1), 11-18.
+#' Ancient TL 31 (1), 11-18. \doi{10.26034/la.atl.2013.469}
 #'
 #' Dietze, M., Kreutzer, S., Burow, C., Fuchs, M.C., Fischer, M., Schmidt, C., 2016. The abanico plot:
 #' visualising chronometric data with individual standard errors.
@@ -90,11 +90,12 @@
 #'
 #' Kreutzer, S., Schmidt, C., Fuchs, M.C., Dietze, M., Fischer, M., Fuchs, M.,
 #' 2012. Introducing an R package for luminescence dating analysis. Ancient TL
-#' 30 (1), 1-8.
+#' 30 (1), 1-8. \doi{10.26034/la.atl.2012.457}
 #'
 #' Mercier, N., Kreutzer, S., Christophe, C., Guérin, G., Guibert, P., Lahaye, C., Lanos, P., Philippe, A.,
 #' Tribolo, C., 2016. Bayesian statistics in luminescence dating: The 'baSAR'-model and its
 #' implementation in the R package 'Luminescence'. Ancient TL 34 (2), 14-21.
+#' \doi{10.26034/la.atl.2016.504}
 #'
 #' Mercier, N., Galharret, J.-M., Tribolo, C., Kreutzer, S., Philippe, A., 2022.
 #' Luminescence age calculation through Bayesian convolution of equivalent dose
@@ -103,6 +104,7 @@
 #'
 #' Smedley, R.K., 2015. A new R function for the Internal External Uncertainty (IEU) model.
 #' Ancient TL 33 (1), 16-21.
+#' \doi{10.26034/la.atl.2015.486}
 #'
 #' King, E.G., Burow, C., Roberts, H., Pearce, N.J.G., 2018. Age determination
 #' using feldspar: evaluating fading-correction model performance.
@@ -175,14 +177,14 @@ NULL
 #' All gamma conversion factors were carefully read from the tables given in:
 #'
 #' Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update.
-#' Ancient TL 16, 37-46.
+#' Ancient TL 16, 37-46. \doi{10.26034/la.atl.1998.292}
 #'
 #' Cresswell., A.J., Carter, J., Sanderson, D.C.W., 2018.
 #' Dose rate conversion parameters: Assessment of nuclear data.
-#' Radiation Measurements 120, 195-201.
+#' Radiation Measurements 120, 195-201. \doi{10.1016/j.radmeas.2018.02.007}
 #'
 #' Guérin, G., Mercier, N., Adamiec, G., 2011. Dose-rate conversion
-#' factors: update. Ancient TL 29, 5-8.
+#' factors: update. Ancient TL 29, 5-8. \doi{10.26034/la.atl.2011.443}
 #'
 #' Liritzis, I., Stamoulis, K., Papachristodoulou, C., Ioannides, K., 2013.
 #' A re-evaluation of radiation dose-rate conversion factors. Mediterranean
@@ -207,7 +209,7 @@ NULL
 #'
 #' Guérin, G., Mercier, N., Nathan, R., Adamiec, G., Lefrais, Y., 2012.
 #' On the use of the infinite matrix assumption and associated concepts:
-#' A critical review. Radiation Measurements 47, 778-785.
+#' A critical review. Radiation Measurements 47, 778-785. \doi{10.1016/j.radmeas.2012.04.004}
 #'
 #' @examples
 #' ## grain size attenuation
@@ -309,20 +311,22 @@ NULL
 #' and H (read from Fig. 2 in Prescott & Hutton 1994) used in the expression \cr
 #' }
 #'
-#' \deqn{Dc = D0*(F + J \exp((altitude/1000)/H))}
+#' \deqn{D_{c} = D_{0}*(F + J \exp((altitude/1000)/H))}
 #'
 #' @section Version: 0.1
 #'
 #' @references
 #' Gruen, R., 2009. The "AGE" program for the calculation of luminescence age estimates.
-#' Ancient TL 27, pp. 45-46.
+#' Ancient TL 27, pp. 45-46. \doi{10.26034/la.atl.2009.429}
 #'
 #' Prescott, J.R., Hutton, J.T., 1988. Cosmic ray and gamma ray dosimetry for
 #' TL and ESR. Nuclear Tracks and Radiation Measurements 14, pp. 223-227.
+#' \doi{10.1016/1359-0189(88)90069-6}
 #'
 #' Prescott, J.R., Hutton, J.T., 1994. Cosmic ray contributions to dose rates
 #' for luminescence and ESR dating: large depths and long-term time variations.
 #' Radiation Measurements 23, pp. 497-500.
+#' \doi{10.1016/1350-4487(94)90086-8}
 #'
 #' @source
 #' The following data were carefully read from figures in mentioned

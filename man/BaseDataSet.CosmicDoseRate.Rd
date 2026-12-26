@@ -26,7 +26,7 @@ data frame containing values for parameters F, J
 and H (read from Fig. 2 in Prescott & Hutton 1994) used in the expression \cr
 }
 
-\deqn{Dc = D0*(F + J \exp((altitude/1000)/H))}
+\deqn{D_{c} = D_{0}*(F + J \exp((altitude/1000)/H))}
 }
 \source{
 The following data were carefully read from figures in mentioned
@@ -108,14 +108,16 @@ data(BaseDataSet.CosmicDoseRate)
 }
 \references{
 Gruen, R., 2009. The "AGE" program for the calculation of luminescence age estimates.
-Ancient TL 27, pp. 45-46.
+Ancient TL 27, pp. 45-46. \doi{10.26034/la.atl.2009.429}
 
 Prescott, J.R., Hutton, J.T., 1988. Cosmic ray and gamma ray dosimetry for
 TL and ESR. Nuclear Tracks and Radiation Measurements 14, pp. 223-227.
+\doi{10.1016/1359-0189(88)90069-6}
 
 Prescott, J.R., Hutton, J.T., 1994. Cosmic ray contributions to dose rates
 for luminescence and ESR dating: large depths and long-term time variations.
 Radiation Measurements 23, pp. 497-500.
+\doi{10.1016/1350-4487(94)90086-8}
 }
 \keyword{datasets}
 \keyword{internal}

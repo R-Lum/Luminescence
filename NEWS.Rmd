@@ -31,6 +31,12 @@ analytically equivalent way that avoids the appearance of `NaN` values, as
 that would result in the dose response curve not to be plotted by
 `plot_DoseResponseCurve()` (#1900).
 
+### Datasets
+
+* The base dataset `BaseData.GrainSizeAttenuation` contained a typo and the Uranium 
+related beta-dose attenuation factor was erroneously extracted from the original paper 
+(0.74, correct, 0.84). This was spotted by @Nezhinskiy (#1908).
+
 ### S3/S4 methods
 
 * `length()` on an empty `RLum.Data.Spectrum()` object returned warning

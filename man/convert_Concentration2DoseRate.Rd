@@ -4,7 +4,12 @@
 \alias{convert_Concentration2DoseRate}
 \title{Dose-rate conversion function}
 \usage{
-convert_Concentration2DoseRate(object, conversion = "Guerinetal2011", ...)
+convert_Concentration2DoseRate(
+  object,
+  conversion = c("Cresswelletal2018", "Liritzisetal2013", "Guerinetal2011",
+    "AdamiecAitken1998"),
+  ...
+)
 }
 \arguments{
 \item{object}{\link{data.frame} (\emph{optional}):
@@ -62,12 +67,12 @@ COLUMN \tab DATA TYPE \tab DESCRIPTION\cr
 \strong{Water content}
 The water content provided by the user should be calculated according to:
 
-\deqn{(Wet_weight - Dry_weight) / Dry_weight * 100}
+\deqn{(Wet_{weight} - Dry_{weight}) / Dry_{weight} * 100}
 
 The unit for the weight is gram (g).
 }
 \section{Function version}{
- 0.1.2
+ 0.1.3
 }
 
 \examples{
@@ -92,23 +97,26 @@ convert_Concentration2DoseRate(input)
 }
 \references{
 Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update. Ancient TL 16, 37-46.
+\doi{10.26034/la.atl.1998.292}
 
 Cresswell., A.J., Carter, J., Sanderson, D.C.W., 2018. Dose rate conversion parameters:
 Assessment of nuclear data. Radiation Measurements 120, 195-201.
+\doi{10.1016/j.radmeas.2018.02.007}
 
 Guérin, G., Mercier, N., Adamiec, G., 2011. Dose-rate conversion factors: update.
-Ancient TL 29, 5-8.
+Ancient TL 29, 5-8. \doi{10.26034/la.atl.2011.443}
 
 Guérin, G., Mercier, N., Nathan, R., Adamiec, G., Lefrais, Y., 2012. On the use
 of the infinite matrix assumption and associated concepts: A critical review.
 Radiation Measurements 47, 778-785.
+\doi{10.1016/j.radmeas.2012.04.004}
 
 Liritzis, I., Stamoulis, K., Papachristodoulou, C., Ioannides, K., 2013.
 A re-evaluation of radiation dose-rate conversion factors. Mediterranean
 Archaeology and Archaeometry 13, 1-15.
 }
 \author{
-Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
+Svenja Riedesel, University of Cologne (Germany) \cr
 Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 }
 \keyword{datagen}
