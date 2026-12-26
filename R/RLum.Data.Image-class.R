@@ -28,7 +28,7 @@
 #' @section Objects from the class:
 #' Objects can be created by calls of the form `set_RLum("RLum.Data.Image", ...)`.
 #'
-#' @section Class version: 0.5.2
+#' @section Class version: 0.6.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -167,24 +167,41 @@ setAs("RLum.Data.Image", "list",
 setMethod("show",
           signature(object = "RLum.Data.Image"),
           function(object){
-
-            ## get dimension
-            dim <- dim(object@data)
-            p.range <- suppressWarnings(range(object@data))
-
-            ##print information
+            
+            ## Re-factored
+            ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-22
+            d <- object@data
+            dim <- dim(d)
+            has_data <- length(d) > 0L
+            fmt <- function(v) format(v, digits = 4, trim = TRUE)
+            rng <- function(v) if (length(v) == 0L) "(empty)" else
+              paste(fmt(suppressWarnings(range(v, na.rm = TRUE))), collapse = " : ")
+            
+            ## print information
             cat("\n [RLum.Data.Image-class]")
-            cat("\n\t recordType:", object@recordType)
-            cat("\n\t curveType:",  object@curveType)
-            cat("\n\t .. recorded frames:", max(dim[1] > 0, dim[3], na.rm = TRUE))
-            cat("\n\t .. .. pixel per frame:", dim[1]*dim[2])
-            cat("\n\t .. .. x dimension [px]:", dim[1])
-            cat("\n\t .. .. y dimension [px]:", (dim[1] > 0) * dim[2])
-            cat("\n\t .. .. full pixel value range:",
-                paste(format(p.range, scientific = TRUE, digits = 2), collapse = " : "))
-            cat("\n\t additional info elements:", length(object@info))
-            #cat("\n\t\t >> names:", names(object@info))
-            cat("\n")
+            suppressWarnings(cat(.tout_field(
+              label = c(
+                "recordType",
+                "curveType",
+                "info elements",
+                paste0(.tout_tree["last"], " data"),
+                paste0("   ", .tout_tree["branch"], " recorded frames"),
+                paste0("   ", .tout_tree["branch"], " pixel per frame"),
+                paste0("   ", .tout_tree["branch"], " x dimension [px]"),
+                paste0("   ", .tout_tree["branch"], " y dimension [px]"),
+                paste0("   ", .tout_tree["last"], " pixel value range")),
+              value = c(
+                format(object@recordType),
+                format(object@curveType),
+                length(object@info),
+                if (has_data) paste(dim[1L], "x", dim[2L], "x", dim[3L], "array")
+                else "(empty)",
+                if (has_data) dim[3L] else 0L,
+                if (has_data) dim[1L] * dim[2L] else 0L,
+                if (has_data) dim[1L] else 0L,
+                if (has_data) dim[2L] else 0L,
+                paste0(rng(d), if (anyNA(d)) " (contains NA values)" else "")),
+              lnb = "\n")))
           }
 )
 

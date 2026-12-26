@@ -2,32 +2,34 @@
 
     
      [RLum.Data.Curve-class]
-    	 recordType: NA
-    	 curveType: NA
-    	 measured values: 0
-    	 .. range of x-values: Inf -Inf
-    	 .. range of y-values: Inf -Inf 
-    	 additional info elements: 0 
+      recordType:     NA 
+      curveType:      NA 
+      info elements:  0 
+      └─ data:    0 values 
+         ├─ x range: (empty) 
+         └─ y range: (empty)
 
 ---
 
     
      [RLum.Data.Curve-class]
-    	 recordType: NA
-    	 curveType: NA
-    	 measured values: 10
-    	 .. range of x-values: 4.4 5.4
-    	 .. range of y-values: 2.9 3.9 
-    	 additional info elements: 0 
+      recordType:     NA 
+      curveType:      NA 
+      info elements:  0 
+      └─ data:    10 values 
+         ├─ x range: 4.4 : 5.4 
+         └─ y range: 2.9 : 3.9
+            ▅▁▃▂▆█▄▄▁▂ 
 
 ---
 
     
      [RLum.Data.Curve-class]
-    	 recordType: NA
-    	 curveType: NA
-    	 measured values: 10
-    	 .. range of x-values: 4.4 5.4
-    	 .. range of y-values: Inf -Inf (contains NA values)
-    	 additional info elements: 0 
+      recordType:     NA 
+      curveType:      NA 
+      info elements:  0 
+      └─ data:    10 values 
+         ├─ x range: 4.4 : 5.4 
+         └─ y range: Inf : -Inf (contains NA values)
+             
 

@@ -21,7 +21,7 @@
 #' @section Objects from the Class:
 #' Objects can be created by calls of the form `set_RLum("RLum.Analysis", ...)`.
 #'
-#' @section Class version: 0.4.19
+#' @section Class version: 0.5.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)
@@ -113,87 +113,166 @@ setMethod("show",
           signature(object = "RLum.Analysis"),
           function(object){
 
-            ##print
-            cat("\n [RLum.Analysis-class]")
-            cat("\n\t originator:", paste0(object@originator, "()"))
-
-            cat("\n\t protocol:", object@protocol)
-            cat("\n\t additional info elements: ", if(.hasSlot(object, "info")){length(object@info)}else{0})
-            cat("\n\t number of records:", length(object@records))
-
-            #skip this part if nothing is included in the object
-            if(length(object@records) > 0){
-              ##get object class types
-              temp <- vapply(object@records, \(x) class(x)[1], character(1))
-
-              ##print object class types
-              table.temp <- table(temp)
-              lapply(names(table.temp), function(x) {
-
-                ##show RLum class type
-                cat("\n\t .. :", x, ":", table.temp[x])
-
-                ##show structure
-                ##set width option ... just an implementation for the tutorial output
-                temp.width <- if (getOption("width") <= 50) 4 else 7 # nocov
-
-                ##set line break variable
-                linebreak <- FALSE
-                env <- environment()
-
-                ##create terminal output
-                terminal_output <-
-                  vapply(seq_along(object@records),  function(i) {
-                    ## take care of NULL objects and keep this output the rest
-                    o <- object@records[[i]] %||% return("<NULL object>")
-
-                    if (inherits(object@records[[i]], x)) {
-                      if (i %% temp.width == 0 & i != length(object@records))
-                        assign(x = "linebreak", value = TRUE, envir = env)
-
-                      ##FIRST
-                      first <-  paste0("#", i, " ", object@records[[i]]@recordType)
-
-                      ##LAST
-                      if (i < length(object@records) &&
-                          !is.null(object@records[[i]]@info[["parentID"]]) &&
-                          !is.null(object@records[[i + 1]]@info[["parentID"]]) &&
-                          (object@records[[i]]@info[["parentID"]] ==
-                           object@records[[i+1]]@info[["parentID"]])) {
-                        last <- " <> "
-
-                      }else {
-                        last <- " | "
-                        if (i == length(object@records)) {
-                          last <- ""
-
-                        } else if (linebreak) {
-                          last <- "\n\t .. .. : "
-                          assign(x = "linebreak", value = FALSE, envir = env)
-                        }
-                      }
-                      return(paste0(first,last))
-                    }
-                    return("")
-                  }, FUN.VALUE = character(1))
-
-                 ##print on screen, differentiate between records with many
-                 ##curves or just one
-                 if(any(grepl(terminal_output, pattern = "<>", fixed = TRUE))){
-                   cat("\n\t .. .. : ",
-                       gsub(pattern = "|", replacement = "\n\t .. .. :",
-                            x = terminal_output, fixed = TRUE), sep = "")
-
-                 } else{
-                   cat("\n\t .. .. : ", terminal_output, sep = "")
-                 }
-              })
-
-            }else{
-              cat("\n\t >> This is an empty object, which cannot be used for further analysis! <<")
+            ## Refactored
+            ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-15
+            ## Terminal settings and helpers -----------------------------------
+            width <- getOption("width") 
+            
+            ## paste runs starting from a certain position
+            .rlum_collapse_runs <- function(x, starts, sep) {
+              if (length(starts) == length(x))
+                return(x)
+              
+              ends <- c(starts[-1L] - 1L, length(x))
+              out <- x[starts]
+              
+              for (i in which(ends > starts))
+                out[i] <- paste(x[seq.int(starts[i], ends[i])], collapse = sep)
+              
+              out
             }
-            cat("\n")
+            
+            ## wrap items
+            .rlum_wrap_items <- function(items, width) {
+              n <- length(items)
+              if (n < 2L)
+                return(items)
+              
+              w <- nchar(items, type = "width")
+              
+              ## Fast path: everything fits on one line
+              if (sum(w) + 3L * (n - 1L) <= width)
+                return(paste(items, collapse = " | "))
+              
+              starts <- logical(n)
+              starts[1L] <- TRUE
+              used <- w[1L]
+              
+              for (i in seq.int(2L, n)) {
+                if (used + 3L + w[i] > width) {
+                  starts[i] <- TRUE
+                  used <- w[i]
+                } else {
+                  used <- used + 3L + w[i]
+                }
+              }
+              
+              .rlum_collapse_runs(items, which(starts), " | ")
+            }
+
+            ## Set object metadata ---------------------------------------------
+            records <- object@records
+            originator <- object@originator[1L]
+            protocol <- object@protocol
+            n <- length(records)
+            
+            ## create output ---------------------------------------------------
+            prefix <- paste0(strrep(.tout_tree[["rule"]], 2L))
+            header <- paste0(prefix, " RLum.Analysis-class ")
+            
+            out <- c(
+              "",
+              paste0(
+                prefix,
+                header,
+                strrep(.tout_tree[["rule"]],
+                       max(1L, width - 2 * nchar(header, type = "width")))
+              ),
+              .tout_field("originator",
+                    if (is.na(originator) || !nzchar(originator))
+                      "(not set)" else paste0(originator, "()")),
+              .tout_field("protocol",
+                    if (all(is.na(protocol))) "unknown" else protocol),
+              .tout_field("info elements",
+                    if (.hasSlot(object, "info")) length(object@info) else 0L),
+              .tout_field("total records", n)
+            )
+            
+            ## Empty object case -----------------------------------------------
+            if (n == 0L) {
+              cat(c(
+                out,
+                paste0(
+                  "  ", .tout_tree[["last"]], " ",
+                  "<empty object, cannot be used for further analysis>"
+                )
+              ), sep = "\n")
+              
+              return(invisible(object))
+            }
+            
+            ## Record classes and labels -----------------------------------------------
+            classes <- vapply(records, function(x)
+              if (is.null(x)) "<NULL>" else class(x)[1L],
+              character(1))
+            
+            uclasses <- unique(classes)
+            class_id <- match(classes, uclasses)
+            counts <- tabulate(class_id, nbins = length(uclasses))
+            
+            token <- paste0("#", seq_len(n), " ", classes)
+            token[classes == "<NULL>"] <- "<NULL object>"
+            
+            data_idx <- which(vapply(records, inherits, logical(1), "RLum.Data"))
+            
+            if (length(data_idx)) {
+              token[data_idx] <- sprintf(
+                paste0("#%-", nchar(n), "d %s"),
+                data_idx,
+                vapply(records[data_idx], function(x) x@recordType, character(1))
+              )
+            }
+            
+            ## Link adjacent records with matching class and parentID -------------------
+            linked <- logical(n)
+            
+            if (n > 1L) {
+              same_class <- class_id[-n] == class_id[-1L]
+              
+              if (any(same_class)) {
+                pid <- vapply(records, function(x) {
+                  p <- x@info[["parentID"]]
+                  
+                  if (is.null(p)) NA_character_ else paste(p, collapse = "\u0001")
+                }, character(1))
+                
+                linked[-1L] <- same_class &
+                  !is.na(pid[-n]) &
+                  !is.na(pid[-1L]) &
+                  pid[-n] == pid[-1L]
+              }
+            }
+            
+            starts <- which(!linked)
+            items <- .rlum_collapse_runs(token, starts, " <> ")
+            
+            ## Group records by class --------------------------------------------------
+            by_class <- split(
+              items,
+              factor(class_id[starts], levels = seq_along(uclasses))
+            )
+            
+            indent <- "       "
+            max_width <- max(1L, width - nchar(indent))
+            nclasses <- length(uclasses)
+            
+            blocks <- lapply(seq_along(uclasses), function(i) {
+              branch <- if (i == nclasses) .tout_tree[["last"]] else .tout_tree[["branch"]]
+              
+              c(
+                paste0(
+                  "  ", branch, " ",
+                    paste(uclasses[i], .tout_tree[["times"]], counts[i])
+                ),
+                paste0(indent, .rlum_wrap_items(by_class[[i]], max_width))
+              )
+            })
+            
+            ## Print -------------------------------------------------------------------
+            cat(c(out, unlist(blocks, use.names = FALSE)), sep = "\n")
+            invisible(object)
           }
+
 )##end show method
 
 ## set_RLum() ---------------------------------------------------------------

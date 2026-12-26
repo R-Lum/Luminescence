@@ -20,11 +20,16 @@
 \alias{*.RLum.Data}
 \alias{/.RLum.Data}
 \alias{[.RLum.Data}
+\alias{[.RLum.list}
 \alias{[.RLum.Analysis}
 \alias{[.RLum.Results}
 \alias{[<-.RLum.Data.Curve}
-\alias{[[.RLum.Analysis}
+\alias{[<-.RLum.list}
 \alias{[[.RLum.Results}
+\alias{[[.RLum.list}
+\alias{[[<-.RLum.list}
+\alias{[[.RLum.Analysis}
+\alias{$.RLum.list}
 \alias{$.RLum.Data}
 \alias{$.RLum.Analysis}
 \alias{$.RLum.Results}
@@ -66,15 +71,27 @@
 
 \method{[}{RLum.Data}(x, y, z, drop = TRUE)
 
+\method{[}{RLum.list}(x, i, drop = FALSE)
+
 \method{[}{RLum.Analysis}(x, i, drop = FALSE)
 
 \method{[}{RLum.Results}(x, i, drop = TRUE)
 
 \method{[}{RLum.Data.Curve}(x, i, j) <- value
 
+\method{[}{RLum.list}(x, i) <- value
+
+\method{[[}{RLum.Results}(x, i)
+
+\method{[[}{RLum.list}(x, i)
+
+\method{[[}{RLum.list}(x, i) <- value
+
 \method{[[}{RLum.Analysis}(x, i)
 
 \method{[[}{RLum.Results}(x, i)
+
+\method{$}{RLum.list}(x, i)
 
 \method{$}{RLum.Data}(x, i)
 

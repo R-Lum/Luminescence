@@ -32,7 +32,7 @@ Objects can be created by calls of the form \code{set_RLum("RLum.Data.Spectrum",
 }
 
 \section{Class version}{
- 0.5.2
+ 0.6.0
 }
 
 \examples{

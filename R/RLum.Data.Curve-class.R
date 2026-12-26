@@ -38,7 +38,7 @@
 #' Objects can be created by calls of the form
 #' `set_RLum(class = "RLum.Data.Curve", ...)`.
 #'
-#' @section Class version: 0.5.2
+#' @section Class version: 0.6.0
 #'
 #' @author
 #' Sebastian Kreutzer, F2.1 Geophysical Parametrisation/Regionalisation, LIAG - Institute for Applied Geophysics (Germany)\cr
@@ -159,19 +159,41 @@ setMethod("show",
           signature(object = "RLum.Data.Curve"),
           function(object){
 
-            ##print information
+            ## Refactored
+            ## Assisted-by: Mistral Large 4-1t-a52b, 2026-12-22
+            
+            # ## determine information 
+            x <- object@data[, 1]
+            y <- object@data[, 2]
+
+            ## set format functions
+            fmt <- function(v) format(v, digits = 4, trim = TRUE)
+            rng <- function(v) if (length(v) == 0L) "(empty)" else
+              paste(fmt(suppressWarnings(range(v, na.rm = TRUE))), collapse = " : ")
+
+            ## print information
             cat("\n [RLum.Data.Curve-class]")
-            cat("\n\t recordType:", object@recordType)
-            cat("\n\t curveType:",  object@curveType)
-            cat("\n\t measured values:", length(object@data[,1]))
-            cat("\n\t .. range of x-values:", suppressWarnings(range(object@data[,1])))
-            cat("\n\t .. range of y-values:",
-                suppressWarnings(min(object@data[,2], na.rm = TRUE)),
-                suppressWarnings(max(object@data[,2], na.rm = TRUE)),
-                ifelse(anyNA(object@data[, 2]), "(contains NA values)", "")
-               )
-            cat("\n\t additional info elements:", length(object@info), "\n")
-            #cat("\n\t\t >> names:", names(object@info))
+            suppressWarnings(cat(.tout_field(
+              label = c(
+                "recordType",
+                "curveType",
+                "info elements",
+                paste0(.tout_tree["last"], " data"),
+                paste0("   ", .tout_tree["branch"], " x range"),
+                paste0("   ", .tout_tree["last"], " y range")),
+              value = c(
+                format(object@recordType),
+                format(object@curveType),
+                length(object@info),
+                paste(length(x), "values"),
+                rng(x),
+                paste0(rng(y), if (anyNA(y)) " (contains NA values)" else "")),
+              lnb = "\n")))
+
+            ## show sparkline only on UTF-8 terminals
+            if (isTRUE(l10n_info()[["UTF-8"]]) && length(y) > 0L)
+              cat("\n       ", .tout_sparkline(y, width = 20L), "\n")
+      
           }
 )
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/Luminescence-generics.R,
 %   R/RLum.Analysis-class.R, R/RLum.Data.Curve-class.R,
 %   R/RLum.Data.Image-class.R, R/RLum.Data.Spectrum-class.R,
-%   R/RLum.Results-class.R
+%   R/RLum.Results-class.R, R/RLum.list-class.R
 \name{get_RLum}
 \alias{get_RLum}
 \alias{get_RLum,list-method}
@@ -12,6 +12,7 @@
 \alias{get_RLum,RLum.Data.Image-method}
 \alias{get_RLum,RLum.Data.Spectrum-method}
 \alias{get_RLum,RLum.Results-method}
+\alias{get_RLum,RLum.list-method}
 \title{General accessor function for RLum-class objects}
 \usage{
 get_RLum(object, ...)
@@ -43,6 +44,8 @@ get_RLum(object, ...)
 \S4method{get_RLum}{RLum.Data.Spectrum}(object, info.object = NULL)
 
 \S4method{get_RLum}{RLum.Results}(object, data.object, info.object = NULL, drop = TRUE)
+
+\S4method{get_RLum}{RLum.list}(object, class = NULL, drop = TRUE)
 }
 \arguments{
 \item{object}{\link[=RLum-class]{RLum} or \link{list} (\strong{required}):
@@ -50,11 +53,10 @@ S4 object of class \code{RLum} or a list of such objects.}
 
 \item{...}{further arguments passed to the specific class method.}
 
-\item{class}{\link{character} (\emph{optional}):
-restrict processing to list elements of this class, which is useful for
-lists consisting of different types of \link[=RLum-class]{RLum} objects.
-If \code{NULL} (default), all elements are used; if the class provided matches
-none of them, an empty list is returned.}
+\item{class}{For \code{RLum.list} objects: \link{character} (\emph{optional}):
+regular expression matched against the class of each element, e.g.
+\code{class = "^RLum\\\\.Analysis$"} or \code{class = "RLum\\\\.Data"}. If \code{NULL}
+(default), all elements are returned. (For \code{list} objects, see above.)}
 
 \item{null.rm}{\link{logical} (\emph{with default}):
 whether empty and \code{NULL} objects should be removed.}
@@ -80,10 +82,9 @@ currently ignored.}
 return a numeric vector with the index of each element in the RLum.Analysis
 object (\code{FALSE} by default).}
 
-\item{drop}{\link{logical} (\emph{with default}):
-coerce to the next possible layer (which are \link[=RLum.Data-class]{RLum.Data} objects if
-\code{object} is an \link[=RLum.Analysis-class]{RLum.Analysis} object). If \code{drop = FALSE}, an object
-of the same type as the input is returned.}
+\item{drop}{For \code{RLum.list} objects: \link{logical} (\emph{with default}):
+if \code{TRUE} (default), drop all class features and return a plain \link{list};
+if \code{FALSE}, return an \link[=RLum.list-class]{RLum.list} object.}
 
 \item{recursive}{\link{logical} (\emph{with default}):
 if \code{TRUE} (default) when the result of the \code{get_RLum()} request is a single
@@ -172,6 +173,20 @@ Returns:
 \item Data object from the specified slot
 \item \link{list} of data objects from the slots if 'data.object' is vector or
 \item an \link[=RLum.Results-class]{RLum.Results} for \code{drop = FALSE}.
+}
+
+\item \code{get_RLum(RLum.list)}: Accessor method for \link[=RLum.list-class]{RLum.list} objects.
+
+With \code{drop = TRUE} (the default) all specific class features are dropped and
+a named \link{list} of the contained \link[=RLum-class]{RLum} objects is
+returned. With \code{drop = FALSE} an object of class \code{RLum.list} is returned,
+which allows filtering using the \code{class} argument (a regular expression
+matched against the class of each element).
+
+Returns:
+\enumerate{
+\item \link{list} of \link[=RLum-class]{RLum} objects for \code{drop = TRUE} or
+\item an \link[=RLum.list-class]{RLum.list} object for \code{drop = FALSE}.
 }
 
 }}

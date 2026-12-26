@@ -44,7 +44,7 @@ test_that("Check the example and the numerical values", {
   expect_s4_class(as(list(), "RLum.Analysis"), "RLum.Analysis")
 
   ## output
-  expect_output(print(as(list(), "RLum.Analysis")), regexp = "This is an empty object")
+  expect_output(print(as(list(), "RLum.Analysis")), regexp = "<empty object, cannot be used for further analysis>")
   expect_s4_class(
     set_RLum(
       "RLum.Analysis",

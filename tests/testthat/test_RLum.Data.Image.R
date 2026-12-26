@@ -52,6 +52,8 @@ test_that("check functionality", {
                "object contains multiple frames, please convert to array instead")
   expect_error(as(from_array, "data.frame"),
                "No viable coercion to data.frame, object contains multiple frames")
+  
+  
 })
 
 test_that("snapshot tests", {
@@ -62,4 +64,8 @@ test_that("snapshot tests", {
   expect_snapshot_output(show(ExampleData.RLum.Data.Image))
   expect_snapshot_output(show(set_RLum("RLum.Data.Image",
                                        data = array(1, dim = c(5, 5, 2)))))
+  ## show case with NA values
+  expect_snapshot_output(
+    set_RLum("RLum.Data.Image",
+           data = array(c(1, NA), dim = c(5, 5, 2))))
 })

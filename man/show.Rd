@@ -2,7 +2,7 @@
 % Please edit documentation in R/Luminescence-generics.R,
 %   R/RLum.Analysis-class.R, R/RLum.Data.Curve-class.R,
 %   R/RLum.Data.Image-class.R, R/RLum.Data.Spectrum-class.R,
-%   R/RLum.Results-class.R, R/Risoe.BINfileData-class.R
+%   R/RLum.Results-class.R, R/RLum.list-class.R, R/Risoe.BINfileData-class.R
 \name{show}
 \alias{show}
 \alias{show,RLum.Analysis-method}
@@ -10,6 +10,7 @@
 \alias{show,RLum.Data.Image-method}
 \alias{show,RLum.Data.Spectrum-method}
 \alias{show,RLum.Results-method}
+\alias{show,RLum.list-method}
 \alias{show,Risoe.BINfileData-method}
 \title{Show the structure of RLum-class and Risoe.BINfileData-class objects}
 \usage{
@@ -22,6 +23,8 @@
 \S4method{show}{RLum.Data.Spectrum}(object)
 
 \S4method{show}{RLum.Results}(object)
+
+\S4method{show}{RLum.list}(object)
 
 \S4method{show}{Risoe.BINfileData}(object)
 }
@@ -44,6 +47,8 @@ The function shows the structure of \link[=RLum-class]{RLum} and
 \item \code{show(RLum.Data.Spectrum)}: Show the structure of \code{RLum.Data.Spectrum} objects.
 
 \item \code{show(RLum.Results)}: Show the structure of \code{RLum.Results} objects.
+
+\item \code{show(RLum.list)}: Show the structure of \code{RLum.list} objects.
 
 \item \code{show(Risoe.BINfileData)}: Show the structure of \code{Risoe.BINfileData} objects.
 

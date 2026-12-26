@@ -74,4 +74,7 @@ test_that("snapshot tests", {
   expect_snapshot_output(show(obj))
   expect_snapshot_output(show(empty))
   })
+  
+  empty@originator <- NA_character_
+  expect_snapshot_output(show(empty))
 })

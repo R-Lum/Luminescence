@@ -39,4 +39,9 @@ test_that("snapshot tests", {
   ## show
   expect_snapshot_output(show(set_RLum("RLum.Data.Spectrum")))
   expect_snapshot_output(show(TL.Spectrum))
+  
+  ## record case with NA values
+  TL.Spectrum@data[1,1] <- NA
+  expect_snapshot_output(show(TL.Spectrum))
+  
 })
