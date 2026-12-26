@@ -56,4 +56,7 @@ test_that("snapshot tests", {
                    Th = 2.4, Th_SE = 0.2, U = 0.75, U_SE = 0.07,
                    GrainSize = 617.5, WaterContent = 8, WaterContent_SE = 4)
   expect_snapshot_RLum(convert_Concentration2DoseRate(df, "Cresswelletal2018"))
+  expect_snapshot_RLum(convert_Concentration2DoseRate(df, "Liritzisetal2013"))
+  expect_snapshot_RLum(convert_Concentration2DoseRate(df, "Guerinetal2011"))
+  expect_snapshot_RLum(convert_Concentration2DoseRate(df, "AdamiecAitken1998"))
 })
