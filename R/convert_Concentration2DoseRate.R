@@ -1,11 +1,11 @@
 #'@title Dose-rate conversion function
 #'
-#' @description
-#' This function converts radionuclide concentrations (K in %, Th and U in ppm)
-#' into dose rates (Gy/ka). Beta-dose rates are also attenuated for the grain
-#' size. Beta and gamma-dose rates are corrected for the water content. This
-#' function converts concentrations into dose rates (Gy/ka) and corrects for
-#' grain size attenuation and water content.
+#'@description
+#'This function converts radionuclide concentrations (K in %, Th and U in ppm)
+#'into dose rates (Gy/ka). Beta-dose rates are also attenuated for the grain
+#'size. Beta and gamma-dose rates are corrected for the water content. This
+#'function converts concentrations into dose rates (Gy/ka) and corrects for
+#'grain size attenuation and water content.
 #'
 #'Dose rate conversion factors can be chosen from Adamiec and Aitken (1998),
 #'Guérin et al. (2011), Liritzis et al. (201) and Cresswell et al. (2018).
@@ -32,13 +32,13 @@
 #'`U_SE` \tab `numeric` \tab error on U nuclide content in ppm\cr
 #'`GrainSize` \tab `numeric` \tab average grain size in µm\cr
 #'`WaterContent` \tab `numeric` \tab mean water content in %\cr
-#'`WaterContent_SE` \tab `numeric` \tab relative error on water content
+#'`WaterContent_SE` \tab `numeric` \tab error on water content in %
 #'}
 #'
 #'**Water content**
 #'The water content provided by the user should be calculated according to:
 #'
-#'\deqn{(Wet_weight - Dry_weight) / Dry_weight * 100}
+#'\deqn{(Wet_{weight} - Dry_{weight}) / Dry_{weight} * 100}
 #'
 #'The unit for the weight is gram (g).
 #'
@@ -60,24 +60,27 @@
 #' provided, the function returns a template [data.frame] that can be used as
 #' input.
 #'
-#' @section Function version: 0.1.2
+#' @section Function version: 0.1.3
 #'
 #' @author
-#' Svenja Riedesel, Aberystwyth University (United Kingdom) \cr
+#' Svenja Riedesel, University of Cologne (Germany) \cr
 #' Martin Autzen, DTU NUTECH Center for Nuclear Technologies (Denmark)\cr
 #'
 #' @references
 #'Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update. Ancient TL 16, 37-46.
+#'\doi{10.26034/la.atl.1998.292}
 #'
 #'Cresswell., A.J., Carter, J., Sanderson, D.C.W., 2018. Dose rate conversion parameters:
 #'Assessment of nuclear data. Radiation Measurements 120, 195-201.
+#'\doi{10.1016/j.radmeas.2018.02.007}
 #'
 #'Guérin, G., Mercier, N., Adamiec, G., 2011. Dose-rate conversion factors: update.
-#'Ancient TL 29, 5-8.
+#'Ancient TL 29, 5-8. \doi{10.26034/la.atl.2011.443}
 #'
 #'Guérin, G., Mercier, N., Nathan, R., Adamiec, G., Lefrais, Y., 2012. On the use
 #'of the infinite matrix assumption and associated concepts: A critical review.
 #'Radiation Measurements 47, 778-785.
+#'\doi{10.1016/j.radmeas.2012.04.004}
 #'
 #'Liritzis, I., Stamoulis, K., Papachristodoulou, C., Ioannides, K., 2013.
 #'A re-evaluation of radiation dose-rate conversion factors. Mediterranean
@@ -107,7 +110,7 @@
 #'@export
 convert_Concentration2DoseRate <- function(
   object,
-  conversion = "Guerinetal2011",
+  conversion = c("Cresswelletal2018", "Liritzisetal2013", "Guerinetal2011", "AdamiecAitken1998"),
   ...
 ) {
   .set_function_name("convert_Concentration2DoseRate")
@@ -171,7 +174,7 @@ convert_Concentration2DoseRate <- function(
   valid_conversion_factors <- c("Guerinetal2011", "Cresswelletal2018",
                                 "AdamiecAitken1998", "Liritzisetal2013")
   stopifnot(names(BaseDataSet.ConversionFactors) %in% valid_conversion_factors)
-  conversion <- .validate_args(conversion, valid_conversion_factors)
+  conversion <- .validate_args(conversion[1L], valid_conversion_factors)
 
   if (!any(object[, 1] %in% c("FS","Q")))
     .throw_error("As mineral only 'FS' or 'Q' is supported")
@@ -256,7 +259,7 @@ convert_Concentration2DoseRate <- function(
           InfDRG[j,i] <- InfDR[j,i]/(1 + k*WC)
         } else if (Remain == 0){
           Temp <- (InfDR[j,i]/(1 + k*WC)) - (InfDR[j,i]/(1+k*(WC+WCerr)))
-          InfDRG[j,i] <- InfDRG[j,i-1]*sqrt(InfDR[j,i]^2+(Temp/InfDR[j,i-1])^2)
+          InfDRG[j,i] <- InfDRG[j,i-1] * sqrt(InfDR[j,i]^2+(Temp/InfDR[j,i-1])^2)
         }
       }
     }

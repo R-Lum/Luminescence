@@ -49,14 +49,14 @@ Fractional gamma-dose values from table H.1
 All gamma conversion factors were carefully read from the tables given in:
 
 Adamiec, G., Aitken, M.J., 1998. Dose-rate conversion factors: update.
-Ancient TL 16, 37-46.
+Ancient TL 16, 37-46. \doi{10.26034/la.atl.1998.292}
 
 Cresswell., A.J., Carter, J., Sanderson, D.C.W., 2018.
 Dose rate conversion parameters: Assessment of nuclear data.
-Radiation Measurements 120, 195-201.
+Radiation Measurements 120, 195-201. \doi{10.1016/j.radmeas.2018.02.007}
 
 Guérin, G., Mercier, N., Adamiec, G., 2011. Dose-rate conversion
-factors: update. Ancient TL 29, 5-8.
+factors: update. Ancient TL 29, 5-8. \doi{10.26034/la.atl.2011.443}
 
 Liritzis, I., Stamoulis, K., Papachristodoulou, C., Ioannides, K., 2013.
 A re-evaluation of radiation dose-rate conversion factors. Mediterranean
@@ -66,7 +66,7 @@ Archaeology and Archaeometry 13, 1-15.
 
 Guérin, G., Mercier, N., Nathan, R., Adamiec, G., Lefrais, Y., 2012.
 On the use of the infinite matrix assumption and associated concepts:
-A critical review. Radiation Measurements 47, 778-785.
+A critical review. Radiation Measurements 47, 778-785. \doi{10.1016/j.radmeas.2012.04.004}
 
 \strong{Fractional gamma dose-rate values}
 

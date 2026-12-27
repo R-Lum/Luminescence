@@ -445,7 +445,7 @@ plot_Histogram <- function(
     )
 
     ## show and return plot ----
-    print(hist)
+    suppressWarnings(print(hist))
     return(hist)
   }
 }
