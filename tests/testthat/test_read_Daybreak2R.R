@@ -37,7 +37,10 @@ test_that("Test functionality", {
 
   ## list
   SW({
-  expect_type(read_Daybreak2R(list(dat.file)), "list")
+  t <- expect_type(read_Daybreak2R(list(dat.file)), "list")
+  expect_s4_class(t[[1]][[1]], "RLum.Analysis")
+  t <- expect_type(read_Daybreak2R(list(dat.file), raw = TRUE), "list")
+  expect_s3_class(t[[1]], "data.frame")
   })
 })
 
