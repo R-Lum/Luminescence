@@ -31,6 +31,10 @@ analytically equivalent way that avoids the appearance of `NaN` values, as
 that would result in the dose response curve not to be plotted by
 `plot_DoseResponseCurve()` (#1900).
 
+### `read_Daybreak2R()`
+
+* The argument `raw` was no respected in the self-call; fixed. 
+
 ### Datasets
 
 * The base dataset `BaseData.GrainSizeAttenuation` contained a typo and the Uranium 

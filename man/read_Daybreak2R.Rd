@@ -41,7 +41,7 @@ This function still needs to be tested properly. In particular
 the function has underwent only very rough tests using a few files.
 }
 \section{Function version}{
- 0.4.1
+ 0.4.2
 }
 
 \examples{
